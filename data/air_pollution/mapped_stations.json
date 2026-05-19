@@ -1,0 +1,2882 @@
+{
+    "PmLinieKosci": {
+        "name": "Liniewko Kościerskie",
+        "city": "Liniewko Kościerskie",
+        "lat": 54.104111,
+        "lon": 18.182972
+    },
+    "DsWlen03": {
+        "name": "Wleń",
+        "city": "Wleń",
+        "lat": 51.012248,
+        "lon": 15.668279
+    },
+    "ZpSzczAndr01": {
+        "name": "Szczecin, ul. Andrzejewskiego",
+        "city": "Szczecin",
+        "lat": 53.380975,
+        "lon": 14.663347
+    },
+    "PmGdaOstrz05": {
+        "name": "AM5 Gdańsk Szadółki",
+        "city": "Gdańsk",
+        "lat": 54.328336,
+        "lon": 18.557781
+    },
+    "LuSulecWIOS_MOB": {
+        "name": "Sulęcin ul. Dudka",
+        "city": "Sulęcin",
+        "lat": 52.437722,
+        "lon": 15.122444
+    },
+    "DsWrocBartni": {
+        "name": "Wrocław, ul. Bartnicza",
+        "city": "Wrocław",
+        "lat": 51.115933,
+        "lon": 17.141125
+    },
+    "SkKielWarsz1": {
+        "name": "Kielce, ul. Warszawska 108",
+        "city": "Kielce",
+        "lat": 50.886014,
+        "lon": 20.642858
+    },
+    "MpSuchaBWIOSHand1512": {
+        "name": "Sucha Beskidzka, ul. Handlowa",
+        "city": "Sucha Beskidzka",
+        "lat": 49.740644,
+        "lon": 19.588325
+    },
+    "KpToruDziewu": {
+        "name": "Toruń, ul. Dziewulskiego",
+        "city": "Toruń",
+        "lat": 53.028647,
+        "lon": 18.666103
+    },
+    "SlCzestCzes_arkra": {
+        "name": "Częstochowa_ak - WIOŚ",
+        "city": "Częstochowa",
+        "lat": 50.817778,
+        "lon": 19.1175
+    },
+    "LdLodzJanPaw": {
+        "name": "Łódź, al. Jana Pawła II",
+        "city": "Łódź",
+        "lat": 51.754613,
+        "lon": 19.434925
+    },
+    "WpKoniWyszyn": {
+        "name": "Konin, ul. Wyszyńskiego",
+        "city": "Konin",
+        "lat": 52.22565,
+        "lon": 18.268927
+    },
+    "LdLaskNarutoMOB": {
+        "name": "Łask, ul. Narutowicza",
+        "city": "Łask",
+        "lat": 51.589208,
+        "lon": 19.131433
+    },
+    "PmGdySzafran": {
+        "name": "Gdynia, ul. Szafranowa",
+        "city": "Gdynia",
+        "lat": 54.465758,
+        "lon": 18.464911
+    },
+    "PdHajnowkJagMOB": {
+        "name": "Hajnówka-mobilne",
+        "city": "Hajnówka",
+        "lat": 52.739528,
+        "lon": 23.586139
+    },
+    "PkMielBierna": {
+        "name": "Mielec, ul. Biernackiego",
+        "city": "Mielec",
+        "lat": 50.299128,
+        "lon": 21.440942
+    },
+    "PkPrzemWIOSPDom": {
+        "name": "Przemyśl-Pl.Dominikański-WIOS",
+        "city": "Przemyśl",
+        "lat": 49.782778,
+        "lon": 22.766667
+    },
+    "LuSmobytWIOS_AUT": {
+        "name": "Smolary Bytnickie",
+        "city": "Smolary Bytnickie",
+        "lat": 52.172222,
+        "lon": 15.206667
+    },
+    "MpKrakAlKras": {
+        "name": "Kraków, Aleja Krasińskiego",
+        "city": "Kraków",
+        "lat": 50.057678,
+        "lon": 19.926189
+    },
+    "SlZabSkloCu2": {
+        "name": "Zabrze, ul. M. Skłodowskiej-Curie",
+        "city": "Zabrze",
+        "lat": 50.317072,
+        "lon": 18.771258
+    },
+    "PdBialPulPie": {
+        "name": "Białystok-Podmiejska",
+        "city": "Białystok",
+        "lat": 53.138614,
+        "lon": 23.229903
+    },
+    "SlZabrzZabr_wolno": {
+        "name": "Zabrze_wolno-WIOS",
+        "city": "Zabrze",
+        "lat": -999.0,
+        "lon": -999.0
+    },
+    "KpBydWarszaw": {
+        "name": "Bydgoszcz, ul. Warszawska",
+        "city": "Bydgoszcz",
+        "lat": 53.134083,
+        "lon": 17.995708
+    },
+    "PkMielSolski": {
+        "name": "Mielec-MOSIR-WIOS",
+        "city": "Mielec",
+        "lat": 50.300761,
+        "lon": 21.434331
+    },
+    "KpCiechTezni": {
+        "name": "Ciechocinek, ul. Tężniowa",
+        "city": "Ciechocinek",
+        "lat": 52.888422,
+        "lon": 18.780908
+    },
+    "DsJasnaSport": {
+        "name": "Jasna Góra - Sportowa",
+        "city": "Jasna Góra",
+        "lat": 50.873692,
+        "lon": 14.954236
+    },
+    "PmGdaLeczk08": {
+        "name": "Gdańsk, ul. Leczkowa 1",
+        "city": "Gdańsk",
+        "lat": 54.380279,
+        "lon": 18.620274
+    },
+    "PdLomzaSikorskiego": {
+        "name": "Łomża, ul. Sikorskiego",
+        "city": "Łomża",
+        "lat": 53.181394,
+        "lon": 22.054381
+    },
+    "SlChorzChor_bator": {
+        "name": "Chorzów_batory-WIOŚ",
+        "city": "Chorzów",
+        "lat": 50.254167,
+        "lon": 18.936944
+    },
+    "MzWarChrosci": {
+        "name": "Warszawa, ul. Chrościckiego",
+        "city": "Warszawa",
+        "lat": 52.207742,
+        "lon": 20.906073
+    },
+    "WpWKP001": {
+        "name": "Poznań, ul. Polanka",
+        "city": "Poznań",
+        "lat": 52.398175,
+        "lon": 16.959519
+    },
+    "Pm.a06a": {
+        "name": "AM6 Sopot",
+        "city": "Sopot",
+        "lat": 54.431667,
+        "lon": 18.579722
+    },
+    "WpPoznPolank": {
+        "name": "Poznań, ul. Polanka",
+        "city": "Poznań",
+        "lat": 52.398175,
+        "lon": 16.959519
+    },
+    "LbZamoscHrubieszowsk": {
+        "name": "Zamość, ul. Hrubieszowska",
+        "city": "Zamość",
+        "lat": 50.716628,
+        "lon": 23.290247
+    },
+    "DsJelGorOgin": {
+        "name": "Jelenia Góra, ul. Ogińskiego",
+        "city": "Jelenia Góra",
+        "lat": 50.913433,
+        "lon": 15.765608
+    },
+    "PdLomSikorsk": {
+        "name": "Łomża, ul. Sikorskiego",
+        "city": "Łomża",
+        "lat": 53.181394,
+        "lon": 22.054381
+    },
+    "SlKatoPlebA4": {
+        "name": "Katowice, ul. Plebiscytowa/A4",
+        "city": "Katowice",
+        "lat": 50.246795,
+        "lon": 19.019469
+    },
+    "Pm.AM16.a": {
+        "name": "Lębork, ul. Malczewskiego",
+        "city": "Lębork",
+        "lat": 54.546167,
+        "lon": 17.746194
+    },
+    "SlDabroDabr_1000L": {
+        "name": "Dąbrowa Górnicza, ul. Tysiąclecia",
+        "city": "Dąbrowa Górnicza",
+        "lat": 50.329111,
+        "lon": 19.231222
+    },
+    "LdGajewWIOSAGajew": {
+        "name": "Gajew, Ujęcie Wody",
+        "city": "Gajew",
+        "lat": 52.143258,
+        "lon": 19.233217
+    },
+    "DsLegAlRzecz": {
+        "name": "Legnica, al. Rzeczypospolitej",
+        "city": "Legnica",
+        "lat": 51.204503,
+        "lon": 16.180513
+    },
+    "ZpSwinMatejkMOB": {
+        "name": "Świnoujście, ul. J. Matejki",
+        "city": "Świnoujście",
+        "lat": 53.915675,
+        "lon": 14.246575
+    },
+    "LbLublin_Sliwins_5": {
+        "name": "Lublin, ul. Śliwińskiego",
+        "city": "Lublin",
+        "lat": 51.273078,
+        "lon": 22.551675
+    },
+    "LuGubinAnderMOB": {
+        "name": "Gubin, ul. Gen. W. Andersa",
+        "city": "Gubin",
+        "lat": 51.947935,
+        "lon": 14.724985
+    },
+    "LdLodzWIOSAKilinsk": {
+        "name": "Łódź-Kilińskiego 102/102a",
+        "city": "Łódź",
+        "lat": 51.763801,
+        "lon": 19.467132
+    },
+    "LdPabiKonsta": {
+        "name": "Pabianice, ul. Konstantynowska",
+        "city": "Pabianice",
+        "lat": 51.667981,
+        "lon": 19.368683
+    },
+    "MzGutyDuCzer": {
+        "name": "Guty Duże",
+        "city": "Guty Duże",
+        "lat": 52.943172,
+        "lon": 21.288167
+    },
+    "WpWKP003": {
+        "name": "WKPMscigniew",
+        "city": "Mścigniew",
+        "lat": 51.894722,
+        "lon": 16.296944
+    },
+    "ZpGryfGryfinoDO": {
+        "name": "Gryfino",
+        "city": "Gryfino",
+        "lat": 53.248333,
+        "lon": 14.493611
+    },
+    "ZpKolKasprowMOB": {
+        "name": "Kołobrzeg_KasprowiczaMOB",
+        "city": "Kołobrzeg",
+        "lat": 54.182603,
+        "lon": 15.579936
+    },
+    "DsJaworMOB": {
+        "name": "Jawor",
+        "city": "Jawor",
+        "lat": 51.049212,
+        "lon": 16.202317
+    },
+    "SlCzestoBacz": {
+        "name": "Częstochowa, ul. Baczyńskiego",
+        "city": "Częstochowa",
+        "lat": 50.836389,
+        "lon": 19.130111
+    },
+    "MpKrynicWIOSNowo1008": {
+        "name": "Krynica Nowotarskiego",
+        "city": "Krynica-Zdrój",
+        "lat": 49.417778,
+        "lon": 20.9575
+    },
+    "KpWloclWSHE": {
+        "name": "Włocławek WSHE",
+        "city": "Włocławek",
+        "lat": 52.663056,
+        "lon": 19.056389
+    },
+    "WmOlsPuszkin": {
+        "name": "Olsztyn, ul. Puszkina",
+        "city": "Olsztyn",
+        "lat": 53.789233,
+        "lon": 20.486075
+    },
+    "PmMalMickiew": {
+        "name": "Malbork, ul. Mickiewicza",
+        "city": "Malbork",
+        "lat": 54.031247,
+        "lon": 19.032899
+    },
+    "SlUstroCies_sanat": {
+        "name": "Ustroń_sanat-WIOŚ",
+        "city": "Ustroń",
+        "lat": 49.724722,
+        "lon": 18.825
+    },
+    "DsOsieczow": {
+        "name": "Osieczów",
+        "city": "Osieczów",
+        "lat": 51.31763,
+        "lon": 15.431719
+    },
+    "MpTarRoSitko": {
+        "name": "Tarnów, ul. Ks. Romana Sitko",
+        "city": "Tarnów",
+        "lat": 50.018253,
+        "lon": 20.992578
+    },
+    "Pm.AM12.a": {
+        "name": "Kościerzyna, ul. Targowa",
+        "city": "Kościerzyna",
+        "lat": 54.120694,
+        "lon": 17.975861
+    },
+    "MzWarNiepodKom": {
+        "name": "Warszawa, al. Niepodległości",
+        "city": "Warszawa",
+        "lat": 52.219298,
+        "lon": 21.004724
+    },
+    "LdKutn1Maja7MOB": {
+        "name": "Kutno, ul. 1 Maja",
+        "city": "Kutno",
+        "lat": 52.231908,
+        "lon": 19.353689
+    },
+    "MpZakopaWIOSRown1701": {
+        "name": "Zakopane, ul. Sienkiewicza",
+        "city": "Zakopane",
+        "lat": 49.293564,
+        "lon": 19.960083
+    },
+    "DsStrzMob": {
+        "name": "Strzelin - Mobil Mercedes",
+        "city": "Strzelin",
+        "lat": 50.784386,
+        "lon": 17.079435
+    },
+    "DsTrzebMob": {
+        "name": "Trzebnica - Mobil Mercedes",
+        "city": "Trzebnica",
+        "lat": 51.305272,
+        "lon": 17.060139
+    },
+    "WmMragowWIOS_Parkowa": {
+        "name": "WIOŚ Mrągowo ul. Parkowa",
+        "city": "Mrągowo",
+        "lat": 53.866133,
+        "lon": 21.296122
+    },
+    "DsSobczyce": {
+        "name": "Sobczyce",
+        "city": "Sobczyce",
+        "lat": 51.702092,
+        "lon": 16.067231
+    },
+    "SlKatowKato_aleja": {
+        "name": "Katowice, ul. Plebiscytowa/A4",
+        "city": "Katowice",
+        "lat": 50.246795,
+        "lon": 19.019469
+    },
+    "Pm.a01a": {
+        "name": "Gdańsk, ul. Powstańców Warszawskich",
+        "city": "Gdańsk",
+        "lat": 54.353196,
+        "lon": 18.635267
+    },
+    "MpSzymbaGorl": {
+        "name": "Szymbark",
+        "city": "Szymbark",
+        "lat": 49.633714,
+        "lon": 21.116833
+    },
+    "MpKrakBujaka": {
+        "name": "Kraków, ul. Bujaka",
+        "city": "Kraków",
+        "lat": 50.010575,
+        "lon": 19.949189
+    },
+    "MpKrakowWIOSBulw6118": {
+        "name": "Kraków, ul. Bulwarowa",
+        "city": "Kraków",
+        "lat": 50.069308,
+        "lon": 20.053492
+    },
+    "MpZakopaSien": {
+        "name": "Zakopane, ul. Sienkiewicza",
+        "city": "Zakopane",
+        "lat": 49.293564,
+        "lon": 19.960083
+    },
+    "SlUstronSana": {
+        "name": "Ustroń, ul. Sanatoryjna",
+        "city": "Ustroń",
+        "lat": 49.719731,
+        "lon": 18.826722
+    },
+    "MpKrakDietla": {
+        "name": "Kraków, ul. Kamieńskiego",
+        "city": "Kraków",
+        "lat": 50.024605,
+        "lon": 19.97846
+    },
+    "SkPolaRuszcz": {
+        "name": "Połaniec, ul. Ruszczańska",
+        "city": "Połaniec",
+        "lat": 50.429014,
+        "lon": 21.277367
+    },
+    "KpBydJezdzie": {
+        "name": "Bydgoszcz, ul. Jeździecka",
+        "city": "Bydgoszcz",
+        "lat": 53.175214,
+        "lon": 18.044164
+    },
+    "PmSopBiPlowc": {
+        "name": "Sopot, ul. Bitwy Pod Płowcami",
+        "city": "Sopot",
+        "lat": 54.43451,
+        "lon": 18.57884
+    },
+    "PmSopBitPl06": {
+        "name": "AM6 Sopot",
+        "city": "Sopot",
+        "lat": 54.431667,
+        "lon": 18.579722
+    },
+    "SlGliwiGliw_kujaw": {
+        "name": "Gliwice_kujaw-WIOŚ/WSSE",
+        "city": "Gliwice",
+        "lat": -999.0,
+        "lon": -999.0
+    },
+    "KpBydPlPozna": {
+        "name": "Bydgoszcz, pl. Poznański",
+        "city": "Bydgoszcz",
+        "lat": 53.121764,
+        "lon": 17.987906
+    },
+    "PmGdaWyzwole": {
+        "name": "Gdańsk, ul. Wyzwolenia",
+        "city": "Gdańsk",
+        "lat": 54.400833,
+        "lon": 18.657497
+    },
+    "DsLegPoraz": {
+        "name": "Legnica - Porazińskiej",
+        "city": "Legnica",
+        "lat": 51.193519,
+        "lon": 16.135192
+    },
+    "DsSzkPor1MajMOB": {
+        "name": "Szklarska Poręba - 1 Maja",
+        "city": "Szklarska Poręba",
+        "lat": 50.822706,
+        "lon": 15.528251
+    },
+    "DsWitk09": {
+        "name": "Witków",
+        "city": "Witków",
+        "lat": 50.81652,
+        "lon": 16.122029
+    },
+    "SlTychyTolst": {
+        "name": "Tychy, ul. Tołstoja",
+        "city": "Tychy",
+        "lat": 50.099903,
+        "lon": 18.990236
+    },
+    "Pm.a03a": {
+        "name": "Gdańsk, ul. Wyzwolenia",
+        "city": "Gdańsk",
+        "lat": 54.400788,
+        "lon": 18.657332
+    },
+    "KpAirpInowr": {
+        "name": "Inowrocław, ul. Solankowa",
+        "city": "Inowrocław",
+        "lat": 52.793122,
+        "lon": 18.241044
+    },
+    "PkJasloSikor": {
+        "name": "Jaslo, ul. Sikorskiego",
+        "city": "Jasło",
+        "lat": 49.744886,
+        "lon": 21.454617
+    },
+    "ZpWiduBulRyb": {
+        "name": "Widuchowa",
+        "city": "Widuchowa",
+        "lat": 53.122325,
+        "lon": 14.382245
+    },
+    "PdAugustowUz": {
+        "name": "Augustów, Uzdrowisko",
+        "city": "Augustów",
+        "lat": 53.85255,
+        "lon": 22.984686
+    },
+    "ZpGryfMarwiceDO": {
+        "name": "Marwice",
+        "city": "Marwice",
+        "lat": 53.165,
+        "lon": 14.413889
+    },
+    "DsRadomierz": {
+        "name": "Radomierzyce",
+        "city": "Radomierzyce",
+        "lat": 51.0583,
+        "lon": 14.973735
+    },
+    "OpSkozleSP5": {
+        "name": "K-Koźle BASKI-SP5",
+        "city": "Stare Koźle",
+        "lat": 50.306944,
+        "lon": 18.219444
+    },
+    "Pm.a07a": {
+        "name": "AM7 Tczew",
+        "city": "Tczew",
+        "lat": 54.085836,
+        "lon": 18.787506
+    },
+    "KpAirpTorun": {
+        "name": "Toruń, ul. Wały gen. Sikorskiego",
+        "city": "Toruń",
+        "lat": 53.012475,
+        "lon": 18.605681
+    },
+    "MpTarBitStud": {
+        "name": "Tarnów, ul. Bitwy pod Studziankami",
+        "city": "Tarnów",
+        "lat": 50.020169,
+        "lon": 21.004167
+    },
+    "SkSwKrzyzZM": {
+        "name": "Stacja ZMŚP UJK w Kielcach",
+        "city": "Święty Krzyż",
+        "lat": 50.86225,
+        "lon": 21.053006
+    },
+    "MzSiedKonars": {
+        "name": "Siedlce, ul. Konarskiego",
+        "city": "Siedlce",
+        "lat": 52.172145,
+        "lon": 22.282001
+    },
+    "PmLebMalcz16": {
+        "name": "Lębork, ul. Malczewskiego",
+        "city": "Lębork",
+        "lat": 54.546167,
+        "lon": 17.746194
+    },
+    "MpTrzebOsZWM": {
+        "name": "Trzebinia, os. Związku Walki Młodych",
+        "city": "Trzebinia",
+        "lat": 50.159406,
+        "lon": 19.477464
+    },
+    "ZpSzczecinDO": {
+        "name": "Szczecin_Żółkiewskiego",
+        "city": "Szczecin",
+        "lat": 53.428815,
+        "lon": 14.532333
+    },
+    "OpKKozBSmial": {
+        "name": "Kędzierzyn-Koźle, ul. Śmiałego",
+        "city": "Kędzierzyn-Koźle",
+        "lat": 50.349608,
+        "lon": 18.236575
+    },
+    "LuGorzowWIOS_AUT": {
+        "name": "Gorzów Wlkp. ul. Kosynierów Gdyńskich",
+        "city": "Gorzów Wielkopolski",
+        "lat": 52.738214,
+        "lon": 15.228667
+    },
+    "MzWarAlNiepo": {
+        "name": "Warszawa, al. Niepodległości",
+        "city": "Warszawa",
+        "lat": 52.219298,
+        "lon": 21.004724
+    },
+    "PkNiskoSzkla": {
+        "name": "Nisko, ul. Szklarniowa",
+        "city": "Nisko",
+        "lat": 50.529892,
+        "lon": 22.112467
+    },
+    "SkNowiParkow": {
+        "name": "Nowiny, ul. Parkowa",
+        "city": "Nowiny",
+        "lat": 50.823108,
+        "lon": 20.533506
+    },
+    "DsCzer02": {
+        "name": "Czerniawa",
+        "city": "Czerniawa",
+        "lat": 50.912475,
+        "lon": 15.31219
+    },
+    "LdPioTrKraPr": {
+        "name": "Piotrków Trybunalski, ul. Krakowskie Przedmieście",
+        "city": "Piotrków Trybunalski",
+        "lat": 51.404406,
+        "lon": 19.696956
+    },
+    "PdSuwPulaski": {
+        "name": "Suwałki, ul. Pułaskiego 73",
+        "city": "Suwałki",
+        "lat": 54.117878,
+        "lon": 22.934608
+    },
+    "MzPlockPKN1": {
+        "name": "Płock-Trzepowo",
+        "city": "Trzepowo",
+        "lat": 52.5888,
+        "lon": 19.724289
+    },
+    "KpKruszwicamob": {
+        "name": "Kruszwica",
+        "city": "Kruszwica",
+        "lat": 52.678056,
+        "lon": 18.314167
+    },
+    "MzWarszBernWoda": {
+        "name": "Warszawa-Bernardyńska",
+        "city": "Warszawa",
+        "lat": 52.191733,
+        "lon": 21.051053
+    },
+    "MpOlkuszWIOSNull1205": {
+        "name": "Olkusz, ul. Francesco Nullo",
+        "city": "Olkusz",
+        "lat": 50.277569,
+        "lon": 19.569869
+    },
+    "DsWitka": {
+        "name": "Witka",
+        "city": "Witka",
+        "lat": 51.041136,
+        "lon": 14.980327
+    },
+    "DsOlawaSemi": {
+        "name": "Oława, ul. Żołnierzy Armii Krajowej",
+        "city": "Oława",
+        "lat": 50.942073,
+        "lon": 17.291333
+    },
+    "PkJasloWIOSFlor": {
+        "name": "Jasło-Floriańska-WIOS",
+        "city": "Jasło",
+        "lat": 49.739167,
+        "lon": 21.482778
+    },
+    "LuSulecDudka": {
+        "name": "Sulęcin ul. Dudka",
+        "city": "Sulęcin",
+        "lat": 52.437722,
+        "lon": 15.122444
+    },
+    "SlSosnoLubel": {
+        "name": "Sosnowiec, ul. Lubelska",
+        "city": "Sosnowiec",
+        "lat": 50.285956,
+        "lon": 19.184399
+    },
+    "ZpKoszArKraj": {
+        "name": "Koszalin, ul. Armii Krajowej",
+        "city": "Koszalin",
+        "lat": 54.193986,
+        "lon": 16.172544
+    },
+    "DsWalbrzWyso": {
+        "name": "Wałbrzych, ul. Wysockiego",
+        "city": "Wałbrzych",
+        "lat": 50.768729,
+        "lon": 16.269677
+    },
+    "LbPulaKarpin": {
+        "name": "Puławy, ul. Karpińskiego",
+        "city": "Puławy",
+        "lat": 51.419047,
+        "lon": 21.961089
+    },
+    "DsOlawZolnAK": {
+        "name": "Oława, ul. Żołnierzy Armii Krajowej",
+        "city": "Oława",
+        "lat": 50.942073,
+        "lon": 17.291333
+    },
+    "LdRadomsSoko": {
+        "name": "Radomsko-Sokola4",
+        "city": "Radomsko",
+        "lat": 51.063992,
+        "lon": 19.451164
+    },
+    "KpDAFAleksandrowK": {
+        "name": "Aleksandrów Kujawski",
+        "city": "Aleksandrów Kujawski",
+        "lat": 52.878333,
+        "lon": 18.6975
+    },
+    "Pm.a09a": {
+        "name": "AM9 Gdynia Redłowo",
+        "city": "Gdynia",
+        "lat": 54.483333,
+        "lon": 18.55
+    },
+    "MpTarnowWIOSSoli6303": {
+        "name": "Tarnów Al. Solidarności",
+        "city": "Tarnów",
+        "lat": 50.016111,
+        "lon": 20.983611
+    },
+    "DsZabkPowWar": {
+        "name": "Ząbkowice Śląskie",
+        "city": "Ząbkowice Śląskie",
+        "lat": 50.592325,
+        "lon": 16.819786
+    },
+    "MzSiedlceKonar": {
+        "name": "Siedlce, ul. Konarskiego",
+        "city": "Siedlce",
+        "lat": 52.172145,
+        "lon": 22.282001
+    },
+    "KpSepolno": {
+        "name": "Sępólno Krajeńskie",
+        "city": "Sępólno Krajeńskie",
+        "lat": 53.4475,
+        "lon": 17.527778
+    },
+    "DsZgorzOrz": {
+        "name": "Zgorzelec - Orzeszkowej",
+        "city": "Zgorzelec",
+        "lat": 51.130156,
+        "lon": 15.001958
+    },
+    "KpDAFNieszawa": {
+        "name": "Nieszawa",
+        "city": "Nieszawa",
+        "lat": 52.838611,
+        "lon": 18.895
+    },
+    "PdBialyMiejska": {
+        "name": "Białystok, ul. Waszyngtona",
+        "city": "Białystok",
+        "lat": 53.126689,
+        "lon": 23.155869
+    },
+    "WpPoznSzwajc": {
+        "name": "Poznań ul. Szwajcarska",
+        "city": "Poznań",
+        "lat": 52.390879,
+        "lon": 16.998053
+    },
+    "MzLegionZegIMGW": {
+        "name": "Legionowo, ul. Zegrzyńska",
+        "city": "Legionowo",
+        "lat": 52.407578,
+        "lon": 20.955928
+    },
+    "MzGranicaKPN": {
+        "name": "Granica, KPN",
+        "city": "Granica",
+        "lat": 52.285858,
+        "lon": 20.454653
+    },
+    "KpDAFMarusza": {
+        "name": "Marusza (stacja mobilna)",
+        "city": "Grudziądz",
+        "lat": 53.453889,
+        "lon": 18.791667
+    },
+    "Pm.a04a": {
+        "name": "Gdynia, ul. Porębskiego",
+        "city": "Gdynia",
+        "lat": 54.560836,
+        "lon": 18.493331
+    },
+    "KpToruStorczMOB": {
+        "name": "Toruń, ul. Storczykowa",
+        "city": "Toruń",
+        "lat": 53.041945,
+        "lon": 18.595036
+    },
+    "SlSosnoSosn_lubel": {
+        "name": "Sosnowiec, ul. Lubelska",
+        "city": "Sosnowiec",
+        "lat": 50.285956,
+        "lon": 19.184399
+    },
+    "PmGdaWyzwo03": {
+        "name": "Gdańsk, ul. Wyzwolenia",
+        "city": "Gdańsk",
+        "lat": 54.400833,
+        "lon": 18.657497
+    },
+    "DsLadekMOB": {
+        "name": "Lądek-Zdrój",
+        "city": "Lądek-Zdrój",
+        "lat": 50.341864,
+        "lon": 16.889899
+    },
+    "MzPlockPKN": {
+        "name": "Płock, ul. Królowej Jadwigi",
+        "city": "Płock",
+        "lat": 52.556279,
+        "lon": 19.687672
+    },
+    "SlZlotPotLes": {
+        "name": "Złoty Potok, Leśniczówka",
+        "city": "Złoty Potok",
+        "lat": 50.710889,
+        "lon": 19.458797
+    },
+    "LdZgieMielcz": {
+        "name": "Zgierz, ul. Mielczarskiego",
+        "city": "Zgierz",
+        "lat": 51.856692,
+        "lon": 19.421231
+    },
+    "MzPlocMiReja": {
+        "name": "Płock, ul. Reja",
+        "city": "Płock",
+        "lat": 52.550938,
+        "lon": 19.709791
+    },
+    "SkGoluUjWody": {
+        "name": "Gołuchów, Ujęcie Wody",
+        "city": "Gołuchów",
+        "lat": 50.621482,
+        "lon": 20.614057
+    },
+    "WmPuszczaBor": {
+        "name": "Diabla Góra, Puszcza Borecka",
+        "city": "Diabla Góra",
+        "lat": 54.124819,
+        "lon": 22.038056
+    },
+    "SlJastrZdroj": {
+        "name": "Jastrzębie-Zdrój, Al.J.Piłsudskiego/Harcerska",
+        "city": "Jastrzębie-Zdrój",
+        "lat": 49.952544,
+        "lon": 18.607953
+    },
+    "MzWarszMarsz": {
+        "name": "Warszawa-Marszałkowska",
+        "city": "Warszawa",
+        "lat": 52.225157,
+        "lon": 21.014803
+    },
+    "KpWabrzstmob": {
+        "name": "Wąbrzeźno (stacja mobilna)",
+        "city": "Wąbrzeźno",
+        "lat": 53.278333,
+        "lon": 18.966667
+    },
+    "KpTorunOPSIS": {
+        "name": "Toruń, OPSIS",
+        "city": "Toruń",
+        "lat": 53.013611,
+        "lon": 18.604722
+    },
+    "MzWarszSGGW": {
+        "name": "Warszawa-Nowoursynowska",
+        "city": "Warszawa",
+        "lat": 52.160556,
+        "lon": 21.047778
+    },
+    "SkMalogCemen": {
+        "name": "Małogoszcz Cementownia",
+        "city": "Małogoszcz",
+        "lat": 50.827467,
+        "lon": 20.288276
+    },
+    "LbZamoHrubie": {
+        "name": "Zamość, ul. Hrubieszowska",
+        "city": "Zamość",
+        "lat": 50.716628,
+        "lon": 23.290247
+    },
+    "WmGoldapWIOS_Jacwies": {
+        "name": "Gołdap, ul. Jaćwieska",
+        "city": "Gołdap",
+        "lat": 54.305908,
+        "lon": 22.307681
+    },
+    "DsSnie04": {
+        "name": "Śnieżne Kotły",
+        "city": "Śnieżne Kotły",
+        "lat": 50.778373,
+        "lon": 15.557425
+    },
+    "MpKrakowWIOSAKra6117": {
+        "name": "Kraków, Aleja Krasińskiego",
+        "city": "Kraków",
+        "lat": 50.057678,
+        "lon": 19.926189
+    },
+    "MzTluszczJKiel": {
+        "name": "Tłuszcz-Kielaka",
+        "city": "Tłuszcz",
+        "lat": 52.425833,
+        "lon": 21.429167
+    },
+    "KpBydgPlPozn": {
+        "name": "Bydgoszcz, pl. Poznański",
+        "city": "Bydgoszcz",
+        "lat": 53.121764,
+        "lon": 17.987906
+    },
+    "ZpSzczecin001": {
+        "name": "Szczecin, ul. Andrzejewskiego",
+        "city": "Szczecin",
+        "lat": 53.380975,
+        "lon": 14.663347
+    },
+    "KpWieniecZdrMOB": {
+        "name": "Airponter Wieniec Zdrój",
+        "city": "Wieniec-Zdrój",
+        "lat": 52.656866,
+        "lon": 18.987368
+    },
+    "PkRzeszRejta": {
+        "name": "Rzeszów, ul. Rejtana",
+        "city": "Rzeszów",
+        "lat": 50.024242,
+        "lon": 22.010575
+    },
+    "MpKrakowWIOSBuja6119": {
+        "name": "Kraków, ul. Bujaka",
+        "city": "Kraków",
+        "lat": 50.010575,
+        "lon": 19.949189
+    },
+    "KpSwiecPrzechowo": {
+        "name": "01 Przechowo",
+        "city": "Świecie Przechowo",
+        "lat": 53.398056,
+        "lon": 18.416389
+    },
+    "PmKosTargowa": {
+        "name": "Kościerzyna, ul. Targowa",
+        "city": "Kościerzyna",
+        "lat": 54.120694,
+        "lon": 17.975861
+    },
+    "OpOpoleMinor": {
+        "name": "Opole automat 3",
+        "city": "Opole",
+        "lat": 50.666961,
+        "lon": 17.922797
+    },
+    "MpRabkaWIOSRudn1112": {
+        "name": "Rabka ul. Rudnika",
+        "city": "Rabka-Zdrój",
+        "lat": 49.603611,
+        "lon": 19.9675
+    },
+    "KpToruKaszow": {
+        "name": "Toruń, ul. Przy Kaszowniku",
+        "city": "Toruń",
+        "lat": 53.017628,
+        "lon": 18.612808
+    },
+    "PdGrajNowickiego": {
+        "name": "Grajewo - lab. mobilne",
+        "city": "Grajewo",
+        "lat": 53.648508,
+        "lon": 22.4509
+    },
+    "SlZabSkloCur": {
+        "name": "Zabrze, ul. M. Curie-Skłodowskiej",
+        "city": "Zabrze",
+        "lat": 50.3165,
+        "lon": 18.772375
+    },
+    "SlCzestCzes_arkr1": {
+        "name": "Częstochowa, ul. AK/Jana Pawła II",
+        "city": "Częstochowa",
+        "lat": 50.817217,
+        "lon": 19.118997
+    },
+    "KpBydgWarszawska": {
+        "name": "Bydgoszcz, ul. Warszawska",
+        "city": "Bydgoszcz",
+        "lat": 53.134083,
+        "lon": 17.995708
+    },
+    "OpZdziePiast": {
+        "name": "Zdzieszowice, ul. Piastów",
+        "city": "Zdzieszowice",
+        "lat": 50.423533,
+        "lon": 18.120739
+    },
+    "DsOsieczow21": {
+        "name": "Osieczów",
+        "city": "Osieczów",
+        "lat": 51.31763,
+        "lon": 15.431719
+    },
+    "SlRybniRybn_borki": {
+        "name": "Rybnik, ul. Borki",
+        "city": "Rybnik",
+        "lat": 50.111181,
+        "lon": 18.516139
+    },
+    "KpWloclOpsis": {
+        "name": "OPSIS Włocławek",
+        "city": "Włocławek",
+        "lat": 52.663056,
+        "lon": 19.07
+    },
+    "DsDziePilsud": {
+        "name": "Dzierżoniów, ul. Piłsudskiego",
+        "city": "Dzierżoniów",
+        "lat": 50.732817,
+        "lon": 16.64805
+    },
+    "DsGlogMob": {
+        "name": "Głogów - Wita Stwosza - mobil",
+        "city": "Głogów",
+        "lat": 51.657022,
+        "lon": 16.097822
+    },
+    "PmSlupKniazi": {
+        "name": "Słupsk, ul. Kniaziewicza",
+        "city": "Słupsk",
+        "lat": 54.463611,
+        "lon": 17.046722
+    },
+    "MzWarszBielany": {
+        "name": "Warszawa, ul. Tołstoja",
+        "city": "Warszawa",
+        "lat": 52.285073,
+        "lon": 20.933018
+    },
+    "SlKatowKato_kossu": {
+        "name": "Katowice, ul. Kossutha",
+        "city": "Katowice",
+        "lat": 50.264611,
+        "lon": 18.975028
+    },
+    "MpSzymbaWIOS0507": {
+        "name": "Szymbark",
+        "city": "Szymbark",
+        "lat": 49.633714,
+        "lon": 21.116833
+    },
+    "LuLubsStrzelMOB": {
+        "name": "Lubsko, ul. Strzelecka",
+        "city": "Lubsko",
+        "lat": 51.784252,
+        "lon": 14.958101
+    },
+    "PmLebMalczew": {
+        "name": "Lębork, ul. Malczewskiego",
+        "city": "Lębork",
+        "lat": 54.546167,
+        "lon": 17.746194
+    },
+    "OpStrzOpWysz": {
+        "name": "Strzelce Opolskie, ul. Kard. Wyszyńskiego",
+        "city": "Strzelce Opolskie",
+        "lat": 50.509334,
+        "lon": 18.288206
+    },
+    "WmOstrodWIOS_Chrobre": {
+        "name": "WIOŚ Ostróda ul. Chrobrego",
+        "city": "Ostróda",
+        "lat": 53.692469,
+        "lon": 19.969778
+    },
+    "LdPiotrkWIOSAKrakPrz": {
+        "name": "Piotrków Trybunalski, ul. Krakowskie Przedmieście",
+        "city": "Piotrków Trybunalski",
+        "lat": 51.404406,
+        "lon": 19.696956
+    },
+    "ZpSzczBudzWosMOB": {
+        "name": "Szczecin_Budzysza Wosia",
+        "city": "Szczecin",
+        "lat": 53.446761,
+        "lon": 14.507294
+    },
+    "WpPoznRatajeMOB": {
+        "name": "Poznań - RatajeMOB",
+        "city": "Poznań",
+        "lat": 52.391728,
+        "lon": 16.998578
+    },
+    "DsCzar07": {
+        "name": "Czarna Góra",
+        "city": "Czarna Góra",
+        "lat": 50.255072,
+        "lon": 16.801641
+    },
+    "DsWrocWisA": {
+        "name": "Wrocław, al. Wiśniowa",
+        "city": "Wrocław",
+        "lat": 51.086225,
+        "lon": 17.012689
+    },
+    "WpWKP002": {
+        "name": "Poznań, ul. Dąbrowskiego",
+        "city": "Poznań",
+        "lat": 52.420319,
+        "lon": 16.877289
+    },
+    "LdGajewUjWod": {
+        "name": "Gajew, Ujęcie Wody",
+        "city": "Gajew",
+        "lat": 52.143258,
+        "lon": 19.233217
+    },
+    "KpTorunDziewulsk": {
+        "name": "Toruń, ul. Dziewulskiego",
+        "city": "Toruń",
+        "lat": 53.028647,
+        "lon": 18.666103
+    },
+    "MzWarTarKondra": {
+        "name": "Warszawa, ul. Kondratowicza",
+        "city": "Warszawa",
+        "lat": 52.290864,
+        "lon": 21.042458
+    },
+    "Pm.a02a": {
+        "name": "AM2 Gdańsk Stogi",
+        "city": "Gdańsk",
+        "lat": 54.367778,
+        "lon": 18.701111
+    },
+    "LbPulawyLubelska": {
+        "name": "Puławy Ul. Lubelska",
+        "city": "Puławy",
+        "lat": 51.417258,
+        "lon": 21.972761
+    },
+    "LbLubObywate": {
+        "name": "Lublin, ul. Obywatelska",
+        "city": "Lublin",
+        "lat": 51.259431,
+        "lon": 22.569133
+    },
+    "SlGoczaUzdroMOB": {
+        "name": "Goczałkowice Zdrój, ul. Parkowa",
+        "city": "Goczałkowice-Zdrój",
+        "lat": 49.93785,
+        "lon": 18.975594
+    },
+    "WmKetrWojPolMOB": {
+        "name": "Kętrzyn, ul. Wojska Polskiego",
+        "city": "Kętrzyn",
+        "lat": 54.081439,
+        "lon": 21.369823
+    },
+    "KpSwiecJPawlMOB": {
+        "name": "Świecie, al. Jana Pawła II",
+        "city": "Świecie",
+        "lat": 53.40758,
+        "lon": 18.428751
+    },
+    "PmChojPlEmsdMOB": {
+        "name": "Chojnice, Pl. Emsdetten",
+        "city": "Chojnice",
+        "lat": 53.696546,
+        "lon": 17.5645
+    },
+    "OpOlesSlowac": {
+        "name": "Olesno, ul. Słowackiego",
+        "city": "Olesno",
+        "lat": 50.876983,
+        "lon": 18.416878
+    },
+    "ZpSzczecPrze": {
+        "name": "Szczecinek, ul. Przemysłowa",
+        "city": "Szczecinek",
+        "lat": 53.698902,
+        "lon": 16.704556
+    },
+    "Pm.a09aN": {
+        "name": "Gdynia, ul. Szafranowa",
+        "city": "Gdynia",
+        "lat": 54.465758,
+        "lon": 18.464911
+    },
+    "MpSkawOsOgro": {
+        "name": "Skawina, os. Ogrody",
+        "city": "Skawina",
+        "lat": 49.971047,
+        "lon": 19.830422
+    },
+    "LdLodzWIOSAGdanska": {
+        "name": "Łódź, ul. Gdańska",
+        "city": "Łódź",
+        "lat": 51.775378,
+        "lon": 19.450992
+    },
+    "KpTorunLotnisko": {
+        "name": "Toruń, LOTNISKO",
+        "city": "Toruń",
+        "lat": 53.028333,
+        "lon": 18.561678
+    },
+    "WmElkStadion": {
+        "name": "Ełk, ul. Piłsudskiego",
+        "city": "Ełk",
+        "lat": 53.828389,
+        "lon": 22.348338
+    },
+    "PdBialPPiech": {
+        "name": "Białystok, ul. 42 Pułku Piechoty",
+        "city": "Białystok",
+        "lat": 53.144122,
+        "lon": 23.216322
+    },
+    "LdLodzKilins": {
+        "name": "Łódź-Kilińskiego 102/102a",
+        "city": "Łódź",
+        "lat": 51.763801,
+        "lon": 19.467132
+    },
+    "MzWarMarszal": {
+        "name": "Warszawa-Marszałkowska",
+        "city": "Warszawa",
+        "lat": 52.225157,
+        "lon": 21.014803
+    },
+    "WpKozieosLes": {
+        "name": "Koziegłowy, os.Leśne",
+        "city": "Koziegłowy",
+        "lat": 52.449295,
+        "lon": 16.999634
+    },
+    "KpWloclChelmMOB": {
+        "name": "Airpointer Włocławek",
+        "city": "Włocławek",
+        "lat": 52.672648,
+        "lon": 19.079261
+    },
+    "SlPiekaPiek_darwi": {
+        "name": "PiekaryŚl-darw-WIOŚ",
+        "city": "Piekary Śląskie",
+        "lat": -999.0,
+        "lon": -999.0
+    },
+    "ZpSzczecin004": {
+        "name": "Szczecin_Łączna",
+        "city": "Szczecin",
+        "lat": 53.470889,
+        "lon": 14.55625
+    },
+    "KpWloclKalis": {
+        "name": "Włocławek, ul. Kaliska",
+        "city": "Włocławek",
+        "lat": 52.637394,
+        "lon": 19.044486
+    },
+    "DsStrzegomMOB": {
+        "name": "Strzegom",
+        "city": "Strzegom",
+        "lat": 50.969633,
+        "lon": 16.348469
+    },
+    "LuSmolBytnic": {
+        "name": "Smolary Bytnickie",
+        "city": "Smolary Bytnickie",
+        "lat": 52.172222,
+        "lon": 15.206667
+    },
+    "SkMalo11List": {
+        "name": "Małogoszcz, ul. 11 Listopada",
+        "city": "Małogoszcz",
+        "lat": 50.808305,
+        "lon": 20.271141
+    },
+    "SkMaloSlonec": {
+        "name": "Małogoszcz, ul. Słoneczna",
+        "city": "Małogoszcz",
+        "lat": 50.80961,
+        "lon": 20.266032
+    },
+    "KpAirpGrudz": {
+        "name": "Grudziądz, ul. Piłsudskiego",
+        "city": "Grudziądz",
+        "lat": 53.49355,
+        "lon": 18.762139
+    },
+    "LdRadomsRoln": {
+        "name": "Radomsko, ul. Rolna",
+        "city": "Radomsko",
+        "lat": 51.067417,
+        "lon": 19.448714
+    },
+    "LdLodzCzerni": {
+        "name": "Łódź, ul. Czernika",
+        "city": "Łódź",
+        "lat": 51.75805,
+        "lon": 19.529786
+    },
+    "MzPlockPKN2": {
+        "name": "Płock-Maszewo",
+        "city": "Maszewo Duże",
+        "lat": 52.584167,
+        "lon": 19.6114
+    },
+    "SlBielPartyz": {
+        "name": "Bielsko-Biała, ul.Partyzantów",
+        "city": "Bielsko-Biała",
+        "lat": 49.802075,
+        "lon": 19.04861
+    },
+    "DsZgorBohGet": {
+        "name": "Zgorzelec, ul. Bohaterów Getta",
+        "city": "Zgorzelec",
+        "lat": 51.150391,
+        "lon": 15.008175
+    },
+    "WmGoldUzdrowMOB": {
+        "name": "WIOŚ Gołdap-Uzdrowisko",
+        "city": "Gołdap",
+        "lat": 54.328176,
+        "lon": 22.332173
+    },
+    "PmGdyWendy10": {
+        "name": "AM10 Gdynia Śródmieście",
+        "city": "Gdynia",
+        "lat": 54.525274,
+        "lon": 18.536382
+    },
+    "Pm.a10a": {
+        "name": "AM10 Gdynia Śródmieście",
+        "city": "Gdynia",
+        "lat": 54.525274,
+        "lon": 18.536382
+    },
+    "SkSwietKrzyz": {
+        "name": "Stacja ZMŚP UJK w Kielcach",
+        "city": "Święty Krzyż",
+        "lat": 50.86225,
+        "lon": 21.053006
+    },
+    "SlBytomByto_modrz": {
+        "name": "Bytom_modrz-WIOŚ",
+        "city": "Bytom",
+        "lat": 50.333333,
+        "lon": 18.896111
+    },
+    "DsKudowaMOB": {
+        "name": "Kudowa-Zdrój",
+        "city": "Kudowa-Zdrój",
+        "lat": 50.447096,
+        "lon": 16.238509
+    },
+    "KpDAFRadzyn": {
+        "name": "Radzyń Chełmiński (stacja mobilna)",
+        "city": "Radzyń Chełmiński",
+        "lat": 53.381944,
+        "lon": 18.936944
+    },
+    "WpWKP009": {
+        "name": "WKPPiotrkowice09",
+        "city": "Piotrkowice",
+        "lat": 52.353806,
+        "lon": 18.345576
+    },
+    "MzZyrardRoosevel": {
+        "name": "Żyrardów, ul. Roosevelta",
+        "city": "Żyrardów",
+        "lat": 52.053811,
+        "lon": 20.429892
+    },
+    "ZpSzcSzczecinek010": {
+        "name": "Szczecinek, ul. Przemysłowa",
+        "city": "Szczecinek",
+        "lat": 53.698902,
+        "lon": 16.704556
+    },
+    "DsZgorzBohA": {
+        "name": "Zgorzelec, ul. Bohaterów Getta",
+        "city": "Zgorzelec",
+        "lat": 51.150391,
+        "lon": 15.008175
+    },
+    "PkRzeszPilsu": {
+        "name": "Rzeszów, ul. Piłsudskiego",
+        "city": "Rzeszów",
+        "lat": 50.040675,
+        "lon": 22.004656
+    },
+    "SkMalogCemen2": {
+        "name": "Małogoszcz, ul. 11 Listopada_cem2",
+        "city": "Małogoszcz",
+        "lat": 50.808311,
+        "lon": 20.271165
+    },
+    "OpBrzegPoprz": {
+        "name": "Brzeg, ul. Poprzeczna",
+        "city": "Brzeg",
+        "lat": 50.849509,
+        "lon": 17.462579
+    },
+    "DsBoleslaMOB": {
+        "name": "Bolesławiec",
+        "city": "Bolesławiec",
+        "lat": 51.263245,
+        "lon": 15.570354
+    },
+    "PdAugustoZdrMOB": {
+        "name": "Augustów - mobilne",
+        "city": "Augustów",
+        "lat": 53.859528,
+        "lon": 23.00075
+    },
+    "KpDAFGolub": {
+        "name": "Golub - Dobrzyń (stacja mobilna)",
+        "city": "Golub-Dobrzyń",
+        "lat": 53.120556,
+        "lon": 19.050556
+    },
+    "SkNowinyCemen2": {
+        "name": "Nowiny, ul. Parkowa",
+        "city": "Nowiny",
+        "lat": 50.823108,
+        "lon": 20.533506
+    },
+    "LdParzniUjWo": {
+        "name": "Parzniewice, Ujęcie Wody",
+        "city": "Parzniewice",
+        "lat": 51.291175,
+        "lon": 19.517556
+    },
+    "MzZyraRoosev": {
+        "name": "Żyrardów, ul. Roosevelta",
+        "city": "Żyrardów",
+        "lat": 52.053811,
+        "lon": 20.429892
+    },
+    "WmElbBazynsk": {
+        "name": "Elbląg, ul. Bażyńskiego",
+        "city": "Elbląg",
+        "lat": 54.167847,
+        "lon": 19.410942
+    },
+    "ZpKoszalin005": {
+        "name": "Koszalin, ul. Armii Krajowej",
+        "city": "Koszalin",
+        "lat": 54.193986,
+        "lon": 16.172544
+    },
+    "DsLubanMieszMOB": {
+        "name": "Lubań - Mieszka II",
+        "city": "Lubań",
+        "lat": 51.119011,
+        "lon": 15.275539
+    },
+    "DsLegZlotor": {
+        "name": "Legnica - Złotoryjska",
+        "city": "Legnica",
+        "lat": 51.188018,
+        "lon": 16.129061
+    },
+    "SlZywieZywi_slowa": {
+        "name": "Żywiec, ul.Słowackiego 2",
+        "city": "Żywiec",
+        "lat": 49.687897,
+        "lon": 19.205877
+    },
+    "DsDzierPilsA": {
+        "name": "Dzierżoniów, ul. Piłsudskiego",
+        "city": "Dzierżoniów",
+        "lat": 50.732817,
+        "lon": 16.64805
+    },
+    "KpDAFLasin": {
+        "name": "Łasin (stacja mobilna)",
+        "city": "Łasin",
+        "lat": 53.518333,
+        "lon": 19.089444
+    },
+    "ZpKamSzpitalMOB": {
+        "name": "Kamień Pomorski, ul. Szpitalna",
+        "city": "Kamień Pomorski",
+        "lat": 53.969714,
+        "lon": 14.776139
+    },
+    "PmLinieKos17": {
+        "name": "Liniewko Kościerskie",
+        "city": "Liniewko Kościerskie",
+        "lat": 54.104111,
+        "lon": 18.182972
+    },
+    "KpMogiNowMOB": {
+        "name": "Mogilno,Kościuszki",
+        "city": "Mogilno",
+        "lat": 52.656842,
+        "lon": 17.949565
+    },
+    "LbBiaSlupRPN": {
+        "name": "Biały Słup (RPN)",
+        "city": "Biały Słup",
+        "lat": 50.590806,
+        "lon": 22.997889
+    },
+    "PmGdaKacze02": {
+        "name": "AM2 Gdańsk Stogi",
+        "city": "Gdańsk",
+        "lat": 54.367778,
+        "lon": 18.701111
+    },
+    "SkChecBiaZag": {
+        "name": "Chęciny ul. Białego Zagłębia",
+        "city": "Chęciny",
+        "lat": 50.80448,
+        "lon": 20.469887
+    },
+    "PkPrzemyslWIOSGrunw": {
+        "name": "Przemyśl, ul. Grunwaldzka",
+        "city": "Przemyśl",
+        "lat": 49.784339,
+        "lon": 22.756239
+    },
+    "SlZoryzZory_sikor": {
+        "name": "Żory, Os. Gen. Władysława Sikorskiego 52",
+        "city": "Żory",
+        "lat": 50.028681,
+        "lon": 18.691222
+    },
+    "SlDabroDabr_ziolo": {
+        "name": "DąbGór_zioł-WIOŚ",
+        "city": "Dąbrowa Górnicza",
+        "lat": -999.0,
+        "lon": -999.0
+    },
+    "MzPiastowPulask": {
+        "name": "Piastów, ul. Pułaskiego",
+        "city": "Piastów",
+        "lat": 52.191728,
+        "lon": 20.837489
+    },
+    "ZpGryfStokiDO": {
+        "name": "Stoki",
+        "city": "Stoki",
+        "lat": 52.946944,
+        "lon": 14.342222
+    },
+    "SlCiesMickie": {
+        "name": "Cieszyn, ul. Mickiewicza 13",
+        "city": "Cieszyn",
+        "lat": 49.738136,
+        "lon": 18.639069
+    },
+    "ZpDabkiSztorMOB": {
+        "name": "Dąbki, ul. Sztormowa",
+        "city": "Dąbki",
+        "lat": 54.377492,
+        "lon": 16.310728
+    },
+    "PmMalMicki15": {
+        "name": "Malbork, ul. Mickiewicza",
+        "city": "Malbork",
+        "lat": 54.031247,
+        "lon": 19.032899
+    },
+    "LbKrasnobrod": {
+        "name": "Krasnobród, ul. Sanatoryjna",
+        "city": "Krasnobród",
+        "lat": 50.549297,
+        "lon": 23.197317
+    },
+    "WmOlsztyWIOS_Puszkin": {
+        "name": "Olsztyn, ul. Puszkina",
+        "city": "Olsztyn",
+        "lat": 53.789233,
+        "lon": 20.486075
+    },
+    "SlDabro1000L": {
+        "name": "Dąbrowa Górnicza, ul. Tysiąclecia",
+        "city": "Dąbrowa Górnicza",
+        "lat": 50.329111,
+        "lon": 19.231222
+    },
+    "DsDzialoszyn": {
+        "name": "Działoszyn",
+        "city": "Działoszyn",
+        "lat": 50.972167,
+        "lon": 14.941319
+    },
+    "Pm.polpharma.01.a": {
+        "name": "POLPHARMA Starogard Gdański - Lubichowska",
+        "city": "Starogard Gdański",
+        "lat": 53.965664,
+        "lon": 18.527636
+    },
+    "MzWarszUrsynow": {
+        "name": "Warszawa, ul. Wokalna",
+        "city": "Warszawa",
+        "lat": 52.160772,
+        "lon": 21.033819
+    },
+    "KpToruWSikor": {
+        "name": "Toruń, ul. Wały gen. Sikorskiego",
+        "city": "Toruń",
+        "lat": 53.012475,
+        "lon": 18.605681
+    },
+    "SkKielTargow": {
+        "name": "Kielce, ul. Targowa",
+        "city": "Kielce",
+        "lat": 50.878998,
+        "lon": 20.633692
+    },
+    "PmGdyPorebsk": {
+        "name": "Gdynia, ul. Porębskiego",
+        "city": "Gdynia",
+        "lat": 54.560836,
+        "lon": 18.493331
+    },
+    "SkMalogCemen3": {
+        "name": "Małogoszcz, ul. 11 Listopada",
+        "city": "Małogoszcz",
+        "lat": 50.808305,
+        "lon": 20.271141
+    },
+    "DsZabkowSemi": {
+        "name": "Ząbkowice Śląskie",
+        "city": "Ząbkowice Śląskie",
+        "lat": 50.592325,
+        "lon": 16.819786
+    },
+    "MzPlockPKN3": {
+        "name": "Płock-Chełpowo",
+        "city": "Chełpowo",
+        "lat": 52.5675,
+        "lon": 19.6875
+    },
+    "PmGdaLeczkow": {
+        "name": "Gdańsk, ul. Leczkowa",
+        "city": "Gdańsk",
+        "lat": 54.380279,
+        "lon": 18.620274
+    },
+    "MpNoSaczNadb": {
+        "name": "Nowy Sącz, ul. Nadbrzeżna",
+        "city": "Nowy Sącz",
+        "lat": 49.619281,
+        "lon": 20.714403
+    },
+    "LbFlorianRPN": {
+        "name": "Florianka, RPN",
+        "city": "Florianka",
+        "lat": 50.551894,
+        "lon": 22.982861
+    },
+    "KpAirpWiktorowo": {
+        "name": "Lafarge- Airpointer",
+        "city": "Wiktorowo",
+        "lat": 52.822942,
+        "lon": 17.859031
+    },
+    "LdParzniWIOSAParznie": {
+        "name": "Parzniewice, Ujęcie Wody",
+        "city": "Parzniewice",
+        "lat": 51.291175,
+        "lon": 19.517556
+    },
+    "KpCiechoTezniowa": {
+        "name": "Ciechocinek, ul. Tężniowa",
+        "city": "Ciechocinek",
+        "lat": 52.888422,
+        "lon": 18.780908
+    },
+    "LuGorzKosGdy": {
+        "name": "Gorzów Wlkp. ul. Kosynierów Gdyńskich",
+        "city": "Gorzów Wielkopolski",
+        "lat": 52.738214,
+        "lon": 15.228667
+    },
+    "SkKielJagiel": {
+        "name": "Kielce, ul. Jagiellońska",
+        "city": "Kielce",
+        "lat": 50.872549,
+        "lon": 20.604998
+    },
+    "ZpSzczPils02": {
+        "name": "Szczecin, ul. Piłsudskiego",
+        "city": "Szczecin",
+        "lat": 53.432169,
+        "lon": 14.5539
+    },
+    "DsJgCiepA": {
+        "name": "Jelenia Góra - Cieplice (AUT)",
+        "city": "Jelenia Góra",
+        "lat": 50.861853,
+        "lon": 15.678761
+    },
+    "LbLublinWIOS": {
+        "name": "Lublin, ul. Obywatelska",
+        "city": "Lublin",
+        "lat": 51.259431,
+        "lon": 22.569133
+    },
+    "KpBydgWzgWolnosci": {
+        "name": "Bydgoszcz Wzgórze Wolności",
+        "city": "Bydgoszcz",
+        "lat": 53.115833,
+        "lon": 18.016111
+    },
+    "DsPolanSportMOB": {
+        "name": "Polanica-Zdrój",
+        "city": "Polanica-Zdrój",
+        "lat": 50.415758,
+        "lon": 16.513058
+    },
+    "MpSzarowWIOS1908": {
+        "name": "Szarów",
+        "city": "Szarów",
+        "lat": 50.007014,
+        "lon": 20.258475
+    },
+    "MzPlockOpsis": {
+        "name": "Płock-Opsis",
+        "city": "Płock",
+        "lat": 52.549779,
+        "lon": 19.691923
+    },
+    "WpWKPKalisz007/10": {
+        "name": "Kalisz, ul. Wyszyńskiego",
+        "city": "Kalisz",
+        "lat": 51.74795,
+        "lon": 18.049063
+    },
+    "WpWKP010": {
+        "name": "WpWKPAdamów10",
+        "city": "Adamów",
+        "lat": 52.153849,
+        "lon": 18.362573
+    },
+    "KpGrudPilsud": {
+        "name": "Grudziądz, ul. Piłsudskiego",
+        "city": "Grudziądz",
+        "lat": 53.49355,
+        "lon": 18.762139
+    },
+    "SkKielTransp": {
+        "name": "Kielce WIOŚ Al. IX Wieków Kielc",
+        "city": "Kielce",
+        "lat": 50.875,
+        "lon": 20.629167
+    },
+    "KpBydgCO": {
+        "name": "Bydgoszcz Centrum Onkologiczne",
+        "city": "Bydgoszcz",
+        "lat": 53.150833,
+        "lon": 18.131389
+    },
+    "DsCzerStraza": {
+        "name": "Czerniawa",
+        "city": "Czerniawa",
+        "lat": 50.912475,
+        "lon": 15.31219
+    },
+    "ZpKoszChopin": {
+        "name": "Koszalin, ul. Chopina",
+        "city": "Koszalin",
+        "lat": 54.194114,
+        "lon": 16.211672
+    },
+    "KpTorunKaszownik": {
+        "name": "Toruń, ul. Przy Kaszowniku",
+        "city": "Toruń",
+        "lat": 53.017628,
+        "lon": 18.612808
+    },
+    "SkPolanRuszcz": {
+        "name": "Połaniec, ul. Ruszczańska",
+        "city": "Połaniec",
+        "lat": 50.429014,
+        "lon": 21.277367
+    },
+    "LuWschowWIOS_AUT": {
+        "name": "Wschowa ul. Kazimierza Wielkiego",
+        "city": "Wschowa",
+        "lat": 51.799722,
+        "lon": 16.3175
+    },
+    "MzOtwoBrzozo": {
+        "name": "Otwock, ul. Brzozowa",
+        "city": "Otwock",
+        "lat": 52.115725,
+        "lon": 21.237297
+    },
+    "SlKatoKossut": {
+        "name": "Katowice, ul. Kossutha",
+        "city": "Katowice",
+        "lat": 50.264611,
+        "lon": 18.975028
+    },
+    "ZpPolczSolanMOB": {
+        "name": "Uzdrowisko_Połczyn-Zdrój",
+        "city": "Połczyn-Zdrój",
+        "lat": 53.755652,
+        "lon": 16.089278
+    },
+    "SlDabroTysia": {
+        "name": "Dąbrowa Górnicza, ul. Tysiąclecia",
+        "city": "Dąbrowa Górnicza",
+        "lat": 50.329111,
+        "lon": 19.231222
+    },
+    "LuSwiebodMOB": {
+        "name": "Świebodzin,ul. Gen.W.Sikorskiego",
+        "city": "Świebodzin",
+        "lat": 52.245444,
+        "lon": 15.527571
+    },
+    "DsKlodzSzkol": {
+        "name": "Kłodzko, ul. Szkolna",
+        "city": "Kłodzko",
+        "lat": 50.433493,
+        "lon": 16.65366
+    },
+    "WpPoznDabrow": {
+        "name": "Poznań, ul. Dąbrowskiego",
+        "city": "Poznań",
+        "lat": 52.420319,
+        "lon": 16.877289
+    },
+    "SlRaciborzWPMOB": {
+        "name": "Racibórz, Wojska Polskiego",
+        "city": "Racibórz",
+        "lat": 50.091142,
+        "lon": 18.216261
+    },
+    "MzWarszKrucza": {
+        "name": "Warszawa-Krucza",
+        "city": "Warszawa",
+        "lat": 52.224583,
+        "lon": 21.019039
+    },
+    "Pm.AM15.a": {
+        "name": "Malbork, ul. Mickiewicza",
+        "city": "Malbork",
+        "lat": 54.031247,
+        "lon": 19.032899
+    },
+    "Pm.AM17.a": {
+        "name": "Liniewko Kościerskie",
+        "city": "Liniewko Kościerskie",
+        "lat": 54.104111,
+        "lon": 18.182972
+    },
+    "MzRadomTochter": {
+        "name": "Radom, ul. Tochtermana",
+        "city": "Radom",
+        "lat": 51.399084,
+        "lon": 21.147474
+    },
+    "LuSlubWIOS_AUT": {
+        "name": "Słubice ul. Woj Pol",
+        "city": "Słubice",
+        "lat": 52.355833,
+        "lon": 14.564167
+    },
+    "PmKosTargo12": {
+        "name": "Kościerzyna, ul. Targowa",
+        "city": "Kościerzyna",
+        "lat": 54.120694,
+        "lon": 17.975861
+    },
+    "KpZielBoryTu": {
+        "name": "Zielonka, Bory Tucholskie",
+        "city": "Zielonka",
+        "lat": 53.662117,
+        "lon": 17.934017
+    },
+    "WpSzamotKollMOB": {
+        "name": "Szamotuły, ul. Kołłątaja",
+        "city": "Szamotuły",
+        "lat": 52.612277,
+        "lon": 16.58815
+    },
+    "LdLodzWIOSAZachodn": {
+        "name": "Łódź-Zachodnia 40",
+        "city": "Łódź",
+        "lat": 51.777603,
+        "lon": 19.452408
+    },
+    "SlSosnoSosn_narut": {
+        "name": "Sosnowiec_narut-WIOŚ/WSSE",
+        "city": "Sosnowiec",
+        "lat": 50.273889,
+        "lon": 19.146956
+    },
+    "KpDAFChelmza": {
+        "name": "Chełmża (stacja mobilna)",
+        "city": "Chełmża",
+        "lat": 53.186389,
+        "lon": 18.610556
+    },
+    "SkSkarz1MajaMOB": {
+        "name": "Skarżysko-Kamienna, ul. 1 Maja",
+        "city": "Skarżysko-Kamienna",
+        "lat": 51.115842,
+        "lon": 20.891593
+    },
+    "KpChelmLunawMOB": {
+        "name": "Chełmno, Łunawska 3A",
+        "city": "Chełmno",
+        "lat": 53.351975,
+        "lon": 18.447498
+    },
+    "LbLublin_Krasn": {
+        "name": "Lublin Al. Kraśnicka",
+        "city": "Lublin",
+        "lat": 51.247225,
+        "lon": 22.523883
+    },
+    "WmGoldJacwie": {
+        "name": "Gołdap, ul. Jaćwieska",
+        "city": "Gołdap",
+        "lat": 54.305908,
+        "lon": 22.307681
+    },
+    "LdPabianWIOSAKonstan": {
+        "name": "Pabianice, ul. Konstantynowska",
+        "city": "Pabianice",
+        "lat": 51.667981,
+        "lon": 19.368683
+    },
+    "DsWrocKorzA": {
+        "name": "Wrocław, wyb. Conrada-Korzeniowskiego",
+        "city": "Wrocław",
+        "lat": 51.129378,
+        "lon": 17.02925
+    },
+    "MpSkawinWIOSOsie0606": {
+        "name": "Skawina, os. Ogrody",
+        "city": "Skawina",
+        "lat": 49.971047,
+        "lon": 19.830422
+    },
+    "DsLegRzeczA": {
+        "name": "Legnica, ul. Polarna",
+        "city": "Legnica",
+        "lat": 51.208104,
+        "lon": 16.183784
+    },
+    "ZpSzczPilsud": {
+        "name": "Szczecin, ul. Piłsudskiego",
+        "city": "Szczecin",
+        "lat": 53.432169,
+        "lon": 14.5539
+    },
+    "DsJelw05": {
+        "name": "Jeleniów",
+        "city": "Jeleniów",
+        "lat": 51.224843,
+        "lon": 15.232984
+    },
+    "PkJasloWIOSSikorskiego": {
+        "name": "Jaslo, ul. Sikorskiego",
+        "city": "Jasło",
+        "lat": 49.744886,
+        "lon": 21.454617
+    },
+    "MpKrynicWIOSPark1009": {
+        "name": "Krynica, ul. Park Sportowy",
+        "city": "Krynica-Zdrój",
+        "lat": 49.427533,
+        "lon": 20.9512
+    },
+    "OpKrap3Maja": {
+        "name": "Krapkowice, ul. 3 Maja",
+        "city": "Krapkowice",
+        "lat": 50.486194,
+        "lon": 17.97477
+    },
+    "MzWarKondrat": {
+        "name": "Warszawa, ul. Kondratowicza",
+        "city": "Warszawa",
+        "lat": 52.290864,
+        "lon": 21.042458
+    },
+    "SlGliwicMewy": {
+        "name": "Gliwice, ul. Mewy",
+        "city": "Gliwice",
+        "lat": 50.279481,
+        "lon": 18.655736
+    },
+    "MzBelsIGFPAN": {
+        "name": "Belsk Duży, IGF PAN",
+        "city": "Belsk Duży",
+        "lat": 51.835242,
+        "lon": 20.791912
+    },
+    "SlZywieKoper": {
+        "name": "Żywiec, ul. Kopernika",
+        "city": "Żywiec",
+        "lat": 49.671602,
+        "lon": 19.234446
+    },
+    "DsWalbWysA": {
+        "name": "Wałbrzych, ul. Wysockiego",
+        "city": "Wałbrzych",
+        "lat": 50.768729,
+        "lon": 16.269677
+    },
+    "WpKonin311009D009102": {
+        "name": "Konin, ul. Wyszyńskiego",
+        "city": "Konin",
+        "lat": 52.22565,
+        "lon": 18.268927
+    },
+    "MpKrakBulwar": {
+        "name": "Kraków, ul. Bulwarowa",
+        "city": "Kraków",
+        "lat": 50.069308,
+        "lon": 20.053492
+    },
+    "PkRzeszWIOSSzop": {
+        "name": "Rzeszów-Szopena WIOS",
+        "city": "Rzeszów",
+        "lat": 50.034031,
+        "lon": 22.010733
+    },
+    "WmMragParkow": {
+        "name": "WIOŚ Mrągowo ul. Parkowa",
+        "city": "Mrągowo",
+        "lat": 53.866133,
+        "lon": 21.296122
+    },
+    "SlUstroCies_sana7": {
+        "name": "Ustroń, ul. Sanatoryjna",
+        "city": "Ustroń",
+        "lat": 49.719731,
+        "lon": 18.826722
+    },
+    "MpTrzebiWIOSZWM0305": {
+        "name": "Trzebinia, os. Związku Walki Młodych",
+        "city": "Trzebinia",
+        "lat": 50.159406,
+        "lon": 19.477464
+    },
+    "DsLegSmok": {
+        "name": "Legnica - Smokowicka",
+        "city": "Legnica",
+        "lat": 51.180776,
+        "lon": 16.098375
+    },
+    "PdGrajewoWPoMOB": {
+        "name": "Grajewo, ul. Wojska Polskiego",
+        "city": "Grajewo",
+        "lat": 53.639793,
+        "lon": 22.470274
+    },
+    "LuZielKrotka": {
+        "name": "Zielona Góra ul. Krótka",
+        "city": "Zielona Góra",
+        "lat": 51.939783,
+        "lon": 15.518861
+    },
+    "WpPilaKusoci": {
+        "name": "Pila, ul. Kusocińskiego",
+        "city": "Piła",
+        "lat": 53.154408,
+        "lon": 16.759572
+    },
+    "WmOstrPilsud": {
+        "name": "Ostróda, ul. Piłsudskiego",
+        "city": "Ostróda",
+        "lat": 53.694587,
+        "lon": 19.969041
+    },
+    "LdLodzWIOSACzernik": {
+        "name": "Łódź, ul. Czernika",
+        "city": "Łódź",
+        "lat": 51.75805,
+        "lon": 19.529786
+    },
+    "WpKaliSawick": {
+        "name": "Kalisz, ul. Wyszyńskiego",
+        "city": "Kalisz",
+        "lat": 51.74795,
+        "lon": 18.049063
+    },
+    "MpNSaczWIOSPija6204": {
+        "name": "Nowy Sącz, Pijarska",
+        "city": "Nowy Sącz",
+        "lat": 49.627222,
+        "lon": 20.688333
+    },
+    "LuZaryWIOS_AUT": {
+        "name": "Żary, ul. Szymanowskiego",
+        "city": "Żary",
+        "lat": 51.642656,
+        "lon": 15.127808
+    },
+    "SlBielbBiel_kossa": {
+        "name": "Bielsko-Biała, ul. Kossak-Szczuckiej",
+        "city": "Bielsko-Biała",
+        "lat": 49.813464,
+        "lon": 19.027318
+    },
+    "PmGdaPoWie01": {
+        "name": "Gdańsk, ul. Powstańców Warszawskich",
+        "city": "Gdańsk",
+        "lat": 54.353336,
+        "lon": 18.635283
+    },
+    "MzRadomPulask": {
+        "name": "Radom-Pułaskiego",
+        "city": "Radom",
+        "lat": 51.42521,
+        "lon": 21.158278
+    },
+    "LuZarySzyman": {
+        "name": "Żary, ul. Szymanowskiego",
+        "city": "Żary",
+        "lat": 51.642656,
+        "lon": 15.127808
+    },
+    "ZpSzczecin002": {
+        "name": "Szczecin, ul. Piłsudskiego",
+        "city": "Szczecin",
+        "lat": 53.432169,
+        "lon": 14.5539
+    },
+    "KpZielBoryTuch": {
+        "name": "Zielonka, Bory Tucholskie",
+        "city": "Zielonka",
+        "lat": 53.662117,
+        "lon": 17.934017
+    },
+    "DsKromolin": {
+        "name": "Kromolin",
+        "city": "Kromolin",
+        "lat": 51.684959,
+        "lon": 15.894901
+    },
+    "LdPiotrkWIOSABelzack": {
+        "name": "Piotrków Belzacka",
+        "city": "Piotrków Trybunalski",
+        "lat": 51.406944,
+        "lon": 19.673056
+    },
+    "DsGlogSikor": {
+        "name": "Głogów, ul. Sikorskiego",
+        "city": "Głogów",
+        "lat": 51.664508,
+        "lon": 16.040822
+    },
+    "KpDAFRypinKOMES": {
+        "name": "RypinKOMES",
+        "city": "Rypin",
+        "lat": 53.065556,
+        "lon": 19.405278
+    },
+    "DsSpal06": {
+        "name": "Spalona",
+        "city": "Spalona",
+        "lat": 50.27657,
+        "lon": 16.538299
+    },
+    "DsSwidnMarciMOB": {
+        "name": "Świdnica - Marcinkowskiego MOB",
+        "city": "Świdnica",
+        "lat": 50.846559,
+        "lon": 16.466928
+    },
+    "MpNSaczWIOSNadb6205": {
+        "name": "Nowy Sącz, ul. Nadbrzeżna",
+        "city": "Nowy Sącz",
+        "lat": 49.619281,
+        "lon": 20.714403
+    },
+    "SlWodziWodz_galcz": {
+        "name": "Wodzisław Śląski, ul. Gałczyńskiego",
+        "city": "Wodzisław Śląski",
+        "lat": 50.007629,
+        "lon": 18.455548
+    },
+    "MzPiasPulask": {
+        "name": "Piastów, ul. Pułaskiego",
+        "city": "Piastów",
+        "lat": 52.191728,
+        "lon": 20.837489
+    },
+    "WmBiskupMickMOB": {
+        "name": "WIOŚ Biskupiec-Mobilna",
+        "city": "Biskupiec",
+        "lat": 53.860702,
+        "lon": 20.957892
+    },
+    "OpKrap3MajaMOB": {
+        "name": "Krapkowice, ul. 3 Maja",
+        "city": "Krapkowice",
+        "lat": 50.486194,
+        "lon": 17.97477
+    },
+    "LdLodzWIOSARubinst": {
+        "name": "Łódź-Śródmieście",
+        "city": "Łódź",
+        "lat": 51.767292,
+        "lon": 19.455339
+    },
+    "KpNaklWawrzy": {
+        "name": "Nakło nad Notecią, ul. Św. Wawrzyńca",
+        "city": "Nakło nad Notecią",
+        "lat": 53.136681,
+        "lon": 17.591539
+    },
+    "SlWodzGalczy": {
+        "name": "Wodzisław Śląski, ul. Gałczyńskiego",
+        "city": "Wodzisław Śląski",
+        "lat": 50.007629,
+        "lon": 18.455548
+    },
+    "SlCieszCies_13mic": {
+        "name": "Cieszyn, ul. Mickiewicza 13",
+        "city": "Cieszyn",
+        "lat": 49.738136,
+        "lon": 18.639069
+    },
+    "MzKonJezMos": {
+        "name": "Konstancin-Jeziorna, ul. Wierzejewskiego",
+        "city": "Konstancin-Jeziorna",
+        "lat": 52.080625,
+        "lon": 21.111186
+    },
+    "OpPrudPodgor": {
+        "name": "Prudnik mobilna",
+        "city": "Prudnik",
+        "lat": 50.320858,
+        "lon": 17.591909
+    },
+    "SlTychyTych_tolst": {
+        "name": "Tychy, ul. Tołstoja",
+        "city": "Tychy",
+        "lat": 50.099903,
+        "lon": 18.990236
+    },
+    "MzPlocKroJad": {
+        "name": "Płock, ul. Królowej Jadwigi",
+        "city": "Płock",
+        "lat": 52.556279,
+        "lon": 19.687672
+    },
+    "DsTrzebniMaj": {
+        "name": "Trzebnica, ul. 3 Maja",
+        "city": "Trzebnica",
+        "lat": 51.304817,
+        "lon": 17.071367
+    },
+    "SkKielJagielWios": {
+        "name": "Kielce, ul. Jagiellońska",
+        "city": "Kielce",
+        "lat": 50.872549,
+        "lon": 20.604998
+    },
+    "MpTrzebiWIOSPils0303": {
+        "name": "Trzebinia",
+        "city": "Trzebinia",
+        "lat": 50.160833,
+        "lon": 19.472778
+    },
+    "SlZlotyJano_lesni": {
+        "name": "Złoty Potok, Leśniczówka",
+        "city": "Złoty Potok",
+        "lat": 50.710889,
+        "lon": 19.458797
+    },
+    "KpWloclOkrze": {
+        "name": "Włocławek, ul. Okrzei",
+        "city": "Włocławek",
+        "lat": 52.658467,
+        "lon": 19.059314
+    },
+    "DsLubanMOB": {
+        "name": "Lubań - Łączna",
+        "city": "Lubań",
+        "lat": 51.118412,
+        "lon": 15.285835
+    },
+    "DsWrocAlWisn": {
+        "name": "Wrocław, al. Wiśniowa",
+        "city": "Wrocław",
+        "lat": 51.086225,
+        "lon": 17.012689
+    },
+    "Pm.63.wDSAa": {
+        "name": "Słupsk, ul. Kniaziewicza",
+        "city": "Słupsk",
+        "lat": 54.463611,
+        "lon": 17.046722
+    },
+    "PkPrzemGrunw": {
+        "name": "Przemyśl, ul. Grunwaldzka",
+        "city": "Przemyśl",
+        "lat": 49.784339,
+        "lon": 22.756239
+    },
+    "DsDusznikMOB": {
+        "name": "Duszniki-Zdrój",
+        "city": "Duszniki-Zdrój",
+        "lat": 50.402645,
+        "lon": 16.393319
+    },
+    "DsSoko08": {
+        "name": "Sokolec",
+        "city": "Sokolec",
+        "lat": 50.668056,
+        "lon": 16.475
+    },
+    "DsKlodzkoA": {
+        "name": "Kłodzko, ul. Szkolna",
+        "city": "Kłodzko",
+        "lat": 50.433493,
+        "lon": 16.65366
+    },
+    "DsBialka": {
+        "name": "Białka",
+        "city": "Białka",
+        "lat": 51.197783,
+        "lon": 16.11739
+    },
+    "DsWrocGrun": {
+        "name": "Wrocław - Grunwald",
+        "city": "Wrocław",
+        "lat": 51.109899,
+        "lon": 17.056491
+    },
+    "OpKkozleSP10": {
+        "name": "K-Koźle BASKI-SP10",
+        "city": "Kędzierzyn-Koźle",
+        "lat": 50.369444,
+        "lon": 18.327778
+    },
+    "KpWloclOkrzei": {
+        "name": "Włocławek, ul. Okrzei",
+        "city": "Włocławek",
+        "lat": 52.658467,
+        "lon": 19.059314
+    },
+    "WmOstrChrobr": {
+        "name": "WIOŚ Ostróda ul. Chrobrego",
+        "city": "Ostróda",
+        "lat": 53.692469,
+        "lon": 19.969778
+    },
+    "MzWarWokalna": {
+        "name": "Warszawa, ul. Wokalna",
+        "city": "Warszawa",
+        "lat": 52.160772,
+        "lon": 21.033819
+    },
+    "WpBoroDrapal": {
+        "name": "Borówiec, ul. Drapałka",
+        "city": "Borówiec",
+        "lat": 52.27672,
+        "lon": 17.074187
+    },
+    "Pm.a05a": {
+        "name": "AM5 Gdańsk Szadółki",
+        "city": "Gdańsk",
+        "lat": 54.328336,
+        "lon": 18.557781
+    },
+    "LuZgoraWIOS_AUT": {
+        "name": "Zielona Góra ul. Krótka",
+        "city": "Zielona Góra",
+        "lat": 51.939783,
+        "lon": 15.518861
+    },
+    "LuWsKaziWiel": {
+        "name": "Wschowa ul. Kazimierza Wielkiego",
+        "city": "Wschowa",
+        "lat": 51.799722,
+        "lon": 16.3175
+    },
+    "WpWKP011/10": {
+        "name": "Borówiec, ul. Drapałka",
+        "city": "Borówiec",
+        "lat": 52.27672,
+        "lon": 17.074187
+    },
+    "WmSzczPolskMOB": {
+        "name": "Szczytno, ul. Polska",
+        "city": "Szczytno",
+        "lat": 53.559723,
+        "lon": 21.001916
+    },
+    "LuMiedzyrMOB": {
+        "name": "Międzyrzecz ul. Komisji Edukacji Narodowej",
+        "city": "Międzyrzecz",
+        "lat": 52.443327,
+        "lon": 15.564809
+    },
+    "PdBorsuWiejska": {
+        "name": "Borsukowizna, Szkółka Leśna",
+        "city": "Borsukowizna",
+        "lat": 53.215492,
+        "lon": 23.642153
+    },
+    "OpKkozleSP3": {
+        "name": "K-Koźle BASKI-SP3",
+        "city": "Kędzierzyn-Koźle",
+        "lat": 50.323611,
+        "lon": 18.251389
+    },
+    "OpOpoleOsAKr": {
+        "name": "Opole, os. Armii Krajowej",
+        "city": "Opole",
+        "lat": 50.676856,
+        "lon": 17.950278
+    },
+    "PdBialWaszyn": {
+        "name": "Białystok, ul. Waszyngtona",
+        "city": "Białystok",
+        "lat": 53.126689,
+        "lon": 23.155869
+    },
+    "ZpGryfWiduchowa003": {
+        "name": "Widuchowa",
+        "city": "Widuchowa",
+        "lat": 53.122325,
+        "lon": 14.382245
+    },
+    "ZpSzczAndrze": {
+        "name": "Szczecin, ul. Andrzejewskiego",
+        "city": "Szczecin",
+        "lat": 53.380975,
+        "lon": 14.663347
+    },
+    "WpWKP004": {
+        "name": "Piaski, Krzyżówka",
+        "city": "Krzyżówka",
+        "lat": 52.501318,
+        "lon": 17.773175
+    },
+    "KpDAFIzbica": {
+        "name": "Izbica Kujawska",
+        "city": "Izbica Kujawska",
+        "lat": 52.419478,
+        "lon": 18.767222
+    },
+    "ZpSzcStorkowoDO": {
+        "name": "Storkowo",
+        "city": "Storkowo",
+        "lat": 53.779722,
+        "lon": 16.497222
+    },
+    "PmChojnMOB": {
+        "name": "Chojnice, Pl. Emsdetten",
+        "city": "Chojnice",
+        "lat": 53.696546,
+        "lon": 17.5645
+    },
+    "LbBiaPodOrze": {
+        "name": "Biała Podlaska, ul. Orzechowa",
+        "city": "Biała Podlaska",
+        "lat": 52.029194,
+        "lon": 23.149389
+    },
+    "SlCzestCzes_baczy": {
+        "name": "Częstochowa, ul. Baczyńskiego",
+        "city": "Częstochowa",
+        "lat": 50.836389,
+        "lon": 19.130111
+    },
+    "KpInowSolank": {
+        "name": "Inowrocław, ul. Solankowa",
+        "city": "Inowrocław",
+        "lat": 52.793122,
+        "lon": 18.241044
+    },
+    "KpKoniczZMSP": {
+        "name": "Koniczynka, Pojezierze Chełmińskie",
+        "city": "Koniczynka",
+        "lat": 53.080647,
+        "lon": 18.684258
+    },
+    "PkKrempnaMPN": {
+        "name": "Krempna, Ośrodek edukacyjno-muzealny MPN",
+        "city": "Krempna",
+        "lat": 49.511297,
+        "lon": 21.498606
+    },
+    "LuZaganKochaMOB": {
+        "name": "Żagań, ul. Kochanowskiego",
+        "city": "Żagań",
+        "lat": 51.615447,
+        "lon": 15.301667
+    },
+    "OpKkozleSP7": {
+        "name": "K-Koźle BASKI-SP7",
+        "city": "Kędzierzyn-Koźle",
+        "lat": 50.344444,
+        "lon": 18.227778
+    },
+    "SlWojkoBedz_pader": {
+        "name": "Wojkowice_pader-WIOŚ",
+        "city": "Wojkowice",
+        "lat": -999.0,
+        "lon": -999.0
+    },
+    "PkRzeszWIOSNoweMiasto": {
+        "name": "Rzeszów, ul. Rejtana",
+        "city": "Rzeszów",
+        "lat": 50.024242,
+        "lon": 22.010575
+    },
+    "LbNaleczow": {
+        "name": "Nałęczów, al. Małachowskiego",
+        "city": "Nałęczów",
+        "lat": 51.284931,
+        "lon": 22.210242
+    },
+    "MzRadTochter": {
+        "name": "Radom, ul. Tochtermana",
+        "city": "Radom",
+        "lat": 51.399084,
+        "lon": 21.147474
+    },
+    "DsCzLasMob": {
+        "name": "Czarny Las - Mobil Mercedes",
+        "city": "Czarny Las",
+        "lat": 51.541658,
+        "lon": 16.937064
+    },
+    "LdLodzZachod": {
+        "name": "Łódź-Zachodnia 40",
+        "city": "Łódź",
+        "lat": 51.777603,
+        "lon": 19.452408
+    },
+    "MpKrakowWIOSPrad6115": {
+        "name": "Krowodrza-Kraków, szpital Jana Pawła II",
+        "city": "Kraków",
+        "lat": 50.0875,
+        "lon": 19.926111
+    },
+    "PmStaGdaLubi": {
+        "name": "POLPHARMA Starogard Gdański - Lubichowska",
+        "city": "Starogard Gdański",
+        "lat": 53.965664,
+        "lon": 18.527636
+    },
+    "LuNowaSolMOB": {
+        "name": "Nowa Sól, ul. T. Kościuszki",
+        "city": "Nowa Sól",
+        "lat": 51.808662,
+        "lon": 15.708193
+    },
+    "MpTarnowWIOSBitw6304": {
+        "name": "Tarnów, ul. Bitwy pod Studziankami",
+        "city": "Tarnów",
+        "lat": 50.020169,
+        "lon": 21.004167
+    },
+    "SlCzestoArmK": {
+        "name": "Częstochowa, ul. AK/Jana Pawła II",
+        "city": "Częstochowa",
+        "lat": 50.817217,
+        "lon": 19.118997
+    },
+    "DsBogChop": {
+        "name": "Bogatynia - Chopina",
+        "city": "Bogatynia",
+        "lat": 50.905856,
+        "lon": 14.967175
+    },
+    "LdZgierzWIOSAMielcza": {
+        "name": "Zgierz, ul. Mielczarskiego",
+        "city": "Zgierz",
+        "lat": 51.856692,
+        "lon": 19.421231
+    },
+    "Pm.a08a": {
+        "name": "Gdańsk, ul. Leczkowa",
+        "city": "Gdańsk",
+        "lat": 54.380139,
+        "lon": 18.619766
+    },
+    "MpKrakKamien": {
+        "name": "Kraków, ul. Kamieńskiego",
+        "city": "Kraków",
+        "lat": 50.024605,
+        "lon": 19.97846
+    },
+    "PkNiskoWIOSSzklar": {
+        "name": "Nisko, ul. Szklarniowa",
+        "city": "Nisko",
+        "lat": 50.529892,
+        "lon": 22.112467
+    },
+    "WpPila5710111": {
+        "name": "Pila, ul. Kusocińskiego",
+        "city": "Piła",
+        "lat": 53.154408,
+        "lon": 16.759572
+    },
+    "LdLodzGdansk": {
+        "name": "Łódź, ul. Gdańska",
+        "city": "Łódź",
+        "lat": 51.775378,
+        "lon": 19.450992
+    },
+    "DsWrocBartA": {
+        "name": "Wrocław, ul. Bartnicza",
+        "city": "Wrocław",
+        "lat": 51.115933,
+        "lon": 17.141125
+    },
+    "SlBielKossak": {
+        "name": "Bielsko-Biała, ul. Kossak-Szczuckiej",
+        "city": "Bielsko-Biała",
+        "lat": 49.813464,
+        "lon": 19.027318
+    },
+    "OpKkozle1a": {
+        "name": "Kędzierzyn-Koźle, ul. Śmiałego",
+        "city": "Kędzierzyn-Koźle",
+        "lat": 50.349608,
+        "lon": 18.236575
+    },
+    "PmGdySzaf09N": {
+        "name": "Gdynia, ul. Szafranowa",
+        "city": "Gdynia",
+        "lat": 54.465758,
+        "lon": 18.464911
+    },
+    "PmTczeTarg07": {
+        "name": "AM7 Tczew",
+        "city": "Tczew",
+        "lat": 54.085836,
+        "lon": 18.787506
+    },
+    "WmElblagWIOS_Bazynsk": {
+        "name": "Elbląg, ul. Bażyńskiego",
+        "city": "Elbląg",
+        "lat": 54.167847,
+        "lon": 19.410942
+    },
+    "KpKoniczynka": {
+        "name": "Koniczynka, Pojezierze Chełmińskie",
+        "city": "Koniczynka",
+        "lat": 53.080647,
+        "lon": 18.684258
+    },
+    "PdBialAlPils": {
+        "name": "Białystok, al.Piłsudskiego",
+        "city": "Białystok",
+        "lat": 53.135286,
+        "lon": 23.161325
+    },
+    "KpSolecRowecMOB": {
+        "name": "Solec Kujawski, ul. gen. Roweckiego",
+        "city": "Solec Kujawski",
+        "lat": 53.079618,
+        "lon": 18.2279
+    },
+    "MzBelskIGFPAN": {
+        "name": "Belsk Duży, IGF PAN",
+        "city": "Belsk Duży",
+        "lat": 51.835242,
+        "lon": 20.791912
+    },
+    "DsKgMob": {
+        "name": "Kamienna Góra - Mobil Horiba",
+        "city": "Kamienna Góra",
+        "lat": 50.786873,
+        "lon": 16.029129
+    },
+    "PdBorsukowiz": {
+        "name": "Borsukowizna, Szkółka Leśna",
+        "city": "Borsukowizna",
+        "lat": 53.215492,
+        "lon": 23.642153
+    },
+    "DsWrocWybCon": {
+        "name": "Wrocław, wyb. Conrada-Korzeniowskiego",
+        "city": "Wrocław",
+        "lat": 51.129378,
+        "lon": 17.02925
+    },
+    "PdSiemPilsudskiego": {
+        "name": "Siemiatycze - lab. mobilne",
+        "city": "Siemiatycze",
+        "lat": 52.423019,
+        "lon": 22.863833
+    },
+    "DsNRudaSrebA": {
+        "name": "Nowa Ruda - ul. Srebrna (AUT)",
+        "city": "Nowa Ruda",
+        "lat": 50.579924,
+        "lon": 16.514303
+    },
+    "MzWarszPorajow": {
+        "name": "Warszawa-Porajów",
+        "city": "Warszawa",
+        "lat": 52.314516,
+        "lon": 20.958614
+    },
+    "MpKaszowLisz": {
+        "name": "Kaszów",
+        "city": "Kaszów",
+        "lat": 50.025028,
+        "lon": 19.726833
+    },
+    "DsWyszkow": {
+        "name": "Wyszków",
+        "city": "Wyszków",
+        "lat": 50.963536,
+        "lon": 14.993653
+    },
+    "MzLegZegrzyn": {
+        "name": "Legionowo, ul. Zegrzyńska",
+        "city": "Legionowo",
+        "lat": 52.407578,
+        "lon": 20.955928
+    },
+    "MzPlockReja": {
+        "name": "Płock, ul. Reja",
+        "city": "Płock",
+        "lat": 52.550938,
+        "lon": 19.709791
+    },
+    "PmGdyPoreb04": {
+        "name": "Gdynia, ul. Porębskiego",
+        "city": "Gdynia",
+        "lat": 54.560836,
+        "lon": 18.493331
+    },
+    "SlZabrzZabr_sklod": {
+        "name": "Zabrze, ul. M. Curie-Skłodowskiej",
+        "city": "Zabrze",
+        "lat": 50.3165,
+        "lon": 18.772375
+    },
+    "MpSzarowSpok": {
+        "name": "Szarów, ul. Spokojna",
+        "city": "Szarów",
+        "lat": 50.0075,
+        "lon": 20.259167
+    },
+    "DsDzia01": {
+        "name": "Działoszyn",
+        "city": "Działoszyn",
+        "lat": 50.972167,
+        "lon": 14.941319
+    },
+    "OpZdze2a": {
+        "name": "Zdzieszowice, ul. Piastów",
+        "city": "Zdzieszowice",
+        "lat": 50.423533,
+        "lon": 18.120739
+    },
+    "SlRybniBorki": {
+        "name": "Rybnik, ul. Borki",
+        "city": "Rybnik",
+        "lat": 50.111181,
+        "lon": 18.516139
+    },
+    "ZpSzczecinLukasza": {
+        "name": "Szczecin_Łukasza",
+        "city": "Szczecin",
+        "lat": 53.443477,
+        "lon": 14.552232
+    },
+    "ZpStarLipnikDO": {
+        "name": "Lipnik",
+        "city": "Lipnik",
+        "lat": 53.341667,
+        "lon": 14.963889
+    },
+    "LdRadomsWIOSASokola4": {
+        "name": "Radomsko-Sokola4",
+        "city": "Radomsko",
+        "lat": 51.063992,
+        "lon": 19.451164
+    },
+    "SlGliwiGliw_mewy": {
+        "name": "Gliwice, ul. Mewy",
+        "city": "Gliwice",
+        "lat": 50.279481,
+        "lon": 18.655736
+    },
+    "MzWarszPuszSolska": {
+        "name": "Warszawa-Puszczy Solskiej",
+        "city": "Warszawa",
+        "lat": 52.226408,
+        "lon": 20.908633
+    },
+    "LbBialySlupRPN_Auto": {
+        "name": "Biały Słup (RPN)",
+        "city": "Biały Słup",
+        "lat": 50.590806,
+        "lon": 22.997889
+    },
+    "PmGdaPowWars": {
+        "name": "Gdańsk, ul. Powstańców Warszawskich",
+        "city": "Gdańsk",
+        "lat": 54.353336,
+        "lon": 18.635283
+    },
+    "OpOpole3a": {
+        "name": "Opole automat 3",
+        "city": "Opole",
+        "lat": 50.666961,
+        "lon": 17.922797
+    },
+    "WpPiaskiKrzy": {
+        "name": "Piaski, Krzyżówka",
+        "city": "Krzyżówka",
+        "lat": 52.501318,
+        "lon": 17.773175
+    },
+    "PdBialyPodmiejska": {
+        "name": "Białystok-Podmiejska",
+        "city": "Białystok",
+        "lat": 53.138614,
+        "lon": 23.229903
+    },
+    "KpBydgBlota": {
+        "name": "Bydgoszcz Białe Błota",
+        "city": "Białe Błota",
+        "lat": 53.100278,
+        "lon": 17.920278
+    }
+}
