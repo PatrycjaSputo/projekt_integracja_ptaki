@@ -1,3 +1,21 @@
-**/.idea
+# IDEs and Environments (Recursive)
+**/.idea/
+**/.vscode/
+**/.venv/
 .env
-**/.venv
+
+# Python (Catch all pycache in all subfolders)
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite databases
+**/*.db
+**/*.sqlite3
+
+# Project version tracking
+**/.python-version
+
+# Operating system files
+**/.DS_Store
+**/Thumbs.db
