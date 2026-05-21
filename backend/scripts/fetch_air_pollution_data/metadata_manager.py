@@ -122,9 +122,9 @@ class MetadataManager:
             "zary": "Żary",
             "gorz": "Gorzów Wielkopolski", "gorzow": "Gorzów Wielkopolski", "lodz": "Łódź", "pabi": "Pabianice",
             "zgie": "Zgierz",
-            "kutn": "Kutno", "lask": "Łask", "biel": "Bielsko-Biała", "bielb": "Bielsko-Biała", "cies": "Cieszyn",
+            "kutn": "Kutno", "lask": "Łask", "biel": "Bielsko-Biała", "cies": "Cieszyn",
             "ciesz": "Cieszyn",
-            "dabro": "Dąbrowa Górnicza", "rybni": "Rybnik", "tychy": "Tychy", "wodz": "Wodzisław Śląski",
+            "dabro": "Dąbrowa Górnicza", "tychy": "Tychy", "wodz": "Wodzisław Śląski",
             "wodzi": "Wodzisław Śląski",
             "zywie": "Żywiec", "opole": "Opole", "kkozle": "Kędzierzyn-Koźle", "zdze": "Zdzieszowice",
             "zdziel": "Zdzieszowice", "zdzie": "Zdzieszowice",
@@ -183,7 +183,7 @@ class MetadataManager:
             return self.registry[raw_code].copy()
 
         core_code = raw_code[2:].lower() if len(raw_code) > 4 else raw_code.lower()
-        core_code = re.sub(r'(wios|mob|imgw|pan|do|co|opsis|a[a-z]*_)', '', core_code)
+        core_code = re.sub(r'[_]?(wios|mob|imgw|pan|do|co|opsis|a[a-z]*_)\b', '', core_code)
 
         for alias, full_name in self.city_aliases.items():
             if core_code.startswith(alias):
