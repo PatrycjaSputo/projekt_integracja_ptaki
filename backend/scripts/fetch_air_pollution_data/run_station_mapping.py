@@ -4,12 +4,20 @@ from pollution_analyzer import PollutionAnalyzer
 from metadata_manager import MetadataManager
 
 def run_task():
+    """
+    Main execution pipeline for extracting station codes from raw Excel files
+    and matching them with official GIOŚ metadata to retrieve coordinates.
+    The final merged data is saved as a JSON file.
+    """
+
+    # Establish absolute paths
     current_dir = Path(__file__).resolve().parent
     backend_root = current_dir.parent.parent
 
     pollution_data_dir = backend_root / "data" / "air_pollution"
     metadata_file = pollution_data_dir / "stations_metadata.xlsx"
 
+    # Output JSON file path
     output_file = pollution_data_dir / "mapped_stations.json"
 
     print(f"Working Directory: {backend_root}")
@@ -24,7 +32,7 @@ def run_task():
 
     print(f"Found {len(codes_with_pollutants)} valid station codes.")
 
-    # 2. Match with metadata
+    # 2. Load metadata and perform mapping
     manager = MetadataManager(metadata_file)
     manager.load_master_metadata()
 
@@ -42,10 +50,11 @@ def run_task():
         if info["name"]:
             success_count += 1
         else:
-            # Leave empty to keep console output clean
+            # Uncomment to debug unmatched station codes
+            # print(f"  [NOT FOUND] {code}")
             pass
 
-    # 3. Save purely to mapped_stations.json
+    # 3. Save the results to a JSON file
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_map, f, ensure_ascii=False, indent=4)
 

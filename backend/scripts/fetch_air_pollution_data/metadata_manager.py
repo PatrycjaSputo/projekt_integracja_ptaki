@@ -6,18 +6,30 @@ from typing import Dict, Any, Optional
 
 
 class MetadataManager:
+    """
+    Manager for station metadata. Uses aggressive fuzzy matching, city aliases, and hardcoded exceptions to match historical station codes with their geographical coordinates and official names.
+    """
+
     def __init__(self, metadata_path: Path):
+        """
+        Initializes the MetadataManager.
+
+        Args:
+            metadata_path (Path): Path to the official GIOŚ metadata Excel file.
+        """
         self.metadata_path = metadata_path
         self.registry = {}
         self.normalized_registry = {}
 
+        # Hardcoded exceptions specifically addressing anomalies inside historical datasets
+        # (e.g., ARMAAG Foundation stations in the Pomerania region)
         self.armaag_exceptions = {
             "Pm.a01a": {"name": "Gdańsk, ul. Powstańców Warszawskich", "city": "Gdańsk", "lat": 54.353196,
                         "lon": 18.635267},
             "Pm.a03a": {"name": "Gdańsk, ul. Wyzwolenia", "city": "Gdańsk", "lat": 54.400788, "lon": 18.657332},
             "Pm.a04a": {"name": "Gdynia, ul. Porębskiego", "city": "Gdynia", "lat": 54.560836, "lon": 18.493331},
             "Pm.a08a": {"name": "Gdańsk, ul. Leczkowa", "city": "Gdańsk", "lat": 54.380139, "lon": 18.619766},
-            # Anomalie WIOŚ Langiew / Nulle Wielkopolskie + Śląskie (Dopisano "Opcjonalnie koordynaty jeśli masz lub 'None', po uzgodnieniach):
+            # Missing coordinates anomalies for WSSE/WIOŚ stations (Silesian, Greater Poland, Lesser Poland, etc.)
             "PkRzeszWIOSLang": {"name": "Rzeszów, ul. Langiewicza (WSSE/WIOŚ)", "city": "Rzeszów", "lat": 50.0381,
                                 "lon": 21.9961},
             "SlBedziBedz_kosci": {"name": "Będzin_kosci-WSSE", "city": "Będzin", "lat": 50.3249, "lon": 19.1235},
@@ -101,8 +113,7 @@ class MetadataManager:
             "MpWolbroWIOSFabr1204": {"name": "Wolbrom Fabryczna", "city": "Wolbrom", "lat": 50.3805, "lon": 19.7561},
         }
 
-
-
+        # Translation dictionary for common abbreviations found in historical station codes
         self.city_aliases = {
             "wlocl": "Włocławek", "warsz": "Warszawa", "war": "Warszawa", "krakow": "Kraków", "krak": "Kraków",
             "wroc": "Wrocław", "bydg": "Bydgoszcz", "czest": "Częstochowa", "czesto": "Częstochowa",
@@ -145,11 +156,18 @@ class MetadataManager:
         }
 
     def load_master_metadata(self):
+        """
+        Reads the official station metadata Excel file and populates the internal registry.
+        Creates a normalized version of each station code for easier mapping later.
+        """
         if not self.metadata_path.exists():
             return
 
         df = pd.read_excel(self.metadata_path, dtype=str)
+        # Clean column names by removing trailing spaces and newlines
         df.columns = [str(c).replace('\n', ' ').strip() for c in df.columns]
+
+        # Identify the column containing the old/historic station code
         old_col = next((c for c in df.columns if 'Stary Kod stacji' in c), None)
 
         for _, row in df.iterrows():
@@ -170,21 +188,38 @@ class MetadataManager:
                 "lon": self._parse_float(row.get('WGS84 λ E'))
             }
 
+            # Map the parsed information to both the current and historic code
             for c in [code, old_code]:
                 if c and c.lower() != 'nan':
                     self.registry[c] = info
                     self.normalized_registry[self._clean(c)] = info
 
     def resolve_station_info(self, raw_code: str) -> Dict[str, Any]:
+        """
+        Attempts to find a matching metadata entry for a raw station code.
+        The matching is done in multiple priority-based steps.
+
+        Args:
+            raw_code (str): The uncleaned station code extracted from an Excel header.
+
+        Returns:
+            Dict[str, Any]: A dictionary containing name, city, lat, and lon.
+        """
+        # Step 1: Check hardcoded exceptions for missing coordinates
         if raw_code in self.armaag_exceptions:
             return self.armaag_exceptions[raw_code].copy()
 
+        # Step 2: Check for an exact match in the official registry
         if raw_code in self.registry:
             return self.registry[raw_code].copy()
 
+        # Extract the core code (usually skipping the 2-letter voivodeship prefix)
         core_code = raw_code[2:].lower() if len(raw_code) > 4 else raw_code.lower()
+
+        # Step 3: Remove technical suffixes (only at word boundaries to avoid truncating city names)
         core_code = re.sub(r'[_]?(wios|mob|imgw|pan|do|co|opsis|a[a-z]*_)\b', '', core_code)
 
+        # Step 4: Expand known city aliases
         for alias, full_name in self.city_aliases.items():
             if core_code.startswith(alias):
                 core_code = core_code.replace(alias, full_name, 1)
@@ -192,15 +227,18 @@ class MetadataManager:
 
         clean_target = self._clean(core_code)
 
+        # Step 5: Check normalized exact match
         if clean_target in self.normalized_registry:
             return self.normalized_registry[clean_target].copy()
 
+        # Step 6: Ignore leading zeros in the registry keys
         stripped = clean_target.replace("0", "")
         if len(stripped) > 4:
             for key, info in self.normalized_registry.items():
                 if stripped in key.replace("0", ""):
                     return info.copy()
 
+        # Step 7: Final attempt using SequenceMatcher (fuzzy matching)
         best_ratio = 0
         best_info = None
         for key, info in self.normalized_registry.items():
@@ -213,14 +251,23 @@ class MetadataManager:
         if best_info:
             return best_info.copy()
 
+        # Return a fallback empty schema if completely unmatched
         return {"name": None, "city": None, "lat": None, "lon": None}
 
     def _clean(self, val: str) -> str:
+        """
+        Normalizes a string by converting it to lowercase, removing accents,
+        and stripping all non-alphanumeric characters.
+        """
         import unicodedata
         text = unicodedata.normalize('NFKD', str(val)).encode('ASCII', 'ignore').decode('utf-8').lower()
         return re.sub(r'[^a-z0-9]', '', text)
 
     def _parse_float(self, val: Any) -> Optional[float]:
+        """
+        Safely attempts to cast a value to float, ensuring it falls within
+        the geographical bounds of Poland.
+        """
         try:
             f = float(val)
             return f if 13.0 < f < 56.0 else None
