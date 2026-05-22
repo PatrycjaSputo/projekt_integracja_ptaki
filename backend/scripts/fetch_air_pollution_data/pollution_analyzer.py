@@ -31,7 +31,8 @@ class PollutionAnalyzer:
                             if name not in code_pollutants:
                                 code_pollutants[name] = set()
                             code_pollutants[name].add(pollutant)
-                except Exception:
+                except Exception as e:
+                    print(f"  [Error] Failed to read {excel_file.name}: {e}")
                     continue
 
         return code_pollutants

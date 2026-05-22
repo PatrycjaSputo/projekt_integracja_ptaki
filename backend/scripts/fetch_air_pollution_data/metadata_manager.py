@@ -224,5 +224,5 @@ class MetadataManager:
         try:
             f = float(val)
             return f if 13.0 < f < 56.0 else None
-        except:
+        except (ValueError, TypeError):
             return None
