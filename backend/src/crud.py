@@ -91,3 +91,26 @@ def create_observation(db: Session, observation: schemas.ObservationCreate):
 def get_observations_by_station(db: Session, station_code: str):
     """Retrieve all bird observations recorded near a specific station."""
     return db.query(models.Observation).filter(models.Observation.station_code == station_code).all()
+
+
+# ==========================================
+# RAW BIRD OCCURRENCE OPERATIONS (GBIF)
+# ==========================================
+
+def create_bird_occurrence(db: Session, occurrence: schemas.BirdOccurrenceCreate):
+    """Log a raw bird occurrence from GBIF data."""
+    db_occurrence = models.BirdOccurrence(
+        gbif_id=occurrence.gbif_id,
+        bird_id=occurrence.bird_id,
+        latitude=occurrence.latitude,
+        longitude=occurrence.longitude,
+        observation_date=occurrence.observation_date
+    )
+    db.add(db_occurrence)
+    db.commit()
+    db.refresh(db_occurrence)
+    return db_occurrence
+
+def get_bird_occurrences(db: Session, skip: int = 0, limit: int = 100):
+    """Retrieve raw bird occurrences with pagination."""
+    return db.query(models.BirdOccurrence).offset(skip).limit(limit).all()

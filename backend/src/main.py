@@ -91,3 +91,25 @@ def read_observations_by_station(station_code: str, db: Session = Depends(get_db
     if not db_station:
         raise HTTPException(status_code=404, detail="Station not found")
     return crud.get_observations_by_station(db, station_code=station_code)
+
+
+# ==========================================
+# RAW BIRD OCCURRENCE ENDPOINTS (GBIF CSV)
+# ==========================================
+
+@app.post("/api/bird-occurrences/", response_model=schemas.BirdOccurrenceResponse, status_code=201)
+def create_raw_bird_occurrence(occurrence: schemas.BirdOccurrenceCreate, db: Session = Depends(get_db)):
+    """Insert a raw bird occurrence parsed directly from the GBIF CSV file."""
+    # Ensure bird species exists before logging an occurrence
+    if not crud.get_bird_by_id(db, bird_id=occurrence.bird_id):
+        raise HTTPException(status_code=404, detail="Bird species not found in database. Add bird species first.")
+
+    # Normally you'd also check if gbif_id is already in the DB, to prevent duplicate records
+
+    return crud.create_bird_occurrence(db=db, occurrence=occurrence)
+
+
+@app.get("/api/bird-occurrences/", response_model=List[schemas.BirdOccurrenceResponse])
+def read_bird_occurrences(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    """Retrieve raw bird occurrences from GBIF."""
+    return crud.get_bird_occurrences(db, skip=skip, limit=limit)

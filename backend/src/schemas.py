@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from datetime import datetime
+from datetime import datetime, date
 from typing import Optional, List
 
 # ==========================================
@@ -54,6 +54,27 @@ class ObservationCreate(ObservationBase):
     pass
 
 class ObservationResponse(ObservationBase):
+    id: int
+
+    class Config:
+        from_attributes = True
+
+
+# ==========================================
+# RAW BIRD OCCURRENCE SCHEMAS (GBIF)
+# ==========================================
+
+class BirdOccurrenceBase(BaseModel):
+    gbif_id: int
+    bird_id: int
+    latitude: float
+    longitude: float
+    observation_date: date
+
+class BirdOccurrenceCreate(BirdOccurrenceBase):
+    pass
+
+class BirdOccurrenceResponse(BirdOccurrenceBase):
     id: int
 
     class Config:
