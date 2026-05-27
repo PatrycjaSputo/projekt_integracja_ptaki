@@ -96,9 +96,8 @@ def get_weekly_trends(db: Session, year_from: int = None, year_to: int = None, s
         params["year_to"] = year_to
 
     if species_names:
-        base_query += " AND species_name = ANY(:species_names)"
+        base_query += " AND species_name = ANY(CAST(:species_names AS text[]))"
         params["species_names"] = species_names
-
     if station_code:
         base_query += " AND station_code = :station_code"
         params["station_code"] = station_code
