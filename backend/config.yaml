@@ -1,0 +1,13 @@
+# Configuration file for the Eco Project Importer
+
+data_paths:
+  # Base paths relative to the backend directory
+  pollution_dir: "data/air_pollution"
+  stations_json: "data/air_pollution/mapped_stations.json"
+  birds_csv: "data/birds/birds.csv"
+
+processing_settings:
+  # Radius in kilometers for the spatial join (Nearest Neighbor)
+  search_radius_km: 3.0
+  # Chunk size for Pandas when processing large CSV files (optimizes RAM usage)
+  chunk_size_csv: 50000

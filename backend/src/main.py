@@ -1,93 +1,84 @@
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from typing import List
 
-# Import local modules using relative imports
-from . import models, schemas, crud, database
+from . import models, schemas, crud
 from .database import engine, get_db
+from .database_views import create_db_views
 
-# Create all database tables based on our models
 models.Base.metadata.create_all(bind=engine)
 
+create_db_views(engine)
 app = FastAPI(
-    title="Eco Birds API",
-    description="API for analyzing the impact of air pollution on urban bird occurrences in Poland.",
+    title="Eco Birds Analytics API",
+    description="Read-Only API serving integrated air pollution and spatial bird occurrence data.",
     version="1.0.0"
 )
 
+# === CORS Configuration ===
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-# ==========================================
-# STATION ENDPOINTS
-# ==========================================
 
+
+@app.get("/api/analytics/locations", response_model=List[schemas.LocationResponse])
+def get_available_locations(db: Session = Depends(get_db)):
+    """Returns a list of all unique monitoring locations that have correlated data."""
+    locations = crud.get_available_locations(db)
+    if not locations:
+        raise HTTPException(status_code=404, detail="No locations found in the analytics view.")
+    return locations
+
+
+@app.get("/api/analytics/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
+def read_weekly_trends(
+        station_code: str = Query(None, description="Filter by a specific station code"),
+        year_from: int = Query(None, description="Filter from this year (e.g., 2015)"),
+        year_to: int = Query(None, description="Filter up to this year (e.g., 2024)"),
+        birds: List[str] = Query(None, description="List of exact species names to include"),
+        db: Session = Depends(get_db)
+):
+    """
+    Returns the weekly trends showing how bird indicator species correlate
+    with the average NO2 exposure levels, factoring in weekly granularity.
+    Supports filtering by year range, a list of species names, and station code.
+    """
+    trends = crud.get_weekly_trends(db, year_from=year_from, year_to=year_to, species_names=birds, station_code=station_code)
+
+    if not trends:
+        raise HTTPException(status_code=404, detail="No trends data found for the given criteria.")
+
+    return trends
 @app.get("/api/stations/", response_model=List[schemas.StationResponse])
-def read_stations(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    """Retrieve all air monitoring stations."""
+def get_all_stations(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    """Retrieve the list of monitoring stations."""
     return crud.get_stations(db, skip=skip, limit=limit)
 
-
-@app.post("/api/stations/", response_model=schemas.StationResponse, status_code=201)
-def create_station(station: schemas.StationCreate, db: Session = Depends(get_db)):
-    """Add a new monitoring station to the system."""
-    db_station = crud.get_station_by_code(db, station_code=station.station_code)
-    if db_station:
-        raise HTTPException(status_code=400, detail="Station code already registered")
-    return crud.create_station(db=db, station=station)
-
-
-# ==========================================
-# POLLUTION LEVEL ENDPOINTS
-# ==========================================
-
-@app.post("/api/pollution/", response_model=schemas.PollutionLevelResponse, status_code=201)
-def create_pollution_record(pollution: schemas.PollutionLevelCreate, db: Session = Depends(get_db)):
-    """Record a new pollution measurement (NO2/NOx)."""
-    # Check if station exists before adding data
-    db_station = crud.get_station_by_code(db, station_code=pollution.station_code)
-    if not db_station:
-        raise HTTPException(status_code=404, detail="Station not found")
-    return crud.create_pollution_level(db=db, pollution=pollution)
-
-
-# ==========================================
-# BIRD ENDPOINTS
-# ==========================================
-
 @app.get("/api/birds/", response_model=List[schemas.BirdResponse])
-def read_birds(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    """Retrieve the list of monitored bird species."""
-    return crud.get_birds(db, skip=skip, limit=limit)
-
-
-@app.post("/api/birds/", response_model=schemas.BirdResponse, status_code=201)
-def create_bird_species(bird: schemas.BirdCreate, db: Session = Depends(get_db)):
-    """Add a new bird species (GBIF Taxon) to the database."""
-    db_bird = crud.get_bird_by_id(db, bird_id=bird.id)
-    if db_bird:
-        raise HTTPException(status_code=400, detail="Bird species already exists")
-    return crud.create_bird(db=db, bird=bird)
-
-
-# ==========================================
-# OBSERVATION ENDPOINTS
-# ==========================================
-
-@app.post("/api/observations/", response_model=schemas.ObservationResponse, status_code=201)
-def create_bird_observation(observation: schemas.ObservationCreate, db: Session = Depends(get_db)):
-    """Log a specific bird sighting near a station."""
-    # Validate that both station and bird exist
-    if not crud.get_station_by_code(db, observation.station_code):
-        raise HTTPException(status_code=404, detail="Station not found")
-    if not crud.get_bird_by_id(db, observation.bird_id):
-        raise HTTPException(status_code=404, detail="Bird species not found")
-
-    return crud.create_observation(db=db, observation=observation)
-
+def get_monitored_species(db: Session = Depends(get_db)):
+    """Retrieve the list of indicator bird species."""
+    return crud.get_birds(db)
 
 @app.get("/api/stations/{station_code}/observations", response_model=List[schemas.ObservationResponse])
-def read_observations_by_station(station_code: str, db: Session = Depends(get_db)):
-    """Get all bird observations recorded for a specific station."""
-    db_station = crud.get_station_by_code(db, station_code=station_code)
-    if not db_station:
-        raise HTTPException(status_code=404, detail="Station not found")
-    return crud.get_observations_by_station(db, station_code=station_code)
+def get_station_birds(station_code: str, limit: int = 100, db: Session = Depends(get_db)):
+    """Get raw bird sightings that occurred within the radius of a specific station."""
+    return crud.get_station_observations(db, station_code=station_code, limit=limit)
+
+@app.get("/api/analytics/{station_code}")
+def get_integrated_analytics(station_code: str, parameter: str = "NO2", db: Session = Depends(get_db)):
+    """
+    Returns high-level statistics for a station, combining average pollution levels
+    with the volume of bird sightings.
+    """
+    result = crud.get_station_analytics(db, station_code=station_code, param=parameter)
+    if result["pollution_records"] == 0:
+        raise HTTPException(status_code=404, detail="No data found for this station")
+    return result
+
+

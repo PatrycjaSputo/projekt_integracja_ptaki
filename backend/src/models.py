@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Numeric, DateTime, ForeignKey, Float
+from sqlalchemy import Column, Integer, String, Numeric, DateTime, ForeignKey, Float, Date, BigInteger
 from sqlalchemy.orm import relationship
 from .database import Base
 
@@ -70,3 +70,25 @@ class Observation(Base):
     # Relationships
     bird = relationship("Bird", back_populates="observations")
     station = relationship("Station", back_populates="observations")
+
+
+class BirdOccurrence(Base):
+    """
+    Raw bird occurrences imported from GBIF CSV files.
+    Independent of stations, joined via spatial SQL queries.
+    """
+    __tablename__ = "bird_occurrences"
+
+    id = Column(Integer, primary_key=True, index=True)
+    gbif_id = Column(BigInteger, unique=True, index=True)  # Unique ID from GBIF
+    bird_id = Column(Integer, ForeignKey("birds.id"), nullable=False)
+
+    # Coordinates of the observation
+    latitude = Column(Numeric(precision=9, scale=6), nullable=False, index=True)
+    longitude = Column(Numeric(precision=9, scale=6), nullable=False, index=True)
+
+    # Date of observation
+    observation_date = Column(Date, nullable=False, index=True)
+
+    # Relationship to the Bird model
+    bird = relationship("Bird")
