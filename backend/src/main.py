@@ -32,7 +32,7 @@ def get_available_locations(db: Session = Depends(get_db)):
     """Returns a list of all unique monitoring locations that have correlated data."""
     locations = crud.get_available_locations(db)
     if not locations:
-         raise HTTPException(status_code=404, detail="No locations found in the analytics view.")
+        raise HTTPException(status_code=404, detail="No locations found in the analytics view.")
     return locations
 
 
