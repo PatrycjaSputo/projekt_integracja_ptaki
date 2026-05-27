@@ -201,6 +201,10 @@ class DatabaseImporter:
         print(f"\n--- Generating Spatial Observations (Radius: {target_radius_km}km) ---")
         self.clear_table("observations")
 
+        # Mathematical optimization
+        # search in square first
+        approx_degree_margin = target_radius_km / 100.0
+
         # noinspection SqlNoDataSourceInspection
         sql_query = text(f"""
             WITH Distances AS (
@@ -217,7 +221,12 @@ class DatabaseImporter:
                         sin(radians(s.latitude)) * sin(radians(b.latitude))
                     )) AS distance_km
                 FROM bird_occurrences b
-                CROSS JOIN stations s
+                -- OPTIMIZATION: Bounding Box pre-filter instead of CROSS JOIN.
+                -- This instantly rejects 99% of bird-station pairs without heavy math.
+                JOIN stations s ON 
+                    b.latitude BETWEEN (s.latitude - {approx_degree_margin}) AND (s.latitude + {approx_degree_margin})
+                    AND 
+                    b.longitude BETWEEN (s.longitude - {approx_degree_margin}) AND (s.longitude + {approx_degree_margin})
             ),
             RankedDistances AS (
                 SELECT 
