@@ -191,8 +191,9 @@ class DatabaseImporter:
                 df_birds.to_sql('bird_occurrences', con=self.engine, if_exists='append', index=False)
                 imported_count += len(df_birds)
                 print(f"  -> Inserted {imported_count} records so far...")
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"  [ERROR] Failed to insert chunk into 'bird_occurrences': {e}")
+                raise
 
         print(f"  [OK] Total {imported_count} bird occurrences imported.")
 
