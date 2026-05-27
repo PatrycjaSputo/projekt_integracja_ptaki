@@ -1,93 +1,124 @@
 from sqlalchemy.orm import Session
-from . import models, schemas
+from sqlalchemy import func, text
+from . import models
 
 # ==========================================
-# STATION OPERATIONS
+# ANALYTICS & READ OPERATIONS
 # ==========================================
 
 def get_stations(db: Session, skip: int = 0, limit: int = 100):
-    """Retrieve a list of stations with pagination."""
     return db.query(models.Station).offset(skip).limit(limit).all()
 
-def get_station_by_code(db: Session, station_code: str):
-    """Find a specific station by its unique code."""
-    return db.query(models.Station).filter(models.Station.station_code == station_code).first()
+def get_birds(db: Session):
+    return db.query(models.Bird).all()
 
-def create_station(db: Session, station: schemas.StationCreate):
-    """Create and save a new monitoring station."""
-    db_station = models.Station(
-        station_code=station.station_code,
-        city=station.city,
-        latitude=station.latitude,
-        longitude=station.longitude
-    )
-    db.add(db_station)
-    db.commit()
-    db.refresh(db_station)
-    return db_station
+def get_station_observations(db: Session, station_code: str, limit: int = 100):
+    """Retrieves all matched bird observations for a specific station."""
+    return db.query(models.Observation).filter(models.Observation.station_code == station_code).limit(limit).all()
 
+def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
+    """
+    Returns an aggregated overview of pollution for a station, along with the total
+    number of birds observed in its vicinity.
+    """
+    # 1. Get pollution averages
+    pollution_stats = db.query(
+        func.avg(models.PollutionLevel.value).label("average_value"),
+        func.count(models.PollutionLevel.id).label("total_measurements")
+    ).filter(
+        models.PollutionLevel.station_code == station_code,
+        models.PollutionLevel.parameter == param
+    ).first()
 
-# ==========================================
-# POLLUTION LEVEL OPERATIONS
-# ==========================================
+    # 2. Get total birds count from the Spatial Join table
+    bird_count = db.query(func.count(models.Observation.id)).filter(
+        models.Observation.station_code == station_code
+    ).scalar()
 
-def create_pollution_level(db: Session, pollution: schemas.PollutionLevelCreate):
-    """Log a new air pollution measurement."""
-    db_pollution = models.PollutionLevel(
-        parameter=pollution.parameter,
-        value=pollution.value,
-        timestamp=pollution.timestamp,
-        station_code=pollution.station_code
-    )
-    db.add(db_pollution)
-    db.commit()
-    db.refresh(db_pollution)
-    return db_pollution
-
-
-# ==========================================
-# BIRD OPERATIONS
-# ==========================================
-
-def get_birds(db: Session, skip: int = 0, limit: int = 100):
-    """Retrieve a list of bird species."""
-    return db.query(models.Bird).offset(skip).limit(limit).all()
-
-def get_bird_by_id(db: Session, bird_id: int):
-    """Find a bird species by its ID (GBIF TaxonKey)."""
-    return db.query(models.Bird).filter(models.Bird.id == bird_id).first()
-
-def create_bird(db: Session, bird: schemas.BirdCreate):
-    """Add a new bird species to the database."""
-    db_bird = models.Bird(
-        id=bird.id,
-        species_name=bird.species_name
-    )
-    db.add(db_bird)
-    db.commit()
-    db.refresh(db_bird)
-    return db_bird
+    return {
+        "station_code": station_code,
+        "parameter": param,
+        "average_value": round(float(pollution_stats.average_value), 2) if pollution_stats.average_value else 0.0,
+        "pollution_records": pollution_stats.total_measurements or 0,
+        "birds_nearby": bird_count or 0
+    }
 
 
-# ==========================================
-# OBSERVATION OPERATIONS
-# ==========================================
 
-def create_observation(db: Session, observation: schemas.ObservationCreate):
-    """Record a new bird observation occurrence."""
-    db_observation = models.Observation(
-        timestamp=observation.timestamp,
-        search_radius=observation.search_radius,
-        latitude=observation.latitude,
-        longitude=observation.longitude,
-        bird_id=observation.bird_id,
-        station_code=observation.station_code
-    )
-    db.add(db_observation)
-    db.commit()
-    db.refresh(db_observation)
-    return db_observation
+def get_available_locations(db: Session):
+    """
+    Returns a list of unique monitoring locations extracted from the view.
+    """
+    # noinspection SqlResolve
+    query = text("""
+                 SELECT DISTINCT station_code, city
+                 FROM v_weekly_bird_pollution_trends
+                 ORDER BY city, station_code
+                 """)
+    result = db.execute(query).fetchall()
 
-def get_observations_by_station(db: Session, station_code: str):
-    """Retrieve all bird observations recorded near a specific station."""
-    return db.query(models.Observation).filter(models.Observation.station_code == station_code).all()
+    locations = []
+    for row in result:
+        locations.append({
+            "station_code": row[0],
+            "city": row[1]
+        })
+    return locations
+
+
+def get_weekly_trends(db: Session, year_from: int = None, year_to: int = None, species_names: list[str] = None,
+                      station_code: str = None):
+    """
+    Retrieves the aggregated weekly trends of bird sightings and their
+    associated NO2 exposure levels directly from the PostgreSQL View.
+    Allows dynamic filtering by year range, species, and specific station.
+    """
+    base_query = """
+                 SELECT species_name, \
+                        station_code, \
+                        city, \
+                        year::int, \
+                        week_number::int,
+                        season, \
+                        sightings_count::int, \
+                        avg_no2_exposure::float
+                 FROM v_weekly_bird_pollution_trends
+                 WHERE 1 = 1 \
+                 """
+    params = {}
+
+    if year_from is not None:
+        base_query += " AND year >= :year_from"
+        params["year_from"] = year_from
+
+    if year_to is not None:
+        base_query += " AND year <= :year_to"
+        params["year_to"] = year_to
+
+    if species_names:
+        base_query += " AND species_name = ANY(CAST(:species_names AS text[]))"
+        params["species_names"] = species_names
+    if station_code:
+        base_query += " AND station_code = :station_code"
+        params["station_code"] = station_code
+
+    base_query += " ORDER BY year DESC, week_number DESC"
+
+    # noinspection SqlResolve
+    query = text(base_query)
+    result = db.execute(query, params).fetchall()
+
+    trends = []
+    for row in result:
+        trends.append({
+            "species_name": row.species_name,
+            "station_code": row.station_code,
+            "city": row.city,
+            "year": row.year,
+            "week_number": row.week_number,
+            "season": row.season,
+            "sightings_count": row.sightings_count,
+            "avg_no2_exposure": row.avg_no2_exposure
+        })
+
+    return trends

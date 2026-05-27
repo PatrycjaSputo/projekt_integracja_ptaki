@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from datetime import datetime
+from datetime import datetime, date
 from typing import Optional, List
 
 # ==========================================
@@ -61,6 +61,27 @@ class ObservationResponse(ObservationBase):
 
 
 # ==========================================
+# RAW BIRD OCCURRENCE SCHEMAS (GBIF)
+# ==========================================
+
+class BirdOccurrenceBase(BaseModel):
+    gbif_id: int
+    bird_id: int
+    latitude: float
+    longitude: float
+    observation_date: date
+
+class BirdOccurrenceCreate(BirdOccurrenceBase):
+    pass
+
+class BirdOccurrenceResponse(BirdOccurrenceBase):
+    id: int
+
+    class Config:
+        from_attributes = True
+
+
+# ==========================================
 # STATION SCHEMAS
 # ==========================================
 
@@ -77,6 +98,19 @@ class StationResponse(StationBase):
     # Optional: You can include nested data in responses
     # pollution_levels: List[PollutionLevelResponse] = []
     # observations: List[ObservationResponse] = []
+
+    class Config:
+        from_attributes = True
+
+class WeeklyTrendResponse(BaseModel):
+    species_name: str
+    station_code: str
+    city: str
+    year: int
+    week_number: int
+    season: str
+    sightings_count: int
+    avg_no2_exposure: float
 
     class Config:
         from_attributes = True
