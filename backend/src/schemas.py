@@ -101,3 +101,16 @@ class StationResponse(StationBase):
 
     class Config:
         from_attributes = True
+
+class WeeklyTrendResponse(BaseModel):
+    species_name: str
+    station_code: str
+    city: str
+    year: int
+    week_number: int
+    season: str
+    sightings_count: int
+    avg_no2_exposure: float
+
+    class Config:
+        from_attributes = True
