@@ -1,24 +1,29 @@
 services:
   db:
+    container_name: birds_db
     image: postgres:15
     environment:
       # Credentials loaded automatically from the .env file in the same directory
-      POSTGRES_USER: "${DB_USER:?DB_USER is required (see .env.example)}"
-      POSTGRES_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD is required (see .env.example)}"
-      POSTGRES_DB: "${DB_NAME:?DB_NAME is required (see .env.example)}"
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+      POSTGRES_DB: "${DB_NAME}"
     ports:
       # Expose port so local scripts (like data_importer.py) can connect to it
       - "5432:5432"
     volumes:
       # Persist database data across container restarts
       - postgres_data:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - backend
     deploy:
       resources:
         limits:
           cpus: '2.0'
           memory: 4G
 
-  backend:
+  server:
+    container_name: birds_server
     build:
       context: .
       dockerfile: Dockerfile
@@ -29,10 +34,12 @@ services:
       - db
     environment:
       # Backend connection string (connects to the 'db' container internally)
-      - DATABASE_URL=${DOCKER_DATABASE_URL}
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@birds_db:5432/${DB_NAME}
     volumes:
       # Mount source code for live reloading during development
       - ./src:/app/src
+    networks:
+      - backend
     deploy:
       resources:
         limits:
@@ -42,3 +49,7 @@ services:
 volumes:
   # Named volume for persistent Postgres storage
   postgres_data:
+
+networks:
+  backend:
+    driver: bridge

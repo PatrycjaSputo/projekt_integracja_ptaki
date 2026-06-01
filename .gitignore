@@ -19,3 +19,6 @@
 # Operating system files
 **/.DS_Store
 **/Thumbs.db
+
+# Birds data
+**/birds.csv

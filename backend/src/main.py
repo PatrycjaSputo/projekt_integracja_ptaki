@@ -1,19 +1,100 @@
+import asyncio
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from typing import List
 
+# Import config FIRST to ensure environment and logging are set up
+from src import config
+from src.config import logger
 from . import models, schemas, crud
-from .database import engine, get_db
+from .database import engine, get_db, SessionLocal
 from .database_views import create_db_views
+from .scripts.data_integration.data_importer import DatabaseImporter
 
-models.Base.metadata.create_all(bind=engine)
+# Ensure tables and views exist on startup
+def init_db():
+    logger.info("Initializing database schema...")
+    max_retries = 5
+    retry_delay = 2
+    for attempt in range(1, max_retries + 1):
+        try:
+            models.Base.metadata.create_all(bind=engine)
+            create_db_views(engine)
+            logger.info("Database schema and views initialized successfully.")
+            return
+        except Exception as e:
+            if attempt == max_retries:
+                logger.error(f"CRITICAL: Failed to initialize database after {max_retries} attempts: {e}")
+                raise
+            logger.warning(f"Database initialization attempt {attempt} failed. Retrying in {retry_delay}s... Error: {e}")
+            import time
+            time.sleep(retry_delay)
 
-create_db_views(engine)
+def run_auto_import():
+    """
+    Granularly checks each stage of the data pipeline and
+    imports only what is missing.
+    """
+    logger.info("Starting background auto-import process...")
+    try:
+        # Use a temporary session to check status, then close it immediately
+        # to avoid holding locks during heavy import operations.
+        with SessionLocal() as db:
+            needs_stations = db.query(models.Station).count() == 0
+            needs_pollution = db.query(models.PollutionLevel).count() == 0
+            needs_birds = db.query(models.BirdOccurrence).count() == 0
+            needs_observations = db.query(models.Observation).count() == 0
+
+        importer = DatabaseImporter(engine)
+
+        # Stage 1: Stations
+        if needs_stations:
+            logger.info("Auto-Import: Stations table empty. Importing...")
+            importer.import_stations(config.STATIONS_JSON)
+        else:
+            logger.info("Auto-Import: Stations already present.")
+
+        # Stage 2: Pollution Data
+        if needs_pollution:
+            logger.info("Auto-Import: Pollution data empty. Importing...")
+            importer.import_pollution(config.POLLUTION_DIR)
+        else:
+            logger.info("Auto-Import: Pollution data already present.")
+
+        # Stage 3: Bird Occurrences
+        if needs_birds:
+            logger.info("Auto-Import: Bird occurrences empty. Importing...")
+            importer.import_raw_birds_from_csv(config.BIRDS_CSV, config.CHUNK_SIZE_CSV)
+        else:
+            logger.info("Auto-Import: Bird occurrences already present.")
+
+        # Stage 4: Spatial Join (Observations)
+        if needs_observations:
+            logger.info("Auto-Import: Integrated observations empty. Running spatial join...")
+            importer.generate_observations_via_spatial_join(config.SEARCH_RADIUS_KM)
+        else:
+            logger.info("Auto-Import: Observations already present.")
+
+        logger.info("Auto-Import: All stages verified.")
+    except Exception as e:
+        logger.error(f"Auto-Import: Error during background initialization: {e}")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Initialize schema synchronously before starting the app
+    init_db()
+    # Start the auto-import in a background thread
+    asyncio.create_task(asyncio.to_thread(run_auto_import))
+    yield
+
 app = FastAPI(
     title="Eco Birds Analytics API",
-    description="Read-Only API serving integrated air pollution and spatial bird occurrence data.",
-    version="1.0.0"
+    description="Integrated air pollution and bird occurrence data analysis.",
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 # === CORS Configuration ===
@@ -25,23 +106,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-
 @app.get("/api/analytics/locations", response_model=List[schemas.LocationResponse])
 def get_available_locations(db: Session = Depends(get_db)):
-    """Returns a list of all unique monitoring locations that have correlated data."""
+    """Returns a list of monitoring locations that have correlated data."""
     locations = crud.get_available_locations(db)
     if not locations:
-        raise HTTPException(status_code=404, detail="No locations found in the analytics view.")
+        raise HTTPException(status_code=404, detail="No locations found.")
     return locations
-
 
 @app.get("/api/analytics/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
 def read_weekly_trends(
-        station_code: str = Query(None, description="Filter by a specific station code"),
-        year_from: int = Query(None, description="Filter from this year (e.g., 2015)"),
-        year_to: int = Query(None, description="Filter up to this year (e.g., 2024)"),
-        birds: List[str] = Query(None, description="List of exact species names to include"),
+        station_code: str = Query(None, description="Filter by station code"),
+        year_from: int = Query(None, description="Filter from year"),
+        year_to: int = Query(None, description="Filter to year"),
+        birds: List[str] = Query(None, description="List of species names"),
         db: Session = Depends(get_db)
 ):
     """
@@ -52,15 +130,15 @@ def read_weekly_trends(
     trends = crud.get_weekly_trends(db, year_from=year_from, year_to=year_to, species_names=birds, station_code=station_code)
 
     if not trends:
-        raise HTTPException(status_code=404, detail="No trends data found for the given criteria.")
-
+        raise HTTPException(status_code=404, detail="No trends data found.")
     return trends
-@app.get("/api/stations/", response_model=List[schemas.StationResponse])
+
+@app.get("/api/stations", response_model=List[schemas.StationResponse])
 def get_all_stations(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     """Retrieve the list of monitoring stations."""
     return crud.get_stations(db, skip=skip, limit=limit)
 
-@app.get("/api/birds/", response_model=List[schemas.BirdResponse])
+@app.get("/api/birds", response_model=List[schemas.BirdResponse])
 def get_monitored_species(db: Session = Depends(get_db)):
     """Retrieve the list of indicator bird species."""
     return crud.get_birds(db)

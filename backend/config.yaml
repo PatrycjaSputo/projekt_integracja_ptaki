@@ -1,7 +1,7 @@
 # Configuration file for the Eco Project Importer
 
 data_paths:
-  # Base paths relative to the backend directory
+  # Base paths relative to the src directory
   pollution_dir: "data/air_pollution"
   stations_json: "data/air_pollution/mapped_stations.json"
   birds_csv: "data/birds/birds.csv"

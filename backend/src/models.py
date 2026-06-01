@@ -12,8 +12,8 @@ class Station(Base):
     # station_code is the primary key (e.g., 'DsCzer02')
     station_code = Column(String, primary_key=True, index=True)
     city = Column(String, nullable=False)
-    latitude = Column(Numeric(precision=9, scale=6), nullable=True)
-    longitude = Column(Numeric(precision=9, scale=6), nullable=True)
+    latitude = Column(Numeric(precision=9, scale=6), nullable=True, index=True)
+    longitude = Column(Numeric(precision=9, scale=6), nullable=True, index=True)
 
     # Relationships
     pollution_levels = relationship("PollutionLevel", back_populates="station")
