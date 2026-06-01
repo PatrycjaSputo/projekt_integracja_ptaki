@@ -3,9 +3,9 @@ services:
     image: postgres:15
     environment:
       # Credentials loaded automatically from the .env file in the same directory
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: "${DB_USER:?DB_USER is required (see .env.example)}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD is required (see .env.example)}"
+      POSTGRES_DB: "${DB_NAME:?DB_NAME is required (see .env.example)}"
     ports:
       # Expose port so local scripts (like data_importer.py) can connect to it
       - "5432:5432"
