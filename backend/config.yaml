@@ -8,6 +8,6 @@ data_paths:
 
 processing_settings:
   # Radius in kilometers for the spatial join (Nearest Neighbor)
-  search_radius_km: 3.0
+  search_radius_km: 5.0
   # Chunk size for Pandas when processing large CSV files (optimizes RAM usage)
   chunk_size_csv: 50000

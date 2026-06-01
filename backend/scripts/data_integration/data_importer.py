@@ -17,23 +17,6 @@ class DatabaseImporter:
     def __init__(self, database_url: str):
         self.engine = create_engine(database_url)
 
-        # GBIF TaxonKeys for the selected urban indicator species
-        # GBIF TaxonKeys - Updated to catch exact IDs present in your CSV file
-        # GBIF TaxonKeys for the selected urban indicator species (Latin names only)
-        self.bird_species = [
-            {"id": 5231190, "species_name": "Passer domesticus"},
-            {"id": 2487879, "species_name": "Cyanistes caeruleus"},
-            {"id": 5228676, "species_name": "Apus apus"},
-            {"id": 9705453, "species_name": "Parus major"},
-            {"id": 2490719, "species_name": "Turdus merula"},
-            {"id": 2482513, "species_name": "Corvus frugilegus"},
-            {"id": 5229490, "species_name": "Pica pica"},
-            {"id": 2495414, "species_name": "Columba livia"},
-            {"id": 9809229, "species_name": "Sturnus vulgaris"},
-            {"id": 2484916, "species_name": "Sitta europaea"},
-            {"id": 2495455, "species_name": "Columba palumbus"}
-        ]
-
     # --- CLEANING METHODS ---
 
     def clear_table(self, table_name: str):
@@ -57,11 +40,6 @@ class DatabaseImporter:
         self.clear_table("bird_occurrences")
 
     # --- IMPORT METHODS ---
-
-    def import_bird_species(self):
-        print("\n--- Importing Bird Species Catalog ---")
-        pd.DataFrame(self.bird_species).to_sql('birds', con=self.engine, if_exists='append', index=False)
-        print("  [OK] Bird species catalog imported.\n")
 
     def import_stations(self, json_path: Path):
         print(f"--- Importing Stations from {json_path.name} ---")
@@ -168,16 +146,28 @@ class DatabaseImporter:
             print(f"  [Error] File not found: {birds_csv_path}")
             return
 
-        valid_birds = {b['id'] for b in self.bird_species}
         imported_count = 0
 
-        cols_to_use = ['gbifID', 'speciesKey', 'decimalLatitude', 'decimalLongitude', 'year', 'month', 'day']
+        cols_to_use = ['gbifID', 'speciesKey', 'species', 'decimalLatitude', 'decimalLongitude', 'year', 'month', 'day']
 
         for chunk in pd.read_csv(birds_csv_path, sep='\t', usecols=cols_to_use, chunksize=csv_chunk_size,
                                  low_memory=False):
-            chunk = chunk.dropna(subset=['decimalLatitude', 'decimalLongitude', 'year', 'month', 'day'])
+            chunk = chunk.dropna(subset=['speciesKey', 'species', 'decimalLatitude', 'decimalLongitude', 'year', 'month', 'day'])
+            
+            # 1. Dynamic Bird Species Catalog Update
+            unique_species = chunk[['speciesKey', 'species']].drop_duplicates()
+            with self.engine.connect() as conn:
+                for _, row in unique_species.iterrows():
+                    # noinspection SqlNoDataSourceInspection
+                    conn.execute(text("""
+                        INSERT INTO birds (id, species_name)
+                        VALUES (:id, :name)
+                        ON CONFLICT (id) DO NOTHING
+                    """), {"id": int(row['speciesKey']), "name": row['species']})
+                conn.commit()
+
+            # 2. Process Bird Occurrences
             chunk['observation_date'] = pd.to_datetime(chunk[['year', 'month', 'day']])
-            chunk = chunk[chunk['speciesKey'].isin(valid_birds)]
 
             df_birds = pd.DataFrame({
                 'gbif_id': chunk['gbifID'],
@@ -284,14 +274,9 @@ if __name__ == "__main__":
     importer = DatabaseImporter(env_db_url)
 
     # --- CONTROL PANEL ---
-    # To rebuild only the bird data (keeping stations and pollution intact),
-    # we first wipe the old bird records from the database:
     importer.clear_bird_occurrences()
-
-    # (These steps are commented out because we already imported stations and pollution)
-    importer.import_bird_species()
-    # importer.import_stations(stations_json)
-    # importer.import_pollution(pollution_dir)
+    importer.import_stations(stations_json)
+    importer.import_pollution(pollution_dir)
 
     # 1. Read the GBIF CSV file and push raw bird occurrences into the database
     importer.import_raw_birds_from_csv(birds_csv, csv_chunk_size=chunk_size)
