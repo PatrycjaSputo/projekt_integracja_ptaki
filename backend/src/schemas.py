@@ -102,6 +102,14 @@ class StationResponse(StationBase):
     class Config:
         from_attributes = True
 
+class LocationResponse(BaseModel):
+    station_code: str
+    city: str
+
+    class Config:
+        from_attributes = True
+
+
 class WeeklyTrendResponse(BaseModel):
     species_name: str
     station_code: str
