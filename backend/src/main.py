@@ -34,7 +34,7 @@ def init_db():
 
 def run_auto_import():
     """
-    Granularly checks each stage of the data pipeline and 
+    Granularly checks each stage of the data pipeline and
     imports only what is missing.
     """
     logger.info("Starting background auto-import process...")
@@ -122,20 +122,41 @@ def read_weekly_trends(
         birds: List[str] = Query(None, description="List of species names"),
         db: Session = Depends(get_db)
 ):
-    """Returns aggregated weekly trends of bird sightings and pollution exposure."""
+    """
+    Returns the weekly trends showing how bird indicator species correlate
+    with the average NO2 exposure levels, factoring in weekly granularity.
+    Supports filtering by year range, a list of species names, and station code.
+    """
     trends = crud.get_weekly_trends(db, year_from=year_from, year_to=year_to, species_names=birds, station_code=station_code)
+
     if not trends:
         raise HTTPException(status_code=404, detail="No trends data found.")
     return trends
 
 @app.get("/api/stations", response_model=List[schemas.StationResponse])
 def get_all_stations(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    """Retrieve the list of monitoring stations."""
     return crud.get_stations(db, skip=skip, limit=limit)
 
 @app.get("/api/birds", response_model=List[schemas.BirdResponse])
 def get_monitored_species(db: Session = Depends(get_db)):
+    """Retrieve the list of indicator bird species."""
     return crud.get_birds(db)
 
 @app.get("/api/stations/{station_code}/observations", response_model=List[schemas.ObservationResponse])
 def get_station_birds(station_code: str, limit: int = 100, db: Session = Depends(get_db)):
+    """Get raw bird sightings that occurred within the radius of a specific station."""
     return crud.get_station_observations(db, station_code=station_code, limit=limit)
+
+@app.get("/api/analytics/{station_code}")
+def get_integrated_analytics(station_code: str, parameter: str = "NO2", db: Session = Depends(get_db)):
+    """
+    Returns high-level statistics for a station, combining average pollution levels
+    with the volume of bird sightings.
+    """
+    result = crud.get_station_analytics(db, station_code=station_code, param=parameter)
+    if result["pollution_records"] == 0:
+        raise HTTPException(status_code=404, detail="No data found for this station")
+    return result
+
+
