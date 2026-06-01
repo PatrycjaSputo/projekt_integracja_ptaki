@@ -5,23 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from typing import List
 
-# Import config FIRST to ensure environment is set up
+# Import config FIRST to ensure environment and logging are set up
 from src import config
+from src.config import logger
 from . import models, schemas, crud
 from .database import engine, get_db, SessionLocal
 from .database_views import create_db_views
 from .scripts.data_integration.data_importer import DatabaseImporter
-
-import logging
-import sys
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)]
-)
-logger = logging.getLogger("birds_api")
 
 # Ensure tables and views exist on startup
 def init_db():
@@ -49,27 +39,40 @@ def run_auto_import():
     """
     logger.info("Starting background auto-import process...")
     try:
-        db = SessionLocal()
+        # Use a temporary session to check status, then close it immediately
+        # to avoid holding locks during heavy import operations.
+        with SessionLocal() as db:
+            needs_stations = db.query(models.Station).count() == 0
+            needs_pollution = db.query(models.PollutionLevel).count() == 0
+            needs_birds = db.query(models.BirdOccurrence).count() == 0
+            needs_observations = db.query(models.Observation).count() == 0
+
         importer = DatabaseImporter(engine)
-        
+
         # Stage 1: Stations
-        if db.query(models.Station).count() == 0:
+        if needs_stations:
             logger.info("Auto-Import: Stations table empty. Importing...")
             importer.import_stations(config.STATIONS_JSON)
         else:
             logger.info("Auto-Import: Stations already present.")
 
         # Stage 2: Pollution Data
-        if db.query(models.PollutionLevel).count() == 0:
+        if needs_pollution:
             logger.info("Auto-Import: Pollution data empty. Importing...")
             importer.import_pollution(config.POLLUTION_DIR)
         else:
             logger.info("Auto-Import: Pollution data already present.")
 
-        # Stage 3: Bird Observations & Spatial Join
-        if db.query(models.Observation).count() == 0:
-            logger.info("Auto-Import: Integrated observations empty. Running bird pipeline...")
+        # Stage 3: Bird Occurrences
+        if needs_birds:
+            logger.info("Auto-Import: Bird occurrences empty. Importing...")
             importer.import_raw_birds_from_csv(config.BIRDS_CSV, config.CHUNK_SIZE_CSV)
+        else:
+            logger.info("Auto-Import: Bird occurrences already present.")
+
+        # Stage 4: Spatial Join (Observations)
+        if needs_observations:
+            logger.info("Auto-Import: Integrated observations empty. Running spatial join...")
             importer.generate_observations_via_spatial_join(config.SEARCH_RADIUS_KM)
         else:
             logger.info("Auto-Import: Observations already present.")
@@ -77,9 +80,7 @@ def run_auto_import():
         logger.info("Auto-Import: All stages verified.")
     except Exception as e:
         logger.error(f"Auto-Import: Error during background initialization: {e}")
-    finally:
-        if 'db' in locals():
-            db.close()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -127,11 +128,11 @@ def read_weekly_trends(
         raise HTTPException(status_code=404, detail="No trends data found.")
     return trends
 
-@app.get("/api/stations/", response_model=List[schemas.StationResponse])
+@app.get("/api/stations", response_model=List[schemas.StationResponse])
 def get_all_stations(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return crud.get_stations(db, skip=skip, limit=limit)
 
-@app.get("/api/birds/", response_model=List[schemas.BirdResponse])
+@app.get("/api/birds", response_model=List[schemas.BirdResponse])
 def get_monitored_species(db: Session = Depends(get_db)):
     return crud.get_birds(db)
 

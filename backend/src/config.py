@@ -1,5 +1,7 @@
 import os
 import yaml
+import logging
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -11,6 +13,14 @@ PROJECT_ROOT = BASE_DIR.parent
 
 # Load .env variables
 load_dotenv(PROJECT_ROOT / ".env")
+
+# --- Logging Configuration ---
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)]
+)
+logger = logging.getLogger("birds_api")
 
 # Load YAML configuration
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
