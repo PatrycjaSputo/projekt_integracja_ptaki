@@ -34,7 +34,6 @@ DATABASE_VIEWS = {
         GROUP BY b.species_name, s.station_code, s.city, year, week_number;
     """
 }
-}
 
 
 def create_db_views(engine):
