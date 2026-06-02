@@ -23,7 +23,8 @@ def read_weekly_trends(
         city: str = Query(..., description="Filter by city name"),
         year: int = Query(..., description="Filter by specific year"),
         birds: List[str] = Query(..., description="List of species names"),
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
 ):
     """
     Returns the weekly trends showing how bird indicator species correlate
