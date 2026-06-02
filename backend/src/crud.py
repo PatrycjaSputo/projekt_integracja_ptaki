@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func, text
 import bcrypt
+from typing import Optional
 from . import models, schemas, auth
 
 # ==========================================
@@ -331,4 +332,75 @@ def get_weekly_station_report(db: Session, year: int, week: int):
         "stations": stations_list,
         "observations": observations_list
     }
+
+
+def get_correlation_data(db: Session, city: str, species: str, year: int, month: Optional[int] = None):
+    """
+    Retrieves correlation points (NO2 vs sightings count) aggregated by day and station.
+    """
+    
+    # Base conditions
+    month_filter = "AND EXTRACT(MONTH FROM o.timestamp) = :month" if month else ""
+    pol_month_filter = "AND EXTRACT(MONTH FROM timestamp) = :month" if month else ""
+    
+    species_filter = "AND b.common_name_pl = :species" if species and species != "Wszystkie" else ""
+    
+    query = f"""
+        WITH city_stations AS (
+            SELECT station_code FROM stations WHERE city = :city
+        ),
+        daily_pollution AS (
+            SELECT 
+                station_code,
+                timestamp::date AS observation_date,
+                AVG(value) AS avg_no2
+            FROM pollution_levels
+            WHERE station_code IN (SELECT station_code FROM city_stations)
+              AND EXTRACT(YEAR FROM timestamp) = :year
+              {pol_month_filter}
+              AND parameter = 'NO2'
+            GROUP BY station_code, observation_date
+        ),
+        daily_observations AS (
+            SELECT 
+                o.station_code,
+                o.timestamp::date AS observation_date,
+                COUNT(o.id) AS sightings_count
+            FROM observations o
+            JOIN birds b ON o.bird_id = b.id
+            WHERE o.station_code IN (SELECT station_code FROM city_stations)
+              AND EXTRACT(YEAR FROM o.timestamp) = :year
+              {month_filter}
+              {species_filter}
+            GROUP BY o.station_code, observation_date
+        )
+        SELECT 
+            COALESCE(pol.station_code, obs.station_code) AS station_code,
+            COALESCE(pol.avg_no2, 0.0)::float AS avg_no2,
+            COALESCE(obs.sightings_count, 0)::int AS sightings_count,
+            TO_CHAR(COALESCE(pol.observation_date, obs.observation_date), 'YYYY-MM-DD') AS date_label
+        FROM daily_pollution pol
+        FULL OUTER JOIN daily_observations obs 
+            ON pol.station_code = obs.station_code AND pol.observation_date = obs.observation_date
+        WHERE pol.avg_no2 IS NOT NULL AND pol.avg_no2 > 0
+    """
+    
+    params = {"city": city, "year": year}
+    if month:
+        params["month"] = month
+    if species and species != "Wszystkie":
+        params["species"] = species
+
+    results = db.execute(text(query), params).fetchall()
+    
+    points = []
+    for row in results:
+        points.append({
+            "station_code": row.station_code,
+            "avg_no2": round(row.avg_no2, 2) if row.avg_no2 is not None else 0.0,
+            "sightings_count": row.sightings_count,
+            "date_label": row.date_label
+        })
+        
+    return points
 
