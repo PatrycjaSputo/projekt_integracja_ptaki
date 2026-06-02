@@ -1,21 +1,13 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func, text
 import bcrypt
-from . import models, schemas
+from . import models, schemas, auth
 
 # ==========================================
 # AUTHENTICATION OPERATIONS
 # ==========================================
 
-def get_password_hash(password: str) -> str:
-    """Hashes a plaintext password using bcrypt."""
-    salt = bcrypt.gensalt()
-    hashed_password = bcrypt.hashpw(password.encode('utf-8'), salt)
-    return hashed_password.decode('utf-8')
-
-
 def create_user_role(db: Session, role: schemas.UserRoleCreate):
-    """Creates a new user role (e.g., admin)."""
     db_role = models.UserRole(name=role.name)
     db.add(db_role)
     db.commit()
@@ -24,18 +16,15 @@ def create_user_role(db: Session, role: schemas.UserRoleCreate):
 
 
 def get_roles(db: Session):
-    """Retrieves all available user roles."""
     return db.query(models.UserRole).all()
 
 
 def get_user_by_username(db: Session, username: str):
-    """Finds a user by their unique username."""
     return db.query(models.User).filter(models.User.username == username).first()
 
 
 def create_user(db: Session, user: schemas.UserCreate):
-    """Registers a new user, saving their password as a secure hash."""
-    hashed_pwd = get_password_hash(user.password)
+    hashed_pwd = auth.get_password_hash(user.password)
 
     db_user = models.User(
         username=user.username,

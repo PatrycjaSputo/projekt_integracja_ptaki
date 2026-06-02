@@ -9,6 +9,18 @@ from pydantic import BaseModel
 from datetime import datetime, date
 from typing import Optional
 
+# ==========================================
+# TOKEN SCHEMAS
+# ==========================================
+
+class Token(BaseModel):
+    """Schema for the JWT token response returned upon successful login."""
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    """Schema representing the data payload embedded inside the JWT token."""
+    username: Optional[str] = None
 
 # ==========================================
 # AUTHENTICATION SCHEMAS
