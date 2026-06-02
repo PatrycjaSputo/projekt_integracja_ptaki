@@ -7,7 +7,7 @@ These schemas serve two main purposes:
 
 from pydantic import BaseModel
 from datetime import datetime, date
-from typing import Optional
+from typing import Optional, List
 
 # ==========================================
 # TOKEN SCHEMAS
@@ -206,3 +206,47 @@ class AnalyticsOptionsResponse(BaseModel):
     cities: list[str]
     years: list[int]
     species: list[str]
+
+class LocationResponse(BaseModel):
+    """
+    Schema tailored for frontend dropdowns. 
+    Provides a distinct list of locations that contain integrated analytic data.
+    """
+    station_code: str
+    city: str
+
+    class Config:
+        from_attributes = True
+
+
+class MapStationResponse(BaseModel):
+    """
+    Metadata for a station for a specific week on the map.
+    """
+    station_code: str
+    city: str
+    latitude: float
+    longitude: float
+    avg_no2: Optional[float]
+
+    class Config:
+        from_attributes = True
+
+class MapObservationResponse(BaseModel):
+    """
+    Individual bird observation for a specific week on the map.
+    """
+    id: int
+    latitude: float
+    longitude: float
+    common_name_pl: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+class MapDataResponse(BaseModel):
+    """
+    Combined map data separating stations and observations.
+    """
+    stations: List[MapStationResponse]
+    observations: List[MapObservationResponse]

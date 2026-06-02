@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/app/provider';
+import { api } from '@/lib/axios';
 import { 
   Container, 
   Typography, 
@@ -19,6 +21,7 @@ export const LoginForm = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,12 +35,22 @@ export const LoginForm = () => {
     
     try {
       console.log('Logging in username:', username);
-      // Simulate API call
-      setTimeout(() => {
-        login('mock-jwt-token', { email: username, name: username });
-        setIsLoading(false);
-      }, 1000);
-    } catch (err) {
+      const params = new URLSearchParams();
+      params.append('username', username);
+      params.append('password', password);
+
+      const response = await api.post('/api/auth/login', params, {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        }
+      });
+      
+      const { access_token } = response.data;
+      login(access_token, { name: username });
+      setIsLoading(false);
+      navigate('/', { replace: true });
+    } catch (err: any) {
+      console.error('Login error:', err);
       setError('Nieprawidłowa nazwa użytkownika lub hasło. Spróbuj ponownie.');
       setIsLoading(false);
     }
