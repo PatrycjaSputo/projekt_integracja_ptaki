@@ -9,6 +9,41 @@ from pydantic import BaseModel
 from datetime import datetime, date
 from typing import Optional
 
+
+# ==========================================
+# AUTHENTICATION SCHEMAS
+# ==========================================
+
+class UserRoleBase(BaseModel):
+    name: str
+
+class UserRoleCreate(UserRoleBase):
+    """Schema for creating a new user role."""
+    pass
+
+class UserRoleResponse(UserRoleBase):
+    """Schema for returning user role data."""
+    id: int
+
+    class Config:
+        from_attributes = True
+
+class UserCreate(BaseModel):
+    """Schema for registering a new user. Includes plaintext password for hashing."""
+    username: str
+    password: str
+    role_id: int
+
+class UserResponse(BaseModel):
+    """Schema for returning user data. Intentionally OMITS the password for security."""
+    id: int
+    username: str
+    role: UserRoleResponse # Nested representation of the user's role
+
+    class Config:
+        from_attributes = True
+
+
 # ==========================================
 # BIRD SCHEMAS
 # ==========================================
