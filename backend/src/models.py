@@ -3,6 +3,44 @@ from sqlalchemy.orm import relationship
 from .database import Base
 
 
+# ==========================================
+# AUTHENTICATION MODELS
+# ==========================================
+
+class UserRole(Base):
+    """
+    Represents a role that can be assigned to a user ('admin', 'user').
+    Determines the level of access within the system.
+    """
+    __tablename__ = "user_roles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, unique=True, index=True, nullable=False)
+
+    # Relationships
+    users = relationship("User", back_populates="role")
+
+
+class User(Base):
+    """
+    Represents a registered user in the system.
+    Stores the securely hashed password, not the plaintext.
+    """
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+
+    role_id = Column(Integer, ForeignKey("user_roles.id"), nullable=False)
+
+    # Relationships
+    role = relationship("UserRole", back_populates="users")
+
+# ==========================================
+# DOMAIN MODELS (Birds & Pollution)
+# ==========================================
+
 class Station(Base):
     """
     Represents an environmental monitoring station.
