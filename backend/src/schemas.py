@@ -1,20 +1,31 @@
+"""
+This module defines Pydantic schemas (Data Transfer Objects - DTOs).
+These schemas serve two main purposes:
+1. Validation: Guaranteeing that incoming requests contain correctly typed data.
+2. Serialization: Shaping the outgoing API responses into clean JSON formats.
+"""
+
 from pydantic import BaseModel
 from datetime import datetime, date
-from typing import Optional, List
+from typing import Optional
 
 # ==========================================
 # BIRD SCHEMAS
 # ==========================================
 
 class BirdBase(BaseModel):
-    id: int  # GBIF TaxonKey
-    species_name: str
+    """Base fields representing a monitored bird species."""
+    id: int  # Official GBIF TaxonKey identifier
+    species_name: str  # e.g., 'Parus major', 'Columba livia'
 
 class BirdCreate(BirdBase):
+    """Schema used when adding a new bird species via POST request."""
     pass
 
 class BirdResponse(BirdBase):
+    """Schema representing the structure of a bird species returned by the API."""
     class Config:
+        # Allows Pydantic to read data automatically from SQLAlchemy Model objects
         from_attributes = True
 
 
@@ -23,15 +34,18 @@ class BirdResponse(BirdBase):
 # ==========================================
 
 class PollutionLevelBase(BaseModel):
-    parameter: str  # e.g., 'NO2', 'NOx'
-    value: float
-    timestamp: datetime
-    station_code: str
+    """Base fields for an air pollution reading."""
+    parameter: str  # Pollutant type, e.g., 'NO2', 'NOx'
+    value: float  # Measured concentration in µg/m³
+    timestamp: datetime  # Exact date/time of the measurement
+    station_code: str  # Foreign key linking to the monitoring station
 
 class PollutionLevelCreate(PollutionLevelBase):
+    """Schema used when uploading a new pollution reading."""
     pass
 
 class PollutionLevelResponse(PollutionLevelBase):
+    """Schema representing a pollution reading returned by the API."""
     id: int
 
     class Config:
@@ -43,17 +57,23 @@ class PollutionLevelResponse(PollutionLevelBase):
 # ==========================================
 
 class ObservationBase(BaseModel):
+    """
+    Base fields for a spatially-joined observation.
+    These represent bird occurrences mathematically linked to their nearest station.
+    """
     timestamp: datetime
-    search_radius: float
+    search_radius: float  # The computed distance (or max allowed radius) in km
     latitude: Optional[float] = None
     longitude: Optional[float] = None
-    bird_id: int
-    station_code: str
+    bird_id: int  # GBIF TaxonKey
+    station_code: str  # The GIOŚ station this bird is linked to
 
 class ObservationCreate(ObservationBase):
+    """Schema used to manually create a linked observation."""
     pass
 
 class ObservationResponse(ObservationBase):
+    """Schema representing a joined observation returned by the API."""
     id: int
 
     class Config:
@@ -65,17 +85,22 @@ class ObservationResponse(ObservationBase):
 # ==========================================
 
 class BirdOccurrenceBase(BaseModel):
-    gbif_id: int
-    bird_id: int
+    """
+    Base fields for raw, unjoined bird sightings directly extracted from GBIF CSV files.
+    """
+    gbif_id: int  # Globally unique observation ID
+    bird_id: int  # GBIF TaxonKey mapping to our 'birds' table
     latitude: float
     longitude: float
-    observation_date: date
+    observation_date: date  # Truncated date (YYYY-MM-DD)
 
 class BirdOccurrenceCreate(BirdOccurrenceBase):
+    """Schema used when uploading a raw bird occurrence."""
     pass
 
 class BirdOccurrenceResponse(BirdOccurrenceBase):
-    id: int
+    """Schema representing a raw bird occurrence returned by the API."""
+    id: int  # Internal database ID
 
     class Config:
         from_attributes = True
@@ -86,23 +111,31 @@ class BirdOccurrenceResponse(BirdOccurrenceBase):
 # ==========================================
 
 class StationBase(BaseModel):
-    station_code: str
+    """Base fields representing an air quality monitoring station."""
+    station_code: str  # Unique GIOŚ identifier (e.g., 'DsCzer02')
     city: str
     latitude: Optional[float] = None
     longitude: Optional[float] = None
 
 class StationCreate(StationBase):
+    """Schema used when registering a new monitoring station."""
     pass
 
 class StationResponse(StationBase):
-    # Optional: You can include nested data in responses
-    # pollution_levels: List[PollutionLevelResponse] = []
-    # observations: List[ObservationResponse] = []
-
+    """Schema representing a monitoring station returned by the API."""
     class Config:
         from_attributes = True
 
+
+# ==========================================
+# ANALYTICS & FRONTEND SCHEMAS
+# ==========================================
+
 class LocationResponse(BaseModel):
+    """
+    Schema tailored for frontend dropdowns. 
+    Provides a distinct list of locations that contain integrated analytic data.
+    """
     station_code: str
     city: str
 
@@ -111,14 +144,19 @@ class LocationResponse(BaseModel):
 
 
 class WeeklyTrendResponse(BaseModel):
+    """
+    Analytical schema.
+    Represents aggregated weekly data combining bird sightings with 
+    average pollution exposure levels. Mapped directly from the SQL View.
+    """
     species_name: str
     station_code: str
     city: str
     year: int
     week_number: int
-    season: str
-    sightings_count: int
-    avg_no2_exposure: float
+    season: str  # e.g., 'Summer/Breeding', 'Winter/Heating'
+    sightings_count: int  # Total number of birds seen in this exact week/location
+    avg_no2_exposure: float  # The aggregated NO2 level for this week
 
     class Config:
         from_attributes = True
