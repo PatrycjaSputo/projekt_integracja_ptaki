@@ -161,6 +161,8 @@ export const WeeklyTrends = ({
                   stroke="#8b5cf6" 
                   fontSize={11} 
                   tickLine={false} 
+                  domain={[0, 60]}
+                  ticks={[0, 20, 40, 60]}
                   label={{ value: 'Stężenie NO2 (µg/m³)', angle: -90, position: 'insideLeft', offset: 0, style: { fill: '#8b5cf6', fontSize: '10px' } }}
                 />
                 

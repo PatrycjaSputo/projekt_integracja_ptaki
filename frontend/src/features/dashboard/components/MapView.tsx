@@ -42,7 +42,7 @@ interface Observation {
   id: number;
   latitude: number;
   longitude: number;
-  species_name: string;
+  common_name_pl: string;
 }
 
 interface MapData {
@@ -213,7 +213,7 @@ export const MapView = ({ species, years }: MapViewProps) => {
         fillOpacity: 0.4
       })
         .bindTooltip(
-          `<div style="font-family:sans-serif;font-size:.75rem"><em>${obs.species_name}</em></div>`,
+          `<div style="font-family:sans-serif;font-size:.75rem"><em>${obs.common_name_pl}</em></div>`,
           { direction: 'top', offset: [0, -4] }
         )
         .addTo(markersGroup);
