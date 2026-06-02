@@ -57,22 +57,6 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
 # DEPENDENCY (THE "GUARD")
 # ==========================================
 
-class RoleChecker:
-    """
-    Dependency to check if the current user has one of the required roles.
-    """
-    def __init__(self, allowed_roles: List[str]):
-        self.allowed_roles = allowed_roles
-
-    def __call__(self, user: models.User = Depends(get_current_user)):
-        if not user.role or user.role.name not in self.allowed_roles:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Nie masz wystarczających uprawnień do wykonania tej akcji"
-            )
-        return user
-
-
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     """
     Dependency that intercepts the request, decodes the JWT token,
@@ -101,6 +85,22 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise credentials_exception
 
     return user
+
+
+class RoleChecker:
+    """
+    Dependency to check if the current user has one of the required roles.
+    """
+    def __init__(self, allowed_roles: List[str]):
+        self.allowed_roles = allowed_roles
+
+    def __call__(self, user: models.User = Depends(get_current_user)):
+        if not user.role or user.role.name not in self.allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Nie masz wystarczających uprawnień do wykonania tej akcji"
+            )
+        return user
 
 
 # ==========================================
