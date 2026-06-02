@@ -1,6 +1,15 @@
 # projekt_integracja_ptaki
 Projekt zaliczeniowy na przedmiot Integracja Systemów. Wpływ zanieczyszczenia powietrza spalinami samochodowymi na występowanie ptaków miejskich w Polsce.
 
+## Opis projektu
+
+Celem projektu jest połączenie historycznych rekordów z pomiarami jakości powietrza (GIOŚ) z oddolnymi obserwacjami biologicznymi (GBIF). Projekt analizuje wpływ zanieczyszczeń powietrza gazami takimi jak NO2 na występowania ptaków w miastach. 
+Pod uwagę wzięto ptaki powszechnie występujące w Polsce takie jak: sroka, gawron, wróbel, gołąb itp. Obserwacje ptaków były łączone z najbliższą stacją w odległości nie większej niż 3 km.
+
+## Pytania, na które można znaleźć odpowiedzi, wykorzystując przygotowaną aplikację
+
+* Czy stężenie spalin ma faktyczny wpływ na występowanie ptaków w Polsce?
+
 ## Skład grupy projektowej i podział ról
 
 Patrycja Sputo, Szymon Kowalik
@@ -20,8 +29,12 @@ Szymon Kowalik:
 * logowanie po stronie frontendu
 * docker compose
 * endpoint danych dziennych
+* usprawnienie importu danych
 
-Folder `backend` zawiera kod serwerowy projektu Eco Birds. 
+## Źródła danych
+
+* Dane o zanieczyszczeniach: https://powietrze.gios.gov.pl/pjp/archives
+* Dane o obserwacjach ptaków: https://www.gbif.org/occurrence/download/0030982-260519110011954
 
 ## Technologie
 ### Backend
@@ -34,6 +47,8 @@ Folder `backend` zawiera kod serwerowy projektu Eco Birds.
 ### Frontend
 - **React**
 - **Vite**
+- **MUI**
+- **Mapa:** leaflet
 
 ### Infrastruktura
 - **Docker**
@@ -55,8 +70,3 @@ docker compose down
 Po uruchomieniu serwera, automatycznie generowana jest interaktywna dokumentacja Swagger.
 - **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
 - **ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
-
-## Struktura Projektu
-- `/src` - Główna logika API (Modele bazy danych, Schematy Pydantic, operacje CRUD, Endpointy).
-- `/scripts` - Narzędzia pomocnicze do importu danych i analizy przestrzennej (Spatial Join).
-- `/data` - Surowe pliki JSON, Excel oraz CSV (ignorowane przez system Git).
