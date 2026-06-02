@@ -55,7 +55,7 @@ def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
     Returns an aggregated overview of pollution for a station, along with the total
     number of birds observed in its vicinity.
     """
-    # 1. Get pollution averages
+    # 1. Get pollution statistics (average of daily 85th percentiles)
     pollution_stats = db.query(
         func.avg(models.PollutionLevel.value).label("average_value"),
         func.count(models.PollutionLevel.id).label("total_measurements")
@@ -118,7 +118,7 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
     """
     Highly optimized retrieval of weekly trends for a city and year.
     Ensures 52 weeks are returned for each requested species (or for 'Wszystkie').
-    Filters data before aggregation to ensure high performance.
+    Correlates bird indicator species with peak (85th percentile) NO2 exposure levels.
     """
     is_all_birds = "Wszystkie" in species_names
 

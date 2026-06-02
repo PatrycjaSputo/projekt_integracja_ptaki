@@ -183,7 +183,7 @@ class WeeklyTrendResponse(BaseModel):
     """
     Analytical schema.
     Represents aggregated weekly data combining bird sightings with 
-    average pollution exposure levels. Mapped directly from the SQL View.
+    peak (85th percentile) pollution exposure levels. Mapped directly from the SQL View.
     """
     species_name: str
     common_name_pl: Optional[str] = None
@@ -192,7 +192,7 @@ class WeeklyTrendResponse(BaseModel):
     week_number: int
     season: str  # e.g., 'Summer/Breeding', 'Winter/Heating'
     sightings_count: int  # Total number of birds seen in this exact week/location
-    avg_no2_exposure: Optional[float]  # The aggregated NO2 level for this week
+    avg_no2_exposure: Optional[float]  # The aggregated peak (85th percentile) NO2 level for this week
     station_code: Optional[str] = None
 
     class Config:
