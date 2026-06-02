@@ -82,6 +82,9 @@ def get_analytics_options(db: Session):
     Returns lists of available cities, years, and species names for filtering.
     Filters cities to only include the top 10 largest cities in Poland that are in our database.
     """
+
+    db.connection(execution_options={"isolation_level":"REPEATABLE READ"})
+
     top_cities = [
         "Warszawa", "Kraków", "Wrocław", "Łódź", "Poznań",
         "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok"
