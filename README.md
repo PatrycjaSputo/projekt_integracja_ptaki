@@ -28,7 +28,6 @@ Szymon Kowalik:
 * frontend i wizualizacja danych
 * logowanie po stronie frontendu
 * docker compose
-* endpoint danych dziennych
 * usprawnienie importu danych
 
 ## Źródła danych
