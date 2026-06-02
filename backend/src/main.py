@@ -106,6 +106,41 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+# ==========================================
+# AUTHENTICATION ENDPOINTS
+# ==========================================
+
+@app.post("/api/auth/roles", response_model=schemas.UserRoleResponse, tags=["Authentication"])
+def create_role(role: schemas.UserRoleCreate, db: Session = Depends(get_db)):
+    """Create a new user role (e.g., 'admin', 'researcher')."""
+    return crud.create_user_role(db=db, role=role)
+
+
+@app.get("/api/auth/roles", response_model=List[schemas.UserRoleResponse], tags=["Authentication"])
+def get_all_roles(db: Session = Depends(get_db)):
+    """Retrieve all available user roles."""
+    return crud.get_roles(db)
+
+
+@app.post("/api/auth/register", response_model=schemas.UserResponse, tags=["Authentication"])
+def register_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
+    """Register a new user. Passwords will be securely hashed."""
+    db_user = crud.get_user_by_username(db, username=user.username)
+    if db_user:
+        raise HTTPException(status_code=400, detail="Username already registered")
+
+    # Ensure the role exists
+    role_exists = db.query(models.UserRole).filter(models.UserRole.id == user.role_id).first()
+    if not role_exists:
+        raise HTTPException(status_code=400, detail="Provided role_id does not exist")
+
+    return crud.create_user(db=db, user=user)
+
+
+# ==========================================
+# DATA & ANALYTICS ENDPOINTS
+# ==========================================
 @app.get("/api/analytics/locations", response_model=List[schemas.LocationResponse])
 def get_available_locations(db: Session = Depends(get_db)):
     """Returns a list of monitoring locations that have correlated data."""
