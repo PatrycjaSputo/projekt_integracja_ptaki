@@ -49,6 +49,7 @@ Szymon Kowalik:
 - **Vite**
 - **MUI**
 - **Mapa:** leaflet
+- **Wykresy:** Recharts
 
 ### Infrastruktura
 - **Docker**
