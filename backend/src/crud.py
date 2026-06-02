@@ -83,7 +83,6 @@ def get_analytics_options(db: Session):
     Filters cities to only include the top 10 largest cities in Poland that are in our database.
     """
 
-    db.connection(execution_options={"isolation_level":"REPEATABLE READ"})
 
     top_cities = [
         "Warszawa", "Kraków", "Wrocław", "Łódź", "Poznań",
@@ -123,6 +122,9 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
     Ensures 52 weeks are returned for each requested species (or for 'Wszystkie').
     Correlates bird indicator species with peak (85th percentile) NO2 exposure levels.
     """
+
+    db.connection(execution_options={"isolation_level": "REPEATABLE READ"})
+
     is_all_birds = "Wszystkie" in species_names
 
     if is_all_birds:
