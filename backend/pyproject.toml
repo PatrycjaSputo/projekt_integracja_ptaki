@@ -5,7 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "bcrypt>=5.0.0",
+    "bcrypt==4.0.1",
     "fastapi>=0.136.1",
     "matplotlib>=3.10.9",
     "openpyxl>=3.1.5",
@@ -16,6 +16,7 @@ dependencies = [
     "python-calamine>=0.2.3",
     "python-dotenv>=1.2.2",
     "python-jose[cryptography]>=3.5.0",
+    "python-multipart>=0.0.12",
     "pyyaml>=6.0.3",
     "requests>=2.34.2",
     "sqlalchemy>=2.0.49",

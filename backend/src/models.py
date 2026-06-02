@@ -83,6 +83,7 @@ class Bird(Base):
 
     id = Column(Integer, primary_key=True, index=True)  # GBIF TaxonKey
     species_name = Column(String, nullable=False)  # Scientific or common name
+    common_name_pl = Column(String, nullable=True)  # Polish common name
 
     # Relationships
     observations = relationship("Observation", back_populates="bird")

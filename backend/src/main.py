@@ -7,8 +7,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from .initialization import init_db, run_auto_import
 from .routers import auth_router, analytics_router, data_router
 
-
-
 # Changed parameter name to 'fastapi_app' to avoid shadowing global 'app' variable
 @asynccontextmanager
 async def lifespan(fastapi_app: FastAPI):

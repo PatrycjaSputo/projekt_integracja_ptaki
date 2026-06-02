@@ -64,6 +64,7 @@ class BirdBase(BaseModel):
     """Base fields representing a monitored bird species."""
     id: int  # Official GBIF TaxonKey identifier
     species_name: str  # e.g., 'Parus major', 'Columba livia'
+    common_name_pl: Optional[str] = None
 
 class BirdCreate(BirdBase):
     """Schema used when adding a new bird species via POST request."""
@@ -178,18 +179,6 @@ class StationResponse(StationBase):
 # ANALYTICS & FRONTEND SCHEMAS
 # ==========================================
 
-class LocationResponse(BaseModel):
-    """
-    Schema tailored for frontend dropdowns. 
-    Provides a distinct list of locations that contain integrated analytic data.
-    """
-    station_code: str
-    city: str
-
-    class Config:
-        from_attributes = True
-
-
 class WeeklyTrendResponse(BaseModel):
     """
     Analytical schema.
@@ -197,13 +186,23 @@ class WeeklyTrendResponse(BaseModel):
     average pollution exposure levels. Mapped directly from the SQL View.
     """
     species_name: str
-    station_code: str
+    common_name_pl: Optional[str] = None
     city: str
     year: int
     week_number: int
     season: str  # e.g., 'Summer/Breeding', 'Winter/Heating'
     sightings_count: int  # Total number of birds seen in this exact week/location
-    avg_no2_exposure: float  # The aggregated NO2 level for this week
+    avg_no2_exposure: Optional[float]  # The aggregated NO2 level for this week
+    station_code: Optional[str] = None
 
     class Config:
         from_attributes = True
+
+
+class AnalyticsOptionsResponse(BaseModel):
+    """
+    Available filter options for the analytics dashboard.
+    """
+    cities: list[str]
+    years: list[int]
+    species: list[str]

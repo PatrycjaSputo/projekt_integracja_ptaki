@@ -1,0 +1,13 @@
+[
+    {"species_name": "Passer domesticus", "common_name_pl": "Wróbel zwyczajny"},
+    {"species_name": "Cyanistes caeruleus", "common_name_pl": "Modraszka zwyczajna"},
+    {"species_name": "Apus apus", "common_name_pl": "Jerzyk zwyczajny"},
+    {"species_name": "Parus major", "common_name_pl": "Bogatka zwyczajna"},
+    {"species_name": "Columba livia", "common_name_pl": "Gołąb miejski"},
+    {"species_name": "Corvus frugilegus", "common_name_pl": "Gawron"},
+    {"species_name": "Pica pica", "common_name_pl": "Sroka zwyczajna"},
+    {"species_name": "Turdus merula", "common_name_pl": "Kos zwyczajny"},
+    {"species_name": "Sitta europaea", "common_name_pl": "Kowalik zwyczajny"},
+    {"species_name": "Sturnus vulgaris", "common_name_pl": "Szpak zwyczajny"},
+    {"species_name": "Columba palumbus", "common_name_pl": "Grzywacz"}
+]

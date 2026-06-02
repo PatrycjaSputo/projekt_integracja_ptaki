@@ -29,6 +29,9 @@ class MetadataManager:
             "Pm.a03a": {"name": "Gdańsk, ul. Wyzwolenia", "city": "Gdańsk", "lat": 54.400788, "lon": 18.657332},
             "Pm.a04a": {"name": "Gdynia, ul. Porębskiego", "city": "Gdynia", "lat": 54.560836, "lon": 18.493331},
             "Pm.a08a": {"name": "Gdańsk, ul. Leczkowa", "city": "Gdańsk", "lat": 54.380139, "lon": 18.619766},
+            "PmGdaLeczkow": {"name": "Gdańsk, ul. Leczkowa", "city": "Gdańsk", "lat": 54.380139, "lon": 18.619766},
+            "PdBialAlPils": {"name": "Białystok, al. Piłsudskiego", "city": "Białystok", "lat": 53.1320, "lon": 23.1580},
+            "PdBialPPiech": {"name": "Białystok, ul. Piasta/Piechowskiego", "city": "Białystok", "lat": 53.1350, "lon": 23.1750},
             # Missing coordinates anomalies for WSSE/WIOŚ stations (Silesian, Greater Poland, Lesser Poland, etc.)
             "PkRzeszWIOSLang": {"name": "Rzeszów, ul. Langiewicza (WSSE/WIOŚ)", "city": "Rzeszów", "lat": 50.0381,
                                 "lon": 21.9961},

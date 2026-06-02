@@ -25,6 +25,16 @@ class DatabaseImporter:
         else:
             self.engine = engine_or_url
 
+        # Load bird species mapping (scientific -> polish)
+        self.bird_mapping = {}
+        mapping_path = config.SPECIES_MAPPING_JSON
+        if mapping_path.exists():
+            with open(mapping_path, "r", encoding="utf-8") as f:
+                mapping_list = json.load(f)
+                self.bird_mapping = {item["species_name"]: item["common_name_pl"] for item in mapping_list}
+        else:
+            logger.warning(f"Species mapping file not found at {mapping_path}")
+
     # --- CLEANING METHODS ---
 
     def clear_table(self, table_name: str):
@@ -72,13 +82,28 @@ class DatabaseImporter:
         with self.engine.connect() as conn:
             valid_stations = set(row[0] for row in conn.execute(text("SELECT station_code FROM stations")).fetchall())
 
+        # We load hourly data (1g) and aggregate it into daily averages to match bird sightings granularity.
+        # This provides much better data coverage than relying only on the sparse 24g files.
         folders = {"NO2_1g": "NO2", "NO2_24g": "NO2", "NOx_1g": "NOx"}
         
+        import datetime
+        current_year = datetime.datetime.now().year
+        year_threshold = current_year - 10
+
         for folder, param in folders.items():
             f_path = pollution_path / folder
             if not f_path.exists(): continue
 
-            excel_files = sorted([f for f in f_path.glob("*.xlsx")], key=lambda x: str(x.name))
+            # Filter files to only include the last 10 years based on filename (e.g., '2023_NO2_1g.xlsx')
+            excel_files = []
+            for f in f_path.glob("*.xlsx"):
+                match = re.search(r'(\d{4})', f.name)
+                if match:
+                    file_year = int(match.group(1))
+                    if file_year >= year_threshold:
+                        excel_files.append(f)
+            
+            excel_files = sorted(excel_files, key=lambda x: str(x.name))
             total_files = len(excel_files)
 
             for i, excel in enumerate(excel_files, 1):
@@ -110,6 +135,14 @@ class DatabaseImporter:
                     melted['value'] = pd.to_numeric(melted['value'].astype(str).str.replace(',', '.', regex=False), errors='coerce')
                     melted = melted.dropna(subset=["value"])
                     melted = melted[melted['value'] > -100]
+                    
+                    # --- AGGREGATION LOGIC ---
+                    # If we are loading hourly (1g) data (e.g., NO2_1g, NOx_1g), aggregate to daily averages immediately.
+                    # This ensures we have dense data but keep daily granularity for birds.
+                    if "_1g" in folder:
+                        melted['timestamp'] = melted['timestamp'].dt.normalize()
+                        melted = melted.groupby(['timestamp', 'station_code'], as_index=False).agg({'value': 'mean'})
+                    
                     melted['parameter'] = param
                     melted['station_code'] = melted['station_code'].astype(str).str.strip()
 
@@ -127,7 +160,7 @@ class DatabaseImporter:
                                 cursor.copy_from(output, 'pollution_levels', sep='\t', 
                                                columns=['parameter', 'value', 'timestamp', 'station_code'])
                             raw_conn.commit()
-                            logger.info(f"    [FAST-LOAD] Done ({len(melted)} records).")
+                            logger.info(f"    Done ({len(melted)} records).")
                         finally:
                             raw_conn.close()
                     else:
@@ -240,8 +273,21 @@ class DatabaseImporter:
 
     def _sync_bird_species(self, chunk):
         unique = chunk[['speciesKey', 'species']].drop_duplicates()
-        species_data = [{"id": int(row['speciesKey']), "species_name": row['species']} for _, row in unique.iterrows()]
-        stmt = insert(Bird).values(species_data).on_conflict_do_nothing(index_elements=['id'])
+        species_data = []
+        for _, row in unique.iterrows():
+            species_name = row['species']
+            common_name_pl = self.bird_mapping.get(species_name)
+            species_data.append({
+                "id": int(row['speciesKey']), 
+                "species_name": species_name,
+                "common_name_pl": common_name_pl
+            })
+            
+        stmt = insert(Bird).values(species_data)
+        stmt = stmt.on_conflict_do_update(
+            index_elements=['id'],
+            set_={'common_name_pl': stmt.excluded.common_name_pl}
+        )
         with self.engine.connect() as conn:
             conn.execute(stmt)
             conn.commit()

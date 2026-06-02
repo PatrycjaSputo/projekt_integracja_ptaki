@@ -37,6 +37,7 @@ PROCESSING_SETTINGS = _config["processing_settings"]
 POLLUTION_DIR = BASE_DIR / DATA_PATHS["pollution_dir"]
 STATIONS_JSON = BASE_DIR / DATA_PATHS["stations_json"]
 BIRDS_CSV = BASE_DIR / DATA_PATHS["birds_csv"]
+SPECIES_MAPPING_JSON = BASE_DIR / DATA_PATHS["species_mapping_json"]
 
 # Search Radius & Chunk Size
 SEARCH_RADIUS_KM = float(PROCESSING_SETTINGS["search_radius_km"])

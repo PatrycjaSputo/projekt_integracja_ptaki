@@ -12,7 +12,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     restart: always
     networks:
-      - backend
+      - birds_network
     deploy:
       resources:
         limits:
@@ -28,22 +28,39 @@ services:
       - "8000:8000"
     depends_on:
       - db
-    environment:
-      # Use the DOCKER_DATABASE_URL from .env or construct it here
-      - DATABASE_URL=${DOCKER_DATABASE_URL}
+    env_file:
+      - .env
     volumes:
       - ./backend/src:/app/src
+      - ./backend/config.yaml:/app/config.yaml
     networks:
-      - backend
+      - birds_network
     deploy:
       resources:
         limits:
-          cpus: '1.0'
-          memory: 1G
+          cpus: '4.0'
+          memory: 8G
+
+  frontend:
+    container_name: birds_frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - PUBLIC_API_URL=http://localhost:8000
+    networks:
+      - birds_network
+    depends_on:
+      - server
 
 volumes:
   postgres_data:
 
 networks:
-  backend:
+  birds_network:
     driver: bridge

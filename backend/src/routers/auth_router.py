@@ -5,8 +5,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
-from .. import schemas, crud, auth
-from ..database import get_db
+from src import schemas, crud, auth
+from src.database import get_db
 
 # Create a router instance with a common prefix and tag
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
