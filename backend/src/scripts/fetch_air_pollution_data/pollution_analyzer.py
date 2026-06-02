@@ -41,15 +41,19 @@ class PollutionAnalyzer:
             print(f"Scanning Excel headers in: {folder} for {pollutant}...")
             for excel_file in target_path.glob("*.xlsx"):
                 try:
-                    # Read only the first row (headers) to maximize parsing speed
-                    df = pd.read_excel(excel_file, nrows=0)
-                    for column in df.columns:
-                        name = str(column).strip()
-                        # Process if valid and not a technical column
-                        if name and not self._is_technical(name):
-                            if name not in code_pollutants:
-                                code_pollutants[name] = set()
-                            code_pollutants[name].add(pollutant)
+                    # Some files have codes in the first row, others in the second or third.
+                    # We read first 10 rows to be safe and search for valid codes.
+                    df_header = pd.read_excel(excel_file, nrows=10, header=None)
+                    
+                    for row_idx in range(len(df_header)):
+                        row = df_header.iloc[row_idx]
+                        for val in row:
+                            name = str(val).strip()
+                            # Process if valid and not a technical column
+                            if name and len(name) > 3 and not self._is_technical(name):
+                                if name not in code_pollutants:
+                                    code_pollutants[name] = set()
+                                code_pollutants[name].add(pollutant)
                 except Exception as e:
                     print(f"  [Error] Failed to read {excel_file.name}: {e}")
                     continue
@@ -62,9 +66,19 @@ class PollutionAnalyzer:
         rather than an actual station code.
         """
         # Block columns that consist only of digits (e.g., "1", "10") or decimal points (e.g., "1.1")
-        if name.replace(".", "").isdigit():
+        name_clean = name.replace(".", "").strip()
+        if name_clean.isdigit():
             return True
 
         # Common Polish words used for non-station data columns
-        ignored = ["czas", "data", "nr", "unnamed", "lp", "index", "rok", "średnia", "suma", "numer", "parametr"]
-        return any(key in name.lower() for key in ignored)
+        # We use a set of exact matches or very specific prefixes to avoid blocking city codes (like 'al' in Białystok codes)
+        ignored_exact = {"czas", "data", "nr", "lp", "index", "rok", "średnia", "suma", "numer", "parametr", "kod stacji", "wskaźnik", "jednostka", "kod stanowiska", "czas pomiaru"}
+
+        name_lower = name.lower()
+        if name_lower in ignored_exact:
+            return True
+
+        if "unnamed" in name_lower:
+            return True
+
+        return False

@@ -5,7 +5,6 @@ import {
   InputLabel, 
   Select, 
   MenuItem, 
-  Checkbox, 
   Alert,
   CircularProgress
 } from '@mui/material';
@@ -21,23 +20,25 @@ import {
 } from 'recharts';
 
 interface WeeklyTrendsProps {
-  locations: any[];
-  species: any[];
-  selectedStation: string;
-  setSelectedStation: (val: string) => void;
+  cities: string[];
+  species: string[];
+  years: number[];
+  selectedCity: string;
+  setSelectedCity: (val: string) => void;
   selectedYear: number;
   setSelectedYear: (val: number) => void;
-  selectedSpecies: string[];
-  setSelectedSpecies: React.Dispatch<React.SetStateAction<string[]>>;
+  selectedSpecies: string;
+  setSelectedSpecies: (val: string) => void;
   trends: any[];
   isSearching: boolean;
 }
 
 export const WeeklyTrends = ({
-  locations,
+  cities,
   species,
-  selectedStation,
-  setSelectedStation,
+  years,
+  selectedCity,
+  setSelectedCity,
   selectedYear,
   setSelectedYear,
   selectedSpecies,
@@ -47,12 +48,13 @@ export const WeeklyTrends = ({
 }: WeeklyTrendsProps) => {
 
   const handleSpeciesChange = (event: any) => {
-    const val = event.target.value;
-    setSelectedSpecies(typeof val === 'string' ? val.split(',') : val);
+    setSelectedSpecies(event.target.value);
   };
 
-  // Generate years programmatically from 2024 down to 2000
-  const years = Array.from({ length: 2024 - 2000 + 1 }, (_, i) => 2000 + i).reverse();
+  // Generate years programmatically (2000-2024) fallback or filter backend years
+  const displayYears = years.length > 0 
+    ? years.filter(yr => yr >= 2000 && yr <= 2024).sort((a, b) => b - a)
+    : Array.from({ length: 2024 - 2000 + 1 }, (_, i) => 2000 + i).reverse();
 
   // Process data for Recharts (aggregating multiple species per week)
   const chartData = Array.from({ length: 52 }, (_, i) => {
@@ -69,36 +71,34 @@ export const WeeklyTrends = ({
     };
   }).sort((a, b) => a.weekNum - b.weekNum);
 
-  const selectedStationCity = locations.find(loc => loc.station_code === selectedStation)?.city || '';
-
   return (
     <div className="dashboard-grid">
       {/* Panel boczny z filtrami */}
       <Paper className="filter-sidebar" elevation={2}>
-        <Typography variant="h6" style={{ fontWeight: 700, marginBottom: '20px' }}>
+        <Typography variant="h6" className="filter-title">
           Filtry Analizy
         </Typography>
 
-        {/* Wybór stacji */}
-        <FormControl fullWidth style={{ marginBottom: '20px' }}>
-          <InputLabel id="station-select-label">Stacja Monitorująca</InputLabel>
+        {/* Wybór miasta */}
+        <FormControl fullWidth className="filter-form-control">
+          <InputLabel id="city-select-label">Miasto</InputLabel>
           <Select
-            labelId="station-select-label"
-            id="station-select"
-            value={selectedStation}
-            label="Stacja Monitorująca"
-            onChange={(e) => setSelectedStation(e.target.value)}
+            labelId="city-select-label"
+            id="city-select"
+            value={selectedCity}
+            label="Miasto"
+            onChange={(e) => setSelectedCity(e.target.value)}
           >
-            {locations.map(loc => (
-              <MenuItem key={loc.station_code} value={loc.station_code}>
-                {loc.city} ({loc.station_code})
+            {cities.map(ct => (
+              <MenuItem key={ct} value={ct}>
+                {ct}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         {/* Wybór roku */}
-        <FormControl fullWidth style={{ marginBottom: '20px' }}>
+        <FormControl fullWidth className="filter-form-control">
           <InputLabel id="year-select-label">Rok Kalendarzowy</InputLabel>
           <Select
             labelId="year-select-label"
@@ -107,28 +107,25 @@ export const WeeklyTrends = ({
             label="Rok Kalendarzowy"
             onChange={(e) => setSelectedYear(Number(e.target.value))}
           >
-            {years.map(yr => (
+            {displayYears.map(yr => (
               <MenuItem key={yr} value={yr}>{yr}</MenuItem>
             ))}
           </Select>
         </FormControl>
 
-        {/* Wybór gatunków ptaków (dropdown z checkboxami) */}
-        <FormControl fullWidth style={{ marginBottom: '8px' }}>
-          <InputLabel id="species-select-label">Gatunki Ptaków</InputLabel>
+        {/* Wybór gatunku ptaka */}
+        <FormControl fullWidth className="filter-form-control">
+          <InputLabel id="species-select-label">Gatunek Ptaka</InputLabel>
           <Select
             labelId="species-select-label"
             id="species-select"
-            multiple
             value={selectedSpecies}
-            label="Gatunki Ptaków"
+            label="Gatunek Ptaka"
             onChange={handleSpeciesChange}
-            renderValue={(selected) => (selected as string[]).join(', ')}
           >
             {species.map(sp => (
-              <MenuItem key={sp.id} value={sp.species_name}>
-                <Checkbox checked={selectedSpecies.includes(sp.species_name)} size="small" />
-                <span style={{ fontSize: '0.85rem' }}>{sp.species_name}</span>
+              <MenuItem key={sp} value={sp}>
+                {sp}
               </MenuItem>
             ))}
           </Select>
@@ -143,7 +140,7 @@ export const WeeklyTrends = ({
               Korelacja Zanieczyszczeń z Aktywnością Ptaków
             </Typography>
             <Typography variant="caption" color="textSecondary">
-              Prezentacja tygodniowych trendów zanieczyszczenia (NO2) oraz obserwacji w mieście {selectedStationCity} ({selectedStation}) • {selectedYear}
+              Prezentacja tygodniowych trendów zanieczyszczenia (NO2) oraz obserwacji w mieście {selectedCity} • {selectedYear}
             </Typography>
           </div>
           {isSearching && <CircularProgress size={20} />}
@@ -151,7 +148,7 @@ export const WeeklyTrends = ({
 
         {trends.length === 0 && !isSearching ? (
           <Alert severity="warning" style={{ margin: '40px 0' }}>
-            Brak danych korelacji dla wybranych filtrów stacji, roku i ptaków.
+            Brak danych korelacji dla wybranych filtrów miasta, roku i ptaków.
           </Alert>
         ) : (
           <div style={{ width: '100%', height: 350, marginTop: '20px' }}>
@@ -195,6 +192,7 @@ export const WeeklyTrends = ({
                   strokeWidth={2.5} 
                   dot={false}
                   activeDot={{ r: 6 }}
+                  isAnimationActive={false}
                 />
                 
                 {/* Linia liczby ptaków */}
@@ -207,6 +205,7 @@ export const WeeklyTrends = ({
                   strokeWidth={2.5} 
                   dot={false}
                   activeDot={{ r: 6 }}
+                  isAnimationActive={false}
                 />
               </ComposedChart>
             </ResponsiveContainer>

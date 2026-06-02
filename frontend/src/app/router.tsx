@@ -1,12 +1,23 @@
-import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, useOutletContext } from 'react-router-dom';
 import { LoginForm } from '@/features/auth/components/LoginForm';
 import { Dashboard } from '@/features/dashboard/components/Dashboard';
-import { useAuth } from '@/app/provider';
+import { WeeklyTrends } from '@/features/dashboard/components/WeeklyTrends';
+import { NormsAnalysis } from '@/features/dashboard/components/NormsAnalysis';
+import { MapView } from '@/features/dashboard/components/MapView';
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { isAuthenticated } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <>{children}</>;
+const WeeklyTrendsWrapper = () => {
+  const context = useOutletContext<any>();
+  return <WeeklyTrends {...context} />;
+};
+
+const NormsAnalysisWrapper = () => {
+  const context = useOutletContext<any>();
+  return <NormsAnalysis {...context} />;
+};
+
+const MapViewWrapper = () => {
+  const context = useOutletContext<any>();
+  return <MapView {...context} />;
 };
 
 const router = createBrowserRouter([
@@ -16,11 +27,21 @@ const router = createBrowserRouter([
   },
   {
     path: '/',
-    element: (
-      // <ProtectedRoute>
-        <Dashboard />
-      // </ProtectedRoute>
-    ),
+    element: <Dashboard />,
+    children: [
+      {
+        index: true,
+        element: <WeeklyTrendsWrapper />,
+      },
+      {
+        path: 'norms',
+        element: <NormsAnalysisWrapper />,
+      },
+      {
+        path: 'map',
+        element: <MapViewWrapper />,
+      },
+    ],
   },
 ]);
 

@@ -38,7 +38,7 @@ def request_download(user, password, email, usage_keys):
             "predicates": [
                 {"type": "equals", "key": "COUNTRY", "value": "PL"},
                 {"type": "in", "key": "TAXON_KEY", "values": usage_keys},
-                {"type": "greaterThanOrEquals", "key": "YEAR", "value": "2000"},
+                {"type": "greaterThanOrEquals", "key": "YEAR", "value": "2015"},
                 {"type": "lessThanOrEquals", "key": "YEAR", "value": "2025"}
             ]
         }

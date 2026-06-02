@@ -43,45 +43,151 @@ def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
         "birds_nearby": bird_count or 0
     }
 
-def get_weekly_trends(db: Session, year_from: int = None, year_to: int = None, species_names: list[str] = None,
-                      station_code: str = None):
+def get_analytics_options(db: Session):
     """
-    Retrieves the aggregated weekly trends of bird sightings and their
-    associated NO2 exposure levels directly from the PostgreSQL View.
-    Allows dynamic filtering by year range, species, and specific station.
+    Returns lists of available cities, years, and species names for filtering.
+    Filters cities to only include the top 10 by observation count.
     """
-    base_query = """
-                 SELECT species_name, \
-                        station_code, \
-                        city, \
-                        year::int, \
-                        week_number::int,
-                        season, \
-                        sightings_count::int, \
-                        avg_no2_exposure::float
-                 FROM v_weekly_bird_pollution_trends
-                 WHERE 1 = 1 \
-                 """
-    params = {}
+    # Query only top 10 cities with the most observations
+    top_cities_query = text("""
+        SELECT s.city 
+        FROM stations s 
+        JOIN observations o ON s.station_code = o.station_code 
+        GROUP BY s.city 
+        ORDER BY COUNT(o.id) DESC 
+        LIMIT 10
+    """)
+    cities = db.execute(top_cities_query).fetchall()
 
-    if year_from is not None:
-        base_query += " AND year >= :year_from"
-        params["year_from"] = year_from
+    species = db.query(models.Bird.species_name).distinct().order_by(models.Bird.species_name).all()
+    species_list = ["wszystkie"] + [s[0] for s in species]
 
-    if year_to is not None:
-        base_query += " AND year <= :year_to"
-        params["year_to"] = year_to
+    # Get distinct years from pollution_levels, limited to the last 10 years
+    years_query = text("""
+        SELECT DISTINCT EXTRACT(YEAR FROM timestamp)::int AS year 
+        FROM pollution_levels 
+        ORDER BY year DESC 
+        LIMIT 10
+    """)
+    years_result = db.execute(years_query).fetchall()
 
-    if species_names:
-        base_query += " AND species_name = ANY(CAST(:species_names AS text[]))"
-        params["species_names"] = species_names
-    if station_code:
-        base_query += " AND station_code = :station_code"
-        params["station_code"] = station_code
+    return {
+        "cities": sorted([c[0] for c in cities]),
+        "years": [y[0] for y in years_result],
+        "species": species_list
+    }
 
-    base_query += " ORDER BY year DESC, week_number DESC"
 
-    # noinspection SqlResolve
+def get_weekly_trends(db: Session, year: int, species_names: list[str], city: str):
+    """
+    Highly optimized retrieval of weekly trends for a city and year.
+    Ensures 52 weeks are returned for each requested species (or for 'wszystkie').
+    Filters data before aggregation to ensure high performance.
+    """
+    is_all_birds = "wszystkie" in species_names
+
+    if is_all_birds:
+        # Aggregate all birds mode
+        base_query = """
+            WITH weeks AS (
+                SELECT generate_series(1, 52) AS week_number
+            ),
+            city_stations AS (
+                SELECT station_code FROM stations WHERE city = :city
+            ),
+            filtered_pollution AS (
+                SELECT
+                    EXTRACT(WEEK FROM timestamp) AS week_number,
+                    AVG(value) AS avg_no2
+                FROM pollution_levels
+                WHERE station_code IN (SELECT station_code FROM city_stations)
+                  AND EXTRACT(YEAR FROM timestamp) = :year
+                  AND parameter = 'NO2'
+                GROUP BY week_number
+            ),
+            filtered_observations AS (
+                SELECT
+                    EXTRACT(WEEK FROM o.timestamp) AS week_number,
+                    COUNT(o.id) AS sightings_count
+                FROM observations o
+                WHERE o.station_code IN (SELECT station_code FROM city_stations)
+                  AND EXTRACT(YEAR FROM o.timestamp) = :year
+                GROUP BY week_number
+            )
+            SELECT
+                'wszystkie' AS species_name,
+                :city AS city,
+                :year AS year,
+                w.week_number::int,
+                CASE
+                    WHEN w.week_number BETWEEN 18 AND 39 THEN 'Summer/Breeding'
+                    ELSE 'Winter/Heating'
+                END AS season,
+                COALESCE(fo.sightings_count, 0)::int AS sightings_count,
+                fp.avg_no2::float AS avg_no2_exposure
+            FROM weeks w
+            LEFT JOIN filtered_observations fo ON w.week_number = fo.week_number
+            LEFT JOIN filtered_pollution fp ON w.week_number = fp.week_number
+            ORDER BY w.week_number;
+        """
+    else:
+        # Specific species mode
+        base_query = """
+            WITH weeks AS (
+                SELECT generate_series(1, 52) AS week_number
+            ),
+            requested_species AS (
+                SELECT id, species_name FROM birds WHERE species_name = ANY(:species_names)
+            ),
+            city_stations AS (
+                SELECT station_code FROM stations WHERE city = :city
+            ),
+            filtered_pollution AS (
+                SELECT
+                    EXTRACT(WEEK FROM timestamp) AS week_number,
+                    AVG(value) AS avg_no2
+                FROM pollution_levels
+                WHERE station_code IN (SELECT station_code FROM city_stations)
+                  AND EXTRACT(YEAR FROM timestamp) = :year
+                  AND parameter = 'NO2'
+                GROUP BY week_number
+            ),
+            filtered_observations AS (
+                SELECT
+                    b.species_name,
+                    EXTRACT(WEEK FROM o.timestamp) AS week_number,
+                    COUNT(o.id) AS sightings_count
+                FROM observations o
+                JOIN birds b ON o.bird_id = b.id
+                WHERE o.station_code IN (SELECT station_code FROM city_stations)
+                  AND EXTRACT(YEAR FROM o.timestamp) = :year
+                  AND b.species_name = ANY(:species_names)
+                GROUP BY b.species_name, week_number
+            )
+            SELECT
+                rs.species_name,
+                :city AS city,
+                :year AS year,
+                w.week_number::int,
+                CASE
+                    WHEN w.week_number BETWEEN 18 AND 39 THEN 'Summer/Breeding'
+                    ELSE 'Winter/Heating'
+                END AS season,
+                COALESCE(fo.sightings_count, 0)::int AS sightings_count,
+                fp.avg_no2::float AS avg_no2_exposure
+            FROM weeks w
+            CROSS JOIN requested_species rs
+            LEFT JOIN filtered_observations fo ON w.week_number = fo.week_number AND rs.species_name = fo.species_name
+            LEFT JOIN filtered_pollution fp ON w.week_number = fp.week_number
+            ORDER BY rs.species_name, w.week_number;
+        """
+
+    params = {
+        "year": year,
+        "species_names": species_names,
+        "city": city
+    }
+
     query = text(base_query)
     result = db.execute(query, params).fetchall()
 
@@ -89,13 +195,12 @@ def get_weekly_trends(db: Session, year_from: int = None, year_to: int = None, s
     for row in result:
         trends.append({
             "species_name": row.species_name,
-            "station_code": row.station_code,
             "city": row.city,
             "year": row.year,
             "week_number": row.week_number,
             "season": row.season,
             "sightings_count": row.sightings_count,
-            "avg_no2_exposure": row.avg_no2_exposure
+            "avg_no2_exposure": round(row.avg_no2_exposure, 2) if row.avg_no2_exposure is not None else None
         })
 
     return trends

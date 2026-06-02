@@ -72,13 +72,28 @@ class DatabaseImporter:
         with self.engine.connect() as conn:
             valid_stations = set(row[0] for row in conn.execute(text("SELECT station_code FROM stations")).fetchall())
 
+        # We load hourly data (1g) and aggregate it into daily averages to match bird sightings granularity.
+        # This provides much better data coverage than relying only on the sparse 24g files.
         folders = {"NO2_1g": "NO2", "NO2_24g": "NO2", "NOx_1g": "NOx"}
         
+        import datetime
+        current_year = datetime.datetime.now().year
+        year_threshold = current_year - 10
+
         for folder, param in folders.items():
             f_path = pollution_path / folder
             if not f_path.exists(): continue
 
-            excel_files = sorted([f for f in f_path.glob("*.xlsx")], key=lambda x: str(x.name))
+            # Filter files to only include the last 10 years based on filename (e.g., '2023_NO2_1g.xlsx')
+            excel_files = []
+            for f in f_path.glob("*.xlsx"):
+                match = re.search(r'(\d{4})', f.name)
+                if match:
+                    file_year = int(match.group(1))
+                    if file_year >= year_threshold:
+                        excel_files.append(f)
+            
+            excel_files = sorted(excel_files, key=lambda x: str(x.name))
             total_files = len(excel_files)
 
             for i, excel in enumerate(excel_files, 1):
@@ -110,6 +125,14 @@ class DatabaseImporter:
                     melted['value'] = pd.to_numeric(melted['value'].astype(str).str.replace(',', '.', regex=False), errors='coerce')
                     melted = melted.dropna(subset=["value"])
                     melted = melted[melted['value'] > -100]
+                    
+                    # --- AGGREGATION LOGIC ---
+                    # If we are loading hourly (1g) data (e.g., NO2_1g, NOx_1g), aggregate to daily averages immediately.
+                    # This ensures we have dense data but keep daily granularity for birds.
+                    if "_1g" in folder:
+                        melted['timestamp'] = melted['timestamp'].dt.normalize()
+                        melted = melted.groupby(['timestamp', 'station_code'], as_index=False).agg({'value': 'mean'})
+                    
                     melted['parameter'] = param
                     melted['station_code'] = melted['station_code'].astype(str).str.strip()
 
@@ -127,7 +150,7 @@ class DatabaseImporter:
                                 cursor.copy_from(output, 'pollution_levels', sep='\t', 
                                                columns=['parameter', 'value', 'timestamp', 'station_code'])
                             raw_conn.commit()
-                            logger.info(f"    [FAST-LOAD] Done ({len(melted)} records).")
+                            logger.info(f"    Done ({len(melted)} records).")
                         finally:
                             raw_conn.close()
                     else:

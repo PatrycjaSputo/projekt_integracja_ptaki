@@ -138,13 +138,22 @@ class WeeklyTrendResponse(BaseModel):
     average pollution exposure levels. Mapped directly from the SQL View.
     """
     species_name: str
-    station_code: str
     city: str
     year: int
     week_number: int
     season: str  # e.g., 'Summer/Breeding', 'Winter/Heating'
     sightings_count: int  # Total number of birds seen in this exact week/location
-    avg_no2_exposure: float  # The aggregated NO2 level for this week
+    avg_no2_exposure: Optional[float]  # The aggregated NO2 level for this week
+    station_code: Optional[str] = None
 
     class Config:
         from_attributes = True
+
+
+class AnalyticsOptionsResponse(BaseModel):
+    """
+    Available filter options for the analytics dashboard.
+    """
+    cities: list[str]
+    years: list[int]
+    species: list[str]

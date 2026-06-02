@@ -1,18 +1,16 @@
 import { useAuth } from '@/app/provider';
 import { Button } from '@mui/material';
 import { FlutterDash } from '@mui/icons-material';
+import { Link, useLocation } from 'react-router-dom';
 
-interface NavbarProps {
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
-}
-
-export const Navbar = ({ activeTab, setActiveTab }: NavbarProps) => {
+export const Navbar = () => {
   const { user, logout } = useAuth();
+  const location = useLocation();
+  const currentPath = location.pathname;
 
   const handleLogout = () => {
     logout();
-    window.location.reload();
+    window.location.href = '/login';
   };
 
   return (
@@ -25,30 +23,24 @@ export const Navbar = ({ activeTab, setActiveTab }: NavbarProps) => {
 
       {/* Navigation tabs */}
       <div className="navbar-menu">
-        <button 
-          className={`navbar-item ${activeTab === 'trends' ? 'navbar-item-active' : ''}`}
-          onClick={() => setActiveTab('trends')}
+        <Link 
+          to="/"
+          className={`navbar-item ${currentPath === '/' ? 'navbar-item-active' : ''}`}
         >
           Trendy Tygodniowe
-        </button>
-        <button 
-          className={`navbar-item ${activeTab === 'norms' ? 'navbar-item-active' : ''}`}
-          onClick={() => setActiveTab('norms')}
-        >
-          Analiza Norm
-        </button>
-        <button 
-          className={`navbar-item ${activeTab === 'map' ? 'navbar-item-active' : ''}`}
-          onClick={() => setActiveTab('map')}
+        </Link>
+        <Link 
+          to="/map"
+          className={`navbar-item ${currentPath === '/map' ? 'navbar-item-active' : ''}`}
         >
           Mapa Obserwacji
-        </button>
+        </Link>
       </div>
 
       {/* User status and logout */}
       <div className="navbar-user-section">
         <span className="navbar-user-text">
-          Zalogowano jako: <strong className="navbar-user-name">{user?.name}</strong>
+          Zalogowano jako: <strong className="navbar-user-name">{user?.name || 'Gość'}</strong>
         </span>
         <Button variant="outlined" size="small" onClick={handleLogout}>
           Wyloguj

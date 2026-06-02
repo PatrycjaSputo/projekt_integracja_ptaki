@@ -32,6 +32,24 @@ def init_db():
             import time
             time.sleep(retry_delay)
 
+# === Global Caches ===
+# Stores pre-calculated filter options (cities, years, species) to avoid heavy DB queries on every request.
+_analytics_options_cache = None
+
+
+def update_options_cache(db: Session):
+    """
+    Triggers a fresh calculation of analytics options and updates the global cache.
+    """
+    global _analytics_options_cache
+    logger.info("Updating analytics options cache...")
+    try:
+        _analytics_options_cache = crud.get_analytics_options(db)
+        logger.info("Analytics options cache updated successfully.")
+    except Exception as e:
+        logger.error(f"Failed to update analytics options cache: {e}")
+
+
 def run_auto_import():
     """
     Granularly checks each stage of the data pipeline and
@@ -77,6 +95,10 @@ def run_auto_import():
         else:
             logger.info("Auto-Import: Observations already present.")
 
+        # After all imports are done, pre-calculate the analytics options cache
+        with SessionLocal() as db:
+            update_options_cache(db)
+
         logger.info("Auto-Import: All stages verified.")
     except Exception as e:
         logger.error(f"Auto-Import: Error during background initialization: {e}")
@@ -106,23 +128,37 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/api/analytics/options", response_model=schemas.AnalyticsOptionsResponse)
+def read_analytics_options(db: Session = Depends(get_db)):
+    """
+    Returns the list of available cities, years, and species names 
+    to populate filters in the frontend dashboard.
+    Uses a pre-calculated global cache for instant response times.
+    """
+    global _analytics_options_cache
+    if _analytics_options_cache is None:
+        # Fallback if cache isn't ready yet, though it should be populated during lifespan
+        update_options_cache(db)
+    
+    return _analytics_options_cache
+
+
 @app.get("/api/analytics/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
 def read_weekly_trends(
-        station_code: str = Query(None, description="Filter by station code"),
-        year_from: int = Query(None, description="Filter from year"),
-        year_to: int = Query(None, description="Filter to year"),
-        birds: List[str] = Query(None, description="List of species names"),
+        city: str = Query(..., description="Filter by city name"),
+        year: int = Query(..., description="Filter by specific year"),
+        birds: List[str] = Query(..., description="List of species names"),
         db: Session = Depends(get_db)
 ):
     """
     Returns the weekly trends showing how bird indicator species correlate
-    with the average NO2 exposure levels, factoring in weekly granularity.
-    Supports filtering by year range, a list of species names, and station code.
+    with the average NO2 exposure levels for a specific city and year.
+    Ensures data for all 52 weeks is returned, even if sightings are zero.
     """
-    trends = crud.get_weekly_trends(db, year_from=year_from, year_to=year_to, species_names=birds, station_code=station_code)
+    trends = crud.get_weekly_trends(db, year=year, species_names=birds, city=city)
 
     if not trends:
-        raise HTTPException(status_code=404, detail="No trends data found.")
+        raise HTTPException(status_code=404, detail="No trends data found for the selected criteria.")
     return trends
 
 @app.get("/api/stations", response_model=List[schemas.StationResponse])

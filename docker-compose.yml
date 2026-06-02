@@ -38,8 +38,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '1.0'
-          memory: 1G
+          cpus: '4.0'
+          memory: 8G
 
   frontend:
     container_name: birds_frontend

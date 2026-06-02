@@ -6,7 +6,7 @@ interface MapViewProps {
 
 export const MapView = ({}: MapViewProps) => {
   return (
-    <Paper elevation={4} style={{ padding: '48px', textAlign: 'center' }}>
+    <Paper className="chart-card text-center" elevation={4}>
       <Typography variant="h4" component="h1" fontWeight="bold" gutterBottom>
         Mapa Obserwacji
       </Typography>
