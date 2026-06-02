@@ -1,6 +1,40 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func, text
-from . import models
+import bcrypt
+from . import models, schemas, auth
+
+# ==========================================
+# AUTHENTICATION OPERATIONS
+# ==========================================
+
+def create_user_role(db: Session, role: schemas.UserRoleCreate):
+    db_role = models.UserRole(name=role.name)
+    db.add(db_role)
+    db.commit()
+    db.refresh(db_role)
+    return db_role
+
+
+def get_roles(db: Session):
+    return db.query(models.UserRole).all()
+
+
+def get_user_by_username(db: Session, username: str):
+    return db.query(models.User).filter(models.User.username == username).first()
+
+
+def create_user(db: Session, user: schemas.UserCreate):
+    hashed_pwd = auth.get_password_hash(user.password)
+
+    db_user = models.User(
+        username=user.username,
+        hashed_password=hashed_pwd,
+        role_id=user.role_id
+    )
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+    return db_user
 
 # ==========================================
 # ANALYTICS & READ OPERATIONS
