@@ -22,3 +22,6 @@
 
 # Birds data
 **/birds.csv
+
+# Local planning files
+/plan.md

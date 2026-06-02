@@ -20,10 +20,10 @@ export const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username || !password) {
-      setError('Please fill in all fields.');
+      setError('Proszę wypełnić wszystkie pola.');
       return;
     }
 
@@ -38,7 +38,7 @@ export const LoginForm = () => {
         setIsLoading(false);
       }, 1000);
     } catch (err) {
-      setError('Invalid username or password. Please try again.');
+      setError('Nieprawidłowa nazwa użytkownika lub hasło. Spróbuj ponownie.');
       setIsLoading(false);
     }
   };
@@ -47,16 +47,16 @@ export const LoginForm = () => {
     <div className="page-wrapper">
       <Container component="main" maxWidth="xs">
         <Paper elevation={4} style={{ padding: '32px' }}>
-          {/* Header */}
+          {/* Nagłówek */}
           <div className="text-center mb-4">
             <div className="logo-container">
               <FlutterDash color="primary" style={{ fontSize: '32px' }} />
             </div>
             <Typography variant="h5" component="h1" style={{ fontWeight: 'bold' }}>
-              Welcome back
+              Witaj w EcoBirds
             </Typography>
-            <Typography variant="body2" color="textSecondary">
-              Enter your credentials to access the platform.
+            <Typography variant="body2" color="textSecondary" style={{ display: 'block', marginBottom: '4px' }}>
+              Wprowadź swoje dane logowania, aby uzyskać dostęp do platformy.
             </Typography>
           </div>
 
@@ -74,14 +74,14 @@ export const LoginForm = () => {
               required
               fullWidth
               id="username"
-              label="Username"
+              label="Nazwa użytkownika"
               name="username"
               autoComplete="username"
               autoFocus
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               variant="outlined"
-              placeholder="Enter your username"
+              placeholder="Wprowadź nazwę użytkownika"
               slotProps={{
                 input: {
                   startAdornment: (
@@ -98,7 +98,7 @@ export const LoginForm = () => {
               required
               fullWidth
               name="password"
-              label="Password"
+              label="Hasło"
               type={showPassword ? 'text' : 'password'}
               id="password"
               autoComplete="current-password"
@@ -116,7 +116,7 @@ export const LoginForm = () => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
-                        aria-label="toggle password visibility"
+                        aria-label="wyświetlanie hasła"
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
                         size="small"
@@ -137,7 +137,7 @@ export const LoginForm = () => {
                 size="large"
                 disabled={isLoading}
               >
-                {isLoading ? 'Signing in...' : 'Sign In'}
+                {isLoading ? 'Logowanie...' : 'Zaloguj się'}
               </Button>
             </div>
           </form>
