@@ -51,10 +51,8 @@ export const WeeklyTrends = ({
     setSelectedSpecies(event.target.value);
   };
 
-  // Generate years programmatically (2000-2024) fallback or filter backend years
-  const displayYears = years.length > 0 
-    ? years.filter(yr => yr >= 2000 && yr <= 2024).sort((a, b) => b - a)
-    : Array.from({ length: 2024 - 2000 + 1 }, (_, i) => 2000 + i).reverse();
+  // Filter backend years strictly within the 2000-2024 range, sorted descending
+  const displayYears = years.filter(yr => yr >= 2000 && yr <= 2024).sort((a, b) => b - a);
 
   // Process data for Recharts (aggregating multiple species per week)
   const chartData = Array.from({ length: 52 }, (_, i) => {

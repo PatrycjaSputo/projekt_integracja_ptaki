@@ -5,6 +5,7 @@ data_paths:
   pollution_dir: "data/air_pollution"
   stations_json: "data/air_pollution/mapped_stations.json"
   birds_csv: "data/birds/birds.csv"
+  species_mapping_json: "data/birds/species_mapping.json"
 
 processing_settings:
   # Radius in kilometers for the spatial join (Nearest Neighbor)

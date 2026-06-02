@@ -6,6 +6,7 @@ from src.config import logger
 from . import models, auth
 from .database import engine, SessionLocal
 from .database_views import create_db_views
+from .cache import update_options_cache
 from .scripts.data_integration.data_importer import DatabaseImporter
 
 # Ensure tables and views exist on startup
@@ -74,7 +75,7 @@ def run_auto_import():
             needs_birds = db.query(models.BirdOccurrence).count() == 0
             needs_observations = db.query(models.Observation).count() == 0
 
-        importer = DatabaseImporter(engine.url)
+        importer = DatabaseImporter(engine)
 
         # Stage 1: Stations
         if needs_stations:

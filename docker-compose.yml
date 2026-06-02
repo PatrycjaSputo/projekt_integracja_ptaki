@@ -28,8 +28,8 @@ services:
       - "8000:8000"
     depends_on:
       - db
-    environment:
-      - DATABASE_URL=${DOCKER_DATABASE_URL}
+    env_file:
+      - .env
     volumes:
       - ./backend/src:/app/src
       - ./backend/config.yaml:/app/config.yaml

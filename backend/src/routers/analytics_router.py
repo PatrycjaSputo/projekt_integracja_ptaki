@@ -3,27 +3,22 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from .. import schemas, crud, auth, models
-from ..database import get_db
+from src import schemas, crud, auth, models, cache
+from src.database import get_db
 
 router = APIRouter(prefix="/api/analytics", tags=["Analytics"])
 
-@app.get("/options", response_model=schemas.AnalyticsOptionsResponse)
+@router.get("/options", response_model=schemas.AnalyticsOptionsResponse)
 def read_analytics_options(db: Session = Depends(get_db)):
     """
     Returns the list of available cities, years, and species names
     to populate filters in the frontend dashboard.
     Uses a pre-calculated global cache for instant response times.
     """
-    global _analytics_options_cache
-    if _analytics_options_cache is None:
-        # Fallback if cache isn't ready yet, though it should be populated during lifespan
-        update_options_cache(db)
-
-    return _analytics_options_cache
+    return cache.get_cached_options(db)
 
 
-@app.get("/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
+@router.get("/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
 def read_weekly_trends(
         city: str = Query(..., description="Filter by city name"),
         year: int = Query(..., description="Filter by specific year"),

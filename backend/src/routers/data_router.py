@@ -3,8 +3,8 @@ from typing import List
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from .. import schemas, crud, auth, models
-from ..database import get_db
+from src import schemas, crud, auth, models
+from src.database import get_db
 
 router = APIRouter(prefix="/api", tags=["Data"])
 

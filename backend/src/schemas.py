@@ -64,6 +64,7 @@ class BirdBase(BaseModel):
     """Base fields representing a monitored bird species."""
     id: int  # Official GBIF TaxonKey identifier
     species_name: str  # e.g., 'Parus major', 'Columba livia'
+    common_name_pl: Optional[str] = None
 
 class BirdCreate(BirdBase):
     """Schema used when adding a new bird species via POST request."""
@@ -185,6 +186,7 @@ class WeeklyTrendResponse(BaseModel):
     average pollution exposure levels. Mapped directly from the SQL View.
     """
     species_name: str
+    common_name_pl: Optional[str] = None
     city: str
     year: int
     week_number: int

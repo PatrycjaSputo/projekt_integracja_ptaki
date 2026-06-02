@@ -25,6 +25,16 @@ class DatabaseImporter:
         else:
             self.engine = engine_or_url
 
+        # Load bird species mapping (scientific -> polish)
+        self.bird_mapping = {}
+        mapping_path = config.SPECIES_MAPPING_JSON
+        if mapping_path.exists():
+            with open(mapping_path, "r", encoding="utf-8") as f:
+                mapping_list = json.load(f)
+                self.bird_mapping = {item["species_name"]: item["common_name_pl"] for item in mapping_list}
+        else:
+            logger.warning(f"Species mapping file not found at {mapping_path}")
+
     # --- CLEANING METHODS ---
 
     def clear_table(self, table_name: str):
@@ -263,8 +273,21 @@ class DatabaseImporter:
 
     def _sync_bird_species(self, chunk):
         unique = chunk[['speciesKey', 'species']].drop_duplicates()
-        species_data = [{"id": int(row['speciesKey']), "species_name": row['species']} for _, row in unique.iterrows()]
-        stmt = insert(Bird).values(species_data).on_conflict_do_nothing(index_elements=['id'])
+        species_data = []
+        for _, row in unique.iterrows():
+            species_name = row['species']
+            common_name_pl = self.bird_mapping.get(species_name)
+            species_data.append({
+                "id": int(row['speciesKey']), 
+                "species_name": species_name,
+                "common_name_pl": common_name_pl
+            })
+            
+        stmt = insert(Bird).values(species_data)
+        stmt = stmt.on_conflict_do_update(
+            index_elements=['id'],
+            set_={'common_name_pl': stmt.excluded.common_name_pl}
+        )
         with self.engine.connect() as conn:
             conn.execute(stmt)
             conn.commit()

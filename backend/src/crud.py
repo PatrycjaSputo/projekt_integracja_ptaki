@@ -82,19 +82,17 @@ def get_analytics_options(db: Session):
     Returns lists of available cities, years, and species names for filtering.
     Filters cities to only include the top 10 by observation count.
     """
-    # Query only top 10 cities with the most observations
-    top_cities_query = text("""
-        SELECT s.city 
-        FROM stations s 
-        JOIN observations o ON s.station_code = o.station_code 
-        GROUP BY s.city 
-        ORDER BY COUNT(o.id) DESC 
-        LIMIT 10
-    """)
-    cities = db.execute(top_cities_query).fetchall()
+    # Query only top 10 cities with the most observations using ORM
+    cities = db.query(models.Station.city)\
+        .join(models.Observation)\
+        .group_by(models.Station.city)\
+        .order_by(func.count(models.Observation.id).desc())\
+        .limit(10)\
+        .all()
 
-    species = db.query(models.Bird.species_name).distinct().order_by(models.Bird.species_name).all()
-    species_list = ["wszystkie"] + [s[0] for s in species]
+    # Get species with Polish names
+    species = db.query(models.Bird.common_name_pl).distinct().order_by(models.Bird.common_name_pl).all()
+    species_list = ["Wszystkie"] + [s[0] for s in species if s[0]]
 
     # Get distinct years from pollution_levels, limited to the last 10 years
     years_query = text("""
@@ -115,10 +113,10 @@ def get_analytics_options(db: Session):
 def get_weekly_trends(db: Session, year: int, species_names: list[str], city: str):
     """
     Highly optimized retrieval of weekly trends for a city and year.
-    Ensures 52 weeks are returned for each requested species (or for 'wszystkie').
+    Ensures 52 weeks are returned for each requested species (or for 'Wszystkie').
     Filters data before aggregation to ensure high performance.
     """
-    is_all_birds = "wszystkie" in species_names
+    is_all_birds = "Wszystkie" in species_names
 
     if is_all_birds:
         # Aggregate all birds mode
@@ -150,6 +148,7 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
             )
             SELECT
                 'wszystkie' AS species_name,
+                'Wszystkie' AS common_name_pl,
                 :city AS city,
                 :year AS year,
                 w.week_number::int,
@@ -165,13 +164,13 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
             ORDER BY w.week_number;
         """
     else:
-        # Specific species mode
+        # Specific species mode - filtering by common_name_pl
         base_query = """
             WITH weeks AS (
                 SELECT generate_series(1, 52) AS week_number
             ),
             requested_species AS (
-                SELECT id, species_name FROM birds WHERE species_name = ANY(:species_names)
+                SELECT id, species_name, common_name_pl FROM birds WHERE common_name_pl = ANY(:species_names)
             ),
             city_stations AS (
                 SELECT station_code FROM stations WHERE city = :city
@@ -195,11 +194,12 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
                 JOIN birds b ON o.bird_id = b.id
                 WHERE o.station_code IN (SELECT station_code FROM city_stations)
                   AND EXTRACT(YEAR FROM o.timestamp) = :year
-                  AND b.species_name = ANY(:species_names)
+                  AND b.common_name_pl = ANY(:species_names)
                 GROUP BY b.species_name, week_number
             )
             SELECT
                 rs.species_name,
+                rs.common_name_pl,
                 :city AS city,
                 :year AS year,
                 w.week_number::int,
@@ -229,6 +229,7 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
     for row in result:
         trends.append({
             "species_name": row.species_name,
+            "common_name_pl": row.common_name_pl,
             "city": row.city,
             "year": row.year,
             "week_number": row.week_number,
