@@ -12,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 
 # Load .env variables
-load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv()
 
 # --- Logging Configuration ---
 logging.basicConfig(

@@ -59,7 +59,7 @@ def request_download(user, password, email, usage_keys):
         return None
 
 def main():
-    load_dotenv(config.PROJECT_ROOT / ".env")
+    load_dotenv()
 
     GBIF_USER = os.getenv('GBIF_USER')
     GBIF_PWD = os.getenv('GBIF_PWD')

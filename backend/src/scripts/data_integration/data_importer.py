@@ -267,7 +267,7 @@ class DatabaseImporter:
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
-    load_dotenv(config.PROJECT_ROOT / ".env")
+    load_dotenv()
     
     db_url = os.getenv("LOCAL_DATABASE_URL") or config.DATABASE_URL_LOCAL
     importer = DatabaseImporter(db_url)
