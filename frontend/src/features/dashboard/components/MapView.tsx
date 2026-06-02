@@ -1,6 +1,10 @@
 import { Paper, Typography } from '@mui/material';
 
-export const MapView = () => {
+interface MapViewProps {
+  species: any[];
+}
+
+export const MapView = ({}: MapViewProps) => {
   return (
     <Paper elevation={4} style={{ padding: '48px', textAlign: 'center' }}>
       <Typography variant="h4" component="h1" fontWeight="bold" gutterBottom>

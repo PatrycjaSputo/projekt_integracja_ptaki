@@ -106,14 +106,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/api/analytics/locations", response_model=List[schemas.LocationResponse])
-def get_available_locations(db: Session = Depends(get_db)):
-    """Returns a list of monitoring locations that have correlated data."""
-    locations = crud.get_available_locations(db)
-    if not locations:
-        raise HTTPException(status_code=404, detail="No locations found.")
-    return locations
-
 @app.get("/api/analytics/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
 def read_weekly_trends(
         station_code: str = Query(None, description="Filter by station code"),

@@ -43,29 +43,6 @@ def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
         "birds_nearby": bird_count or 0
     }
 
-
-
-def get_available_locations(db: Session):
-    """
-    Returns a list of unique monitoring locations extracted from the view.
-    """
-    # noinspection SqlResolve
-    query = text("""
-                 SELECT DISTINCT station_code, city
-                 FROM v_weekly_bird_pollution_trends
-                 ORDER BY city, station_code
-                 """)
-    result = db.execute(query).fetchall()
-
-    locations = []
-    for row in result:
-        locations.append({
-            "station_code": row[0],
-            "city": row[1]
-        })
-    return locations
-
-
 def get_weekly_trends(db: Session, year_from: int = None, year_to: int = None, species_names: list[str] = None,
                       station_code: str = None):
     """

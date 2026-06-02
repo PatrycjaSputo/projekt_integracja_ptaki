@@ -131,18 +131,6 @@ class StationResponse(StationBase):
 # ANALYTICS & FRONTEND SCHEMAS
 # ==========================================
 
-class LocationResponse(BaseModel):
-    """
-    Schema tailored for frontend dropdowns. 
-    Provides a distinct list of locations that contain integrated analytic data.
-    """
-    station_code: str
-    city: str
-
-    class Config:
-        from_attributes = True
-
-
 class WeeklyTrendResponse(BaseModel):
     """
     Analytical schema.

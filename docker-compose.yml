@@ -32,6 +32,7 @@ services:
       - DATABASE_URL=${DOCKER_DATABASE_URL}
     volumes:
       - ./backend/src:/app/src
+      - ./backend/config.yaml:/app/config.yaml
     networks:
       - birds_network
     deploy:
