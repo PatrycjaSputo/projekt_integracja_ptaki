@@ -1,6 +1,8 @@
 from typing import List
+from xml.etree.ElementTree import Element, SubElement, tostring
+from xml.dom import minidom
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session
 
 from src import schemas, crud, auth, models, cache
@@ -44,7 +46,8 @@ def read_weekly_trends(
         city: str = Query(..., description="Filter by city name"),
         year: int = Query(..., description="Filter by specific year"),
         birds: List[str] = Query(..., description="List of species names"),
-        db: Session = Depends(get_db)
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
 ):
     """
     Returns the weekly trends showing how bird indicator species correlate
@@ -69,3 +72,59 @@ def get_integrated_analytics(
     if result["pollution_records"] == 0:
         raise HTTPException(status_code=404, detail="No data found for this station")
     return result
+
+# XML export
+
+@router.get("/export/xml")
+def export_trends_to_xml(
+        city: str = Query(None, description="Filter by city"),
+        year: int = Query(None, description="Filter year"),
+        birds: List[str] = Query(None, description="List of species names"),
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
+):
+    """
+    Fetches the same data as /weekly-trends but returns it formatted as an XML file.
+    """
+    # 1. Fetch the exact same data as the JSON endpoint
+    trends = crud.get_weekly_trends(db, year=year, species_names=birds, city=city)
+
+    if not trends:
+        raise HTTPException(status_code=404, detail="No trends data found to export.")
+
+    # 2. Build the XML Tree
+    root = Element("EcoBirdsAnalytics")
+
+    # Metadata section
+    meta = SubElement(root, "Metadata")
+    SubElement(meta, "GeneratedBy").text = current_user.username
+    SubElement(meta, "RecordCount").text = str(len(trends))
+
+    # Data section
+    records = SubElement(root, "Records")
+
+    for row in trends:
+        record = SubElement(records, "TrendRecord")
+
+        SubElement(record, "SpeciesName").text = str(row.get("species_name", ""))
+        SubElement(record, "StationCode").text = str(row.get("station_code", ""))
+        SubElement(record, "City").text = str(row.get("city", ""))
+        SubElement(record, "Year").text = str(row.get("year", ""))
+        SubElement(record, "WeekNumber").text = str(row.get("week_number", ""))
+        SubElement(record, "Season").text = str(row.get("season", ""))
+        SubElement(record, "SightingsCount").text = str(row.get("sightings_count", 0))
+        SubElement(record, "AvgNO2Exposure").text = str(row.get("avg_no2_exposure", 0.0))
+
+    # 3. Pretty-print the XML (adds indents and newlines)
+    raw_xml = tostring(root, 'utf-8')
+    parsed_xml = minidom.parseString(raw_xml)
+    pretty_xml = parsed_xml.toprettyxml(indent="    ")
+
+    # 4. Return as a downloadable file
+    file_name = f"birds_pollution_export_{year}.xml"
+
+    return Response(
+        content=pretty_xml,
+        media_type="application/xml",
+        headers={"Content-Disposition": f"attachment; filename={file_name}"}
+    )
