@@ -6,8 +6,12 @@ import {
   Select, 
   MenuItem, 
   Alert,
-  CircularProgress
+  CircularProgress,
+  Button
 } from '@mui/material';
+import { FileDownload as FileDownloadIcon } from '@mui/icons-material';
+import { useAuth } from '@/app/provider';
+import { api } from '@/lib/axios';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -46,13 +50,38 @@ export const WeeklyTrends = ({
   trends,
   isSearching
 }: WeeklyTrendsProps) => {
+  const { user } = useAuth();
+  const isAdmin = user && user.role && user.role.name === 'admin';
 
   const handleSpeciesChange = (event: any) => {
     setSelectedSpecies(event.target.value);
   };
 
-  // Filter backend years strictly within the 2000-2024 range, sorted descending
-  const displayYears = years.filter(yr => yr >= 2000 && yr <= 2024).sort((a, b) => b - a);
+  const handleExportXml = async () => {
+    try {
+      const response = await api.get('/api/analytics/export/xml', {
+        params: {
+          city: selectedCity,
+          year: selectedYear,
+          birds: selectedSpecies
+        },
+        responseType: 'blob'
+      });
+
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `birds_pollution_${selectedCity}_${selectedYear}.xml`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error('Błąd podczas eksportu XML:', error);
+    }
+  };
+
+  // Filter backend years strictly within the 2016-2024 range, sorted descending
+  const displayYears = years.filter(yr => yr >= 2016 && yr <= 2024).sort((a, b) => b - a);
 
   // Process data for Recharts (aggregating multiple species per week)
   const chartData = Array.from({ length: 52 }, (_, i) => {
@@ -128,6 +157,22 @@ export const WeeklyTrends = ({
             ))}
           </Select>
         </FormControl>
+
+        {/* Przycisk eksportu XML dla admina */}
+        {isAdmin && (
+          <div style={{ marginTop: '24px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '24px' }}>
+            <Button
+              fullWidth
+              variant="outlined"
+              color="primary"
+              startIcon={<FileDownloadIcon />}
+              onClick={handleExportXml}
+              style={{ fontWeight: 600 }}
+            >
+              Eksportuj do XML
+            </Button>
+          </div>
+        )}
       </Paper>
 
       {/* Główny wykres */}
@@ -161,6 +206,8 @@ export const WeeklyTrends = ({
                   stroke="#8b5cf6" 
                   fontSize={11} 
                   tickLine={false} 
+                  domain={[0, 60]}
+                  ticks={[0, 20, 40, 60]}
                   label={{ value: 'Stężenie NO2 (µg/m³)', angle: -90, position: 'insideLeft', offset: 0, style: { fill: '#8b5cf6', fontSize: '10px' } }}
                 />
                 

@@ -40,7 +40,7 @@ export const Navbar = () => {
       {/* User status and logout */}
       <div className="navbar-user-section">
         <span className="navbar-user-text">
-          Zalogowano jako: <strong className="navbar-user-name">{user?.name || 'Gość'}</strong>
+          Zalogowano jako: <strong className="navbar-user-name">{user?.username || user?.name || 'Użytkownik'}</strong>
         </span>
         <Button variant="outlined" size="small" onClick={handleLogout}>
           Wyloguj

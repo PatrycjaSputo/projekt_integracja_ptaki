@@ -1,8 +1,26 @@
-import { createBrowserRouter, RouterProvider, useOutletContext } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, useOutletContext, Navigate } from 'react-router-dom';
 import { LoginForm } from '@/features/auth/components/LoginForm';
 import { Dashboard } from '@/features/dashboard/components/Dashboard';
 import { WeeklyTrends } from '@/features/dashboard/components/WeeklyTrends';
 import { MapView } from '@/features/dashboard/components/MapView';
+import { useAuth } from '@/app/provider';
+import type { ReactNode } from 'react';
+
+/* ── route guards ── */
+
+const ProtectedRoute = ({ children }: { children: ReactNode }) => {
+  const { isAuthenticated } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+};
+
+const GuestRoute = ({ children }: { children: ReactNode }) => {
+  const { isAuthenticated } = useAuth();
+  if (isAuthenticated) return <Navigate to="/" replace />;
+  return <>{children}</>;
+};
+
+/* ── outlet wrappers ── */
 
 const WeeklyTrendsWrapper = () => {
   const context = useOutletContext<any>();
@@ -10,18 +28,20 @@ const WeeklyTrendsWrapper = () => {
 };
 
 const MapViewWrapper = () => {
-  const context = useOutletContext<any>();
-  return <MapView {...context} />;
+  const { species, years } = useOutletContext<any>();
+  return <MapView species={species} years={years} />;
 };
+
+/* ── router (static tree — guards applied in element renders) ── */
 
 const router = createBrowserRouter([
   {
     path: '/login',
-    element: <LoginForm />,
+    element: <GuestRoute><LoginForm /></GuestRoute>,
   },
   {
     path: '/',
-    element: <Dashboard />,
+    element: <ProtectedRoute><Dashboard /></ProtectedRoute>,
     children: [
       {
         index: true,

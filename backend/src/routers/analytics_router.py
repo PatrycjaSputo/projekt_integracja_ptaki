@@ -20,6 +20,27 @@ def read_analytics_options(db: Session = Depends(get_db)):
     return cache.get_cached_options(db)
 
 
+@router.get("/cities", response_model=List[str])
+def get_top_cities_list(
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
+):
+    """Returns the top 10 largest cities in Poland that exist in the database."""
+    return crud.get_top_cities(db)
+
+
+@router.get("/weekly-report", response_model=schemas.MapDataResponse)
+def get_weekly_station_report(
+        year: int = Query(..., description="The year to retrieve data for"),
+        week: int = Query(..., description="The week number (1-53)"),
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
+):
+    """Returns detailed bird observations and NO2 data for all stations for a specific week."""
+    report = crud.get_weekly_station_report(db, year=year, week=week)
+    return report
+
+
 @router.get("/weekly-trends", response_model=List[schemas.WeeklyTrendResponse])
 def read_weekly_trends(
         city: str = Query(..., description="Filter by city name"),
@@ -60,7 +81,7 @@ def export_trends_to_xml(
         year: int = Query(None, description="Filter year"),
         birds: List[str] = Query(None, description="List of species names"),
         db: Session = Depends(get_db),
-        current_user: models.User = Depends(auth.get_current_user)
+        current_user: models.User = Depends(auth.require_admin)
 ):
     """
     Fetches the same data as /weekly-trends but returns it formatted as an XML file.
@@ -85,8 +106,9 @@ def export_trends_to_xml(
     for row in trends:
         record = SubElement(records, "TrendRecord")
 
+        # Trends is a list of dictionaries (from crud.py)
         SubElement(record, "SpeciesName").text = str(row.get("species_name", ""))
-        SubElement(record, "StationCode").text = str(row.get("station_code", ""))
+        SubElement(record, "CommonNamePL").text = str(row.get("common_name_pl", ""))
         SubElement(record, "City").text = str(row.get("city", ""))
         SubElement(record, "Year").text = str(row.get("year", ""))
         SubElement(record, "WeekNumber").text = str(row.get("week_number", ""))

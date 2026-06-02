@@ -82,7 +82,8 @@ class DatabaseImporter:
         with self.engine.connect() as conn:
             valid_stations = set(row[0] for row in conn.execute(text("SELECT station_code FROM stations")).fetchall())
 
-        # We load hourly data (1g) and aggregate it into daily averages to match bird sightings granularity.
+        # We load hourly data (1g) and aggregate it into daily 85th percentiles to match bird sightings granularity.
+        # This highlights peak pollution periods.
         # This provides much better data coverage than relying only on the sparse 24g files.
         folders = {"NO2_1g": "NO2", "NO2_24g": "NO2", "NOx_1g": "NOx"}
         
@@ -137,11 +138,11 @@ class DatabaseImporter:
                     melted = melted[melted['value'] > -100]
                     
                     # --- AGGREGATION LOGIC ---
-                    # If we are loading hourly (1g) data (e.g., NO2_1g, NOx_1g), aggregate to daily averages immediately.
-                    # This ensures we have dense data but keep daily granularity for birds.
+                    # If we are loading hourly (1g) data (e.g., NO2_1g, NOx_1g), aggregate to daily 85th percentiles immediately.
+                    # This ensures we have dense data but keep daily granularity for birds, while highlighting peak pollution.
                     if "_1g" in folder:
                         melted['timestamp'] = melted['timestamp'].dt.normalize()
-                        melted = melted.groupby(['timestamp', 'station_code'], as_index=False).agg({'value': 'mean'})
+                        melted = melted.groupby(['timestamp', 'station_code'], as_index=False).agg({'value': lambda x: x.quantile(0.85)})
                     
                     melted['parameter'] = param
                     melted['station_code'] = melted['station_code'].astype(str).str.strip()

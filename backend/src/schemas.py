@@ -7,20 +7,7 @@ These schemas serve two main purposes:
 
 from pydantic import BaseModel
 from datetime import datetime, date
-from typing import Optional
-
-# ==========================================
-# TOKEN SCHEMAS
-# ==========================================
-
-class Token(BaseModel):
-    """Schema for the JWT token response returned upon successful login."""
-    access_token: str
-    token_type: str
-
-class TokenData(BaseModel):
-    """Schema representing the data payload embedded inside the JWT token."""
-    username: Optional[str] = None
+from typing import Optional, List
 
 # ==========================================
 # AUTHENTICATION SCHEMAS
@@ -54,6 +41,20 @@ class UserResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+# ==========================================
+# TOKEN SCHEMAS
+# ==========================================
+
+class Token(BaseModel):
+    """Schema for the JWT token response returned upon successful login."""
+    access_token: str
+    token_type: str
+    user: UserResponse
+
+class TokenData(BaseModel):
+    """Schema representing the data payload embedded inside the JWT token."""
+    username: Optional[str] = None
 
 
 # ==========================================
@@ -183,7 +184,7 @@ class WeeklyTrendResponse(BaseModel):
     """
     Analytical schema.
     Represents aggregated weekly data combining bird sightings with 
-    average pollution exposure levels. Mapped directly from the SQL View.
+    peak (85th percentile) pollution exposure levels. Mapped directly from the SQL View.
     """
     species_name: str
     common_name_pl: Optional[str] = None
@@ -192,7 +193,7 @@ class WeeklyTrendResponse(BaseModel):
     week_number: int
     season: str  # e.g., 'Summer/Breeding', 'Winter/Heating'
     sightings_count: int  # Total number of birds seen in this exact week/location
-    avg_no2_exposure: Optional[float]  # The aggregated NO2 level for this week
+    avg_no2_exposure: Optional[float]  # The aggregated peak (85th percentile) NO2 level for this week
     station_code: Optional[str] = None
 
     class Config:
@@ -206,3 +207,47 @@ class AnalyticsOptionsResponse(BaseModel):
     cities: list[str]
     years: list[int]
     species: list[str]
+
+class LocationResponse(BaseModel):
+    """
+    Schema tailored for frontend dropdowns. 
+    Provides a distinct list of locations that contain integrated analytic data.
+    """
+    station_code: str
+    city: str
+
+    class Config:
+        from_attributes = True
+
+
+class MapStationResponse(BaseModel):
+    """
+    Metadata for a station for a specific week on the map.
+    """
+    station_code: str
+    city: str
+    latitude: float
+    longitude: float
+    avg_no2: Optional[float]
+
+    class Config:
+        from_attributes = True
+
+class MapObservationResponse(BaseModel):
+    """
+    Individual bird observation for a specific week on the map.
+    """
+    id: int
+    latitude: float
+    longitude: float
+    common_name_pl: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+class MapDataResponse(BaseModel):
+    """
+    Combined map data separating stations and observations.
+    """
+    stations: List[MapStationResponse]
+    observations: List[MapObservationResponse]

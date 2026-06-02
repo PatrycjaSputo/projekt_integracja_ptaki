@@ -55,7 +55,7 @@ def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
     Returns an aggregated overview of pollution for a station, along with the total
     number of birds observed in its vicinity.
     """
-    # 1. Get pollution averages
+    # 1. Get pollution statistics (average of daily 85th percentiles)
     pollution_stats = db.query(
         func.avg(models.PollutionLevel.value).label("average_value"),
         func.count(models.PollutionLevel.id).label("total_measurements")
@@ -80,15 +80,19 @@ def get_station_analytics(db: Session, station_code: str, param: str = "NO2"):
 def get_analytics_options(db: Session):
     """
     Returns lists of available cities, years, and species names for filtering.
-    Filters cities to only include the top 10 by observation count.
+    Filters cities to only include the top 10 largest cities in Poland that are in our database.
     """
-    # Query only top 10 cities with the most observations using ORM
-    cities = db.query(models.Station.city)\
-        .join(models.Observation)\
-        .group_by(models.Station.city)\
-        .order_by(func.count(models.Observation.id).desc())\
-        .limit(10)\
-        .all()
+    top_cities = [
+        "Warszawa", "Kraków", "Wrocław", "Łódź", "Poznań",
+        "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok"
+    ]
+
+    # Verify which of these cities are actually in our database
+    available_cities = db.query(models.Station.city) \
+        .filter(models.Station.city.in_(top_cities)) \
+        .distinct().all()
+    
+    cities_list = sorted([c[0] for c in available_cities])
 
     # Get species with Polish names
     species = db.query(models.Bird.common_name_pl).distinct().order_by(models.Bird.common_name_pl).all()
@@ -104,7 +108,7 @@ def get_analytics_options(db: Session):
     years_result = db.execute(years_query).fetchall()
 
     return {
-        "cities": sorted([c[0] for c in cities]),
+        "cities": cities_list,
         "years": [y[0] for y in years_result],
         "species": species_list
     }
@@ -114,7 +118,7 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
     """
     Highly optimized retrieval of weekly trends for a city and year.
     Ensures 52 weeks are returned for each requested species (or for 'Wszystkie').
-    Filters data before aggregation to ensure high performance.
+    Correlates bird indicator species with peak (85th percentile) NO2 exposure levels.
     """
     is_all_birds = "Wszystkie" in species_names
 
@@ -239,3 +243,92 @@ def get_weekly_trends(db: Session, year: int, species_names: list[str], city: st
         })
 
     return trends
+
+
+
+def get_top_cities(db: Session):
+    """
+    Returns a sorted list of unique city names from the top 10 largest cities in Poland,
+    filtered by what's actually available in our monitoring stations database.
+    """
+    top_cities = [
+        "Warszawa", "Kraków", "Wrocław", "Łódź", "Poznań",
+        "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok"
+    ]
+
+    # Verify which of these cities are actually in our database
+    available_cities = db.query(models.Station.city) \
+        .filter(models.Station.city.in_(top_cities)) \
+        .distinct().all()
+
+    cities_list = sorted([c[0] for c in available_cities])
+    return cities_list
+
+
+def get_weekly_station_report(db: Session, year: int, week: int):
+    """
+    Retrieves map data for a specific week with high performance:
+    - List of stations with their general weekly avg NO2 (from pollution_levels).
+    - List of individual bird observations with coordinates.
+    """
+    # 1. Get stations and their general weekly avg NO2
+    # We query pollution_levels directly to avoid missing data from the bird-joined view
+    station_query = text("""
+        WITH weekly_avg AS (
+            SELECT 
+                station_code, 
+                AVG(value) as avg_no2
+            FROM pollution_levels
+            WHERE parameter = 'NO2'
+              AND EXTRACT(YEAR FROM timestamp) = :year
+              AND EXTRACT(WEEK FROM timestamp) = :week
+            GROUP BY station_code
+        )
+        SELECT 
+            s.station_code, 
+            s.city, 
+            s.latitude, 
+            s.longitude,
+            wa.avg_no2
+        FROM stations s
+        LEFT JOIN weekly_avg wa ON s.station_code = wa.station_code
+    """)
+    station_results = db.execute(station_query, {"year": year, "week": week}).fetchall()
+
+    stations_list = []
+    for row in station_results:
+        stations_list.append({
+            "station_code": row.station_code,
+            "city": row.city,
+            "latitude": float(row.latitude) if row.latitude else 0.0,
+            "longitude": float(row.longitude) if row.longitude else 0.0,
+            "avg_no2": round(float(row.avg_no2), 2) if row.avg_no2 is not None else None
+        })
+    # 2. Get individual observations for that week
+    obs_query = text("""
+        SELECT 
+            o.id, 
+            o.latitude, 
+            o.longitude, 
+            COALESCE(b.common_name_pl, b.species_name) as common_name
+        FROM observations o
+        JOIN birds b ON o.bird_id = b.id
+        WHERE EXTRACT(YEAR FROM o.timestamp) = :year
+          AND EXTRACT(WEEK FROM o.timestamp) = :week
+    """)
+    obs_results = db.execute(obs_query, {"year": year, "week": week}).fetchall()
+
+    observations_list = []
+    for row in obs_results:
+        observations_list.append({
+            "id": row.id,
+            "latitude": float(row.latitude) if row.latitude else 0.0,
+            "longitude": float(row.longitude) if row.longitude else 0.0,
+            "common_name_pl": row.common_name
+        })
+
+    return {
+        "stations": stations_list,
+        "observations": observations_list
+    }
+
