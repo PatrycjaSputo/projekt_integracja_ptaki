@@ -41,3 +41,19 @@ BIRDS_CSV = BASE_DIR / DATA_PATHS["birds_csv"]
 # Search Radius & Chunk Size
 SEARCH_RADIUS_KM = float(PROCESSING_SETTINGS["search_radius_km"])
 CHUNK_SIZE_CSV = int(PROCESSING_SETTINGS["chunk_size_csv"])
+
+# JWT authentication configuration
+
+JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+
+_expire_minutes = os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES")
+
+if not JWT_SECRET_KEY:
+    raise RuntimeError("CRITICAL ERROR: 'JWT_SECRET_KEY' is missing in the environment or .env file!")
+
+if not _expire_minutes:
+    raise RuntimeError("CRITICAL ERROR: 'ACCESS_TOKEN_EXPIRE_MINUTES' is missing in the environment or .env file!")
+
+ACCESS_TOKEN_EXPIRE_MINUTES = int(_expire_minutes)
+
