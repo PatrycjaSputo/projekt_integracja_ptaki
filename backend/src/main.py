@@ -25,6 +25,10 @@ def init_db():
             models.Base.metadata.create_all(bind=engine)
             create_db_views(engine)
             logger.info("Database schema and views initialized successfully.")
+            # seed initial auth data
+            with SessionLocal() as db:
+                seed_auth_data(db)
+
             return
         except Exception as e:
             if attempt == max_retries:
@@ -33,6 +37,43 @@ def init_db():
             logger.warning(f"Database initialization attempt {attempt} failed. Retrying in {retry_delay}s... Error: {e}")
             import time
             time.sleep(retry_delay)
+
+def seed_auth_data(db: Session):
+    """
+    Seeds the database with default roles and test users if they do not exist.
+    """
+    # 1. Create Roles
+    roles_data = ["user", "admin"]
+    for role_name in roles_data:
+        role = db.query(models.UserRole).filter(models.UserRole.name == role_name).first()
+        if not role:
+            new_role = models.UserRole(name=role_name)
+            db.add(new_role)
+            db.commit()
+            logger.info(f"Created default role: {role_name}")
+
+    # 2. Create Test Users
+    user_role = db.query(models.UserRole).filter(models.UserRole.name == "user").first()
+    admin_role = db.query(models.UserRole).filter(models.UserRole.name == "admin").first()
+
+    test_users = [
+        {"username": "testuser", "password": "SuperSecret1", "role_id": user_role.id},
+        {"username": "testadmin", "password": "SuperSecret2", "role_id": admin_role.id}
+    ]
+
+    for t_user in test_users:
+        existing_user = db.query(models.User).filter(models.User.username == t_user["username"]).first()
+        if not existing_user:
+            hashed_pwd = auth.get_password_hash(t_user["password"])
+            new_user = models.User(
+                username=t_user["username"],
+                hashed_password=hashed_pwd,
+                role_id=t_user["role_id"]
+            )
+            db.add(new_user)
+            db.commit()
+            logger.info(f"Created test user: {t_user['username']}")
+
 
 def run_auto_import():
     """
