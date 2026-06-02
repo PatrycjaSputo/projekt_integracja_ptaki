@@ -6,8 +6,12 @@ import {
   Select, 
   MenuItem, 
   Alert,
-  CircularProgress
+  CircularProgress,
+  Button
 } from '@mui/material';
+import { FileDownload as FileDownloadIcon } from '@mui/icons-material';
+import { useAuth } from '@/app/provider';
+import { api } from '@/lib/axios';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -46,9 +50,34 @@ export const WeeklyTrends = ({
   trends,
   isSearching
 }: WeeklyTrendsProps) => {
+  const { user } = useAuth();
+  const isAdmin = user && user.role && user.role.name === 'admin';
 
   const handleSpeciesChange = (event: any) => {
     setSelectedSpecies(event.target.value);
+  };
+
+  const handleExportXml = async () => {
+    try {
+      const response = await api.get('/api/analytics/export/xml', {
+        params: {
+          city: selectedCity,
+          year: selectedYear,
+          birds: selectedSpecies
+        },
+        responseType: 'blob'
+      });
+
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `birds_pollution_${selectedCity}_${selectedYear}.xml`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error('Błąd podczas eksportu XML:', error);
+    }
   };
 
   // Filter backend years strictly within the 2016-2024 range, sorted descending
@@ -128,6 +157,22 @@ export const WeeklyTrends = ({
             ))}
           </Select>
         </FormControl>
+
+        {/* Przycisk eksportu XML dla admina */}
+        {isAdmin && (
+          <div style={{ marginTop: '24px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '24px' }}>
+            <Button
+              fullWidth
+              variant="outlined"
+              color="primary"
+              startIcon={<FileDownloadIcon />}
+              onClick={handleExportXml}
+              style={{ fontWeight: 600 }}
+            >
+              Eksportuj do XML
+            </Button>
+          </div>
+        )}
       </Paper>
 
       {/* Główny wykres */}

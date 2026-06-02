@@ -10,19 +10,6 @@ from datetime import datetime, date
 from typing import Optional, List
 
 # ==========================================
-# TOKEN SCHEMAS
-# ==========================================
-
-class Token(BaseModel):
-    """Schema for the JWT token response returned upon successful login."""
-    access_token: str
-    token_type: str
-
-class TokenData(BaseModel):
-    """Schema representing the data payload embedded inside the JWT token."""
-    username: Optional[str] = None
-
-# ==========================================
 # AUTHENTICATION SCHEMAS
 # ==========================================
 
@@ -54,6 +41,20 @@ class UserResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+# ==========================================
+# TOKEN SCHEMAS
+# ==========================================
+
+class Token(BaseModel):
+    """Schema for the JWT token response returned upon successful login."""
+    access_token: str
+    token_type: str
+    user: UserResponse
+
+class TokenData(BaseModel):
+    """Schema representing the data payload embedded inside the JWT token."""
+    username: Optional[str] = None
 
 
 # ==========================================

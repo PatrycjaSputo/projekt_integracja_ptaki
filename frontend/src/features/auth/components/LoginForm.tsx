@@ -45,8 +45,8 @@ export const LoginForm = () => {
         }
       });
       
-      const { access_token } = response.data;
-      login(access_token, { name: username });
+      const { access_token, user } = response.data;
+      login(access_token, user);
       setIsLoading(false);
       navigate('/', { replace: true });
     } catch (err: any) {
