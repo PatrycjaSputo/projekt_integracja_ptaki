@@ -60,6 +60,21 @@ def read_weekly_trends(
         raise HTTPException(status_code=404, detail="No trends data found for the selected criteria.")
     return trends
 
+@router.get("/correlation", response_model=List[schemas.CorrelationPointResponse])
+def get_correlation_data(
+        city: str = Query(..., description="Filter by city name"),
+        year: int = Query(..., description="Filter by specific year"),
+        month: int = Query(None, description="Optional filter by month"),
+        birds: str = Query(None, alias="species", description="Species name"),
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(auth.get_current_user)
+):
+    """
+    Returns correlation data points (NO2 vs sightings) for a city, year, and optional month/species.
+    """
+    points = crud.get_correlation_data(db, city=city, species=birds, year=year, month=month)
+    return points
+
 @router.get("/{station_code}")
 def get_integrated_analytics(
         station_code: str,
@@ -74,6 +89,7 @@ def get_integrated_analytics(
     return result
 
 # XML export
+
 
 @router.get("/export/xml")
 def export_trends_to_xml(

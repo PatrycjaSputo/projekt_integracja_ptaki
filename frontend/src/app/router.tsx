@@ -3,6 +3,7 @@ import { LoginForm } from '@/features/auth/components/LoginForm';
 import { Dashboard } from '@/features/dashboard/components/Dashboard';
 import { WeeklyTrends } from '@/features/dashboard/components/WeeklyTrends';
 import { MapView } from '@/features/dashboard/components/MapView';
+import { CorrelationAnalysis } from '@/features/dashboard/components/CorrelationAnalysis';
 import { useAuth } from '@/app/provider';
 import type { ReactNode } from 'react';
 
@@ -32,6 +33,11 @@ const MapViewWrapper = () => {
   return <MapView species={species} years={years} />;
 };
 
+const CorrelationAnalysisWrapper = () => {
+  const context = useOutletContext<any>();
+  return <CorrelationAnalysis {...context} />;
+};
+
 /* ── router (static tree — guards applied in element renders) ── */
 
 const router = createBrowserRouter([
@@ -50,6 +56,10 @@ const router = createBrowserRouter([
       {
         path: 'map',
         element: <MapViewWrapper />,
+      },
+      {
+        path: 'correlation',
+        element: <CorrelationAnalysisWrapper />,
       },
     ],
   },

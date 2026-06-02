@@ -27,13 +27,19 @@ export const Navbar = () => {
           to="/"
           className={`navbar-item ${currentPath === '/' ? 'navbar-item-active' : ''}`}
         >
-          Trendy Tygodniowe
+          Trendy
+        </Link>
+        <Link 
+          to="/correlation"
+          className={`navbar-item ${currentPath === '/correlation' ? 'navbar-item-active' : ''}`}
+        >
+          Korelacja
         </Link>
         <Link 
           to="/map"
           className={`navbar-item ${currentPath === '/map' ? 'navbar-item-active' : ''}`}
         >
-          Mapa Obserwacji
+          Mapa
         </Link>
       </div>
 

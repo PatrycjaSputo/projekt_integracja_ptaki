@@ -180,6 +180,30 @@ class StationResponse(StationBase):
 # ANALYTICS & FRONTEND SCHEMAS
 # ==========================================
 
+class CorrelationPointResponse(BaseModel):
+    station_code: str
+    avg_no2: float
+    sightings_count: int
+    date_label: str
+
+    class Config:
+        from_attributes = True
+
+class DailyTrendResponse(BaseModel):
+    """
+    Analytical schema for daily aggregated data.
+    """
+    species_name: str
+    common_name_pl: Optional[str] = None
+    city: str
+    date: date
+    sightings_count: int
+    avg_no2_exposure: Optional[float]
+
+    class Config:
+        from_attributes = True
+
+
 class WeeklyTrendResponse(BaseModel):
     """
     Analytical schema.
