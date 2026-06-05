@@ -9,6 +9,7 @@ Pod uwagę wzięto ptaki powszechnie występujące w Polsce takie jak: sroka, ga
 ## Pytania, na które można znaleźć odpowiedzi, wykorzystując przygotowaną aplikację
 
 * Czy stężenie spalin ma faktyczny wpływ na występowanie ptaków w Polsce?
+* Jakie polskie miasta mają najwięcej zanieczyszczeń?
 
 ## Skład grupy projektowej i podział ról
 
@@ -54,13 +55,15 @@ Szymon Kowalik:
 - **Docker**
 
 ## Uruchomienie przy użyciu Docker
-Wymagane jest wcześniejsze uzupełnienie zmiennych środowiskowych oraz dodanie właściwego pliku z obserwacjami ptaków (birds.csv) do folderu backend/data/birds.
+**Wymagane jest wcześniejsze uzupełnienie zmiennych środowiskowych (.env) oraz dodanie właściwego pliku z obserwacjami ptaków (birds.csv) do folderu backend/data/birds.**
 
 Aby zbudować i uruchomić kontenery w tle, wykonaj polecenie w głównym katalogu projektu:
 ```bash
 docker compose up -d --build
 ```
-*Aplikacja API będzie dostępna pod adresem: `http://localhost:8000/docs`*
+**Aplikacja API będzie dostępna pod adresem: http://localhost:8000/docs** Można się tam zalogować użytkownikiem lub administratorem testowym, aby mieć dostęp do wszystkich enpointów. Rola administratora różwni się tym, że może pobierać wyeksportowane dane w formacie xml.
+
+**Strona (frontend) będzie dostępna pod adresem http://localhost:5173/ i należy sie na niej zalogować użytkownikiem testowym lub administratorem testowym.** 
 
 Aby zatrzymać działanie kontenerów:
 ```bash
